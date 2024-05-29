@@ -63,7 +63,6 @@ export class ProfilePage implements OnInit {
       ),
       password: new FormControl('', Validators.compose([Validators.required])),
     });
-
     await this.load();
   }
 
@@ -82,6 +81,13 @@ export class ProfilePage implements OnInit {
     await this.api.authApiPostData(`${this.url}`, data, true).then(
       async (res: any) => {
         this.userDetails = await res;
+
+        this.validationsForm.patchValue({
+          name: this.userDetails.name ? this.userDetails.name : '',
+          phone: this.userDetails.phone ? this.userDetails.phone : '',
+          email: this.userDetails.email ? this.userDetails.email : '',
+          address: this.userDetails.address ? this.userDetails.address : '',
+        });
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );
@@ -153,13 +159,15 @@ export class ProfilePage implements OnInit {
   }
 
   async onSubmit(values: any) {
-    console.log(values);
+    console.log(values, this.userDetails.user_id);
+
+    values.user_id = this.userInfo.user_id;
 
     await this.api.authApiPostData(this.apiUrl, values, true).then(
       async (res: any) => {
         if (res.success) {
-          localStorage.setItem('userInfo', JSON.stringify(res));
-          localStorage.setItem('token', res.token);
+          // localStorage.setItem('userInfo', JSON.stringify(res));
+          // localStorage.setItem('token', res.token);
 
           this.router.navigate([`/tabs`]);
         } else {
