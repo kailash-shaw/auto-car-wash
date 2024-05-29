@@ -1,0 +1,64 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+import { TabsPage } from './tabs.page';
+
+const routes: Routes = [
+  {
+    path: '',
+    component: TabsPage,
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: 'dashboard',
+      },
+      {
+        path: 'dashboard',
+        loadChildren: () =>
+          import('../dashboard/dashboard.module').then(
+            (m) => m.DashboardPageModule
+          ),
+      },
+      {
+        path: 'profile',
+        loadChildren: () =>
+          import('../profile/profile.module').then((m) => m.ProfilePageModule),
+      },
+      {
+        path: 'cars-washed',
+        loadChildren: () =>
+          import('../cars-washed/cars-washed.module').then(
+            (m) => m.CarsWashedPageModule
+          ),
+      },
+      {
+        path: 'revenue-generated',
+        loadChildren: () =>
+          import('../revenue-generated/revenue-generated.module').then(
+            (m) => m.RevenueGeneratedPageModule
+          ),
+      },
+      {
+        path: 'car-washed-details/:type',
+        loadChildren: () =>
+          import('../car-washed-details/car-washed-details.module').then(
+            (m) => m.CarWashedDetailsPageModule
+          ),
+      },
+      {
+        path: 'manual-entry',
+        loadChildren: () =>
+          import('../manual-entry/manual-entry.module').then(
+            (m) => m.ManualEntryPageModule
+          ),
+      },
+    ],
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
+})
+export class TabsPageRoutingModule {}

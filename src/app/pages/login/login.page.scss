@@ -1,0 +1,67 @@
+.app-logo {
+  display: flex;
+  justify-content: center;
+  padding-top: 70px;
+}
+
+.page-image {
+  margin-top: 50px;
+}
+
+.validation-errors {
+  color: red;
+  font-size: 12px;
+}
+
+.form-container {
+  padding: 15px 0;
+  box-sizing: border-box;
+  margin-top: 25px;
+
+  .input-item-cont {
+    margin-bottom: 15px;
+
+    .input-field-box {
+      width: 100%;
+      height: 37px;
+      background: #eeeeee;
+      border-radius: 6px;
+
+      input {
+        padding: 5px 10px;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+      }
+    }
+
+    .input-item-label {
+      font-style: normal;
+      font-weight: 300;
+      font-size: 14px;
+      color: #000000;
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.forgot-password {
+  font-style: normal;
+  font-weight: 300;
+  font-size: 14px;
+  color: #8a8a8a;
+  width: 100%;
+  text-align: right;
+  margin-bottom: 15px;
+}
+
+.sign-up-btn {
+  font-style: normal;
+  font-weight: 300;
+  font-size: 14px;
+  color: #9b9b9b;
+  text-align: center;
+  margin-top: 10px;
+}

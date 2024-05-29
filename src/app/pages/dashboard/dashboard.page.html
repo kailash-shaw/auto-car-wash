@@ -1,0 +1,85 @@
+<!-- <ion-header [translucent]="true" style="background: #0079CF;">
+  <ion-toolbar>
+    <ion-title>dashboard</ion-title>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content [fullscreen]="true">
+  <div class="dashboard-content">
+    <div class="dashboard-heading">
+      <img src="../../../assets/app-icons/dashboard-header-logo.png" />
+      <ion-searchbar mode="md" show-clear-button="focus" class="search-bar"></ion-searchbar>
+    </div>
+    
+    <div class="dashboard-banner">
+      <img src="../../../assets/app-images/dashboard-banner.jpg" width="100%"/>
+    </div>
+
+    <div class="dashboard-item-container">
+      <div class="dashboard-elem ion-activatable ripple-parent">
+        <div class="dashboard-item">
+          <div>Scan A Car (South Africa Only)</div>
+          <div class="icon-cont">
+            <img src="../../../assets/app-icons/scan-a-car-icon.svg" />           
+          </div>
+        </div>
+        <ion-ripple-effect></ion-ripple-effect>
+      </div>
+
+      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('manual-entry')">
+        <div class="dashboard-item">
+          <div>Manual Entry</div>
+          <div class="icon-cont">
+            <img src="../../../assets/app-icons/manual-entry-icon.svg"/>
+          </div>
+        </div>
+        <ion-ripple-effect></ion-ripple-effect>
+      </div>
+
+      <div class="dashboard-elem ion-activatable ripple-parent">
+        <div class="dashboard-item">
+          <div>Pre-Booked Cars</div>
+          <div class="icon-cont">
+            <img src="../../../assets/app-icons/booked-cars.svg" />                            
+          </div>
+        </div>
+        <ion-ripple-effect></ion-ripple-effect>
+      </div>
+
+      <div class="dashboard-elem ion-activatable ripple-parent">
+        <div class="dashboard-item">
+          <div>Cars in the Queue</div>
+          <div class="icon-cont">
+            <img src="../../../assets/app-icons/cars-in-queue.svg" />          
+          </div>
+        </div>
+        <ion-ripple-effect></ion-ripple-effect>
+      </div>
+
+      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('cars-washed')">
+        <div class="dashboard-item">
+          <div>Number of Cars Washed</div>
+          <div class="icon-cont">
+            <img src="../../../assets/app-icons/car-washed.svg" />
+          </div>
+        </div>
+        <ion-ripple-effect></ion-ripple-effect>
+      </div>
+
+      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('revenue-generated')">
+        <div class="dashboard-item">
+          <div>Revenue Generated</div>
+          <div class="icon-cont">
+            <img src="../../../assets/app-icons/revenue.svg" />
+          </div>
+        </div>
+        <ion-ripple-effect></ion-ripple-effect>
+      </div>
+
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="dashboard-footer" type="md">
+  Subscription <span class="active">Active</span>, Until 15-Sept-2024
+</ion-footer>

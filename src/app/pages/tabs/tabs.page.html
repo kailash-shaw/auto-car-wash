@@ -1,0 +1,32 @@
+<ion-tabs class="tab-container" (ionTabsDidChange)="setCurrentTab($event)">
+  <ion-tab-bar slot="bottom" class="tab-bar">
+    <ion-tab-button tab="dashboard" class="tab-btn">
+      <ng-container *ngIf="currentTab == 'dashboard'">
+        <ion-icon src="../../../assets/app-icons/home-icon-selected.svg"></ion-icon>
+      </ng-container>
+      <ng-container *ngIf="currentTab != 'dashboard'">
+        <ion-icon src="../../../assets/app-icons/home-icon.svg"></ion-icon>
+      </ng-container>
+      
+      <div class="label">Home</div>
+      
+    </ion-tab-button>
+
+    <ion-tab-button tab="profile" class="tab-btn">
+      <ng-container *ngIf="currentTab == 'profile'">
+        <ion-icon src="../../../assets/app-icons/profile-icon-selected.svg"></ion-icon>
+      </ng-container>
+
+      <ng-container *ngIf="currentTab != 'profile'">
+        <ion-icon src="../../../assets/app-icons/profile-icon.svg"></ion-icon>
+      </ng-container>
+      
+      <div class="label">Profile</div>
+    </ion-tab-button>
+
+    <ion-tab-button class="tab-btn" (click)="openMenu()">
+      <ion-icon src="../../../assets/app-icons/menu-icon.svg"></ion-icon>
+      <div class="label">Menu</div>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

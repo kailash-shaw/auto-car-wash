@@ -1,0 +1,54 @@
+<ion-content [fullscreen]="true">
+  <div class="app-logo">
+    <img src="../../../assets/app-images/autoclick-logo.png" />
+  </div>
+
+  <div class="page-image">
+    <img src="../../../assets/app-images/login-page-car.jpg" />
+  </div>
+  <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+    <div style="padding: 0 15px; ">
+      <div class="form-container">
+        <ion-label class="validation-errors" color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+        <div class="input-item-cont">
+          <div class="input-item-label">Email</div>
+          <div class="input-field-box">
+            <input placeholder="Enter email here..." formControlName="email" />
+          </div>
+        </div>
+        <div class="validation-errors ion-text-left" color="danger">
+          <ng-container *ngFor="let validation of validationMessages.email">
+            <div class="error-message" *ngIf="validationsForm.get('email').hasError(validation.type) && (validationsForm.get('email').dirty ||
+                      validationsForm.get('email').touched)">
+              <label> {{ validation.message }}</label>
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="input-item-cont" style="margin-bottom: 5px;">
+          <div class="input-item-label">Password</div>
+          <div class="input-field-box">
+            <input placeholder="Enter Password" type="password" formControlName="password" />
+          </div>
+        </div>
+
+        <div class="validation-errors ion-text-left">
+          <ng-container *ngFor="let validation of validationMessages.password">
+            <div class="error-message" *ngIf="validationsForm.get('password').hasError(validation.type) && (validationsForm.get('password').dirty ||
+                              validationsForm.get('password').touched)">
+              <label> {{ validation.message }}</label>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="forgot-password" (click)="goToPage('forgot-password')">Forgot Password</div>
+
+      <ion-button type="submit" expand="block" [disabled]="!validationsForm.valid">Login</ion-button>
+
+      <!-- <div class="sign-up-btn">Don't have an Account? <span style="color: #0079CF" (click)="goToPage('sign-up')">Sign
+          Up</span></div> -->
+    </div>
+  </form>
+
+</ion-content>

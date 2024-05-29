@@ -1,0 +1,53 @@
+<ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
+  <ion-toolbar mode="md" class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Number of Cars Washed</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="banner">
+    <img src="../../../assets/app-images/car-washed-banner.jpg" width="100%" />
+  </div>
+
+  <div class="revenue-content" (click)="gotoDetail('today')">
+    <div class="revenue-box today">
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <img src="../../../assets/app-icons/bullets.svg" />
+          </div>
+          <div>Today: {{ (revenueData.todayTotalCarWashed)?revenueData.todayTotalCarWashed:0 }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="revenue-content" (click)="gotoDetail('month-to-date')">
+    <div class="revenue-box mtd">
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <img src="../../../assets/app-icons/bullets.svg" />
+          </div>
+          <div>This Month: {{ (revenueData.monthToDateTotalCarWashed)?revenueData.monthToDateTotalCarWashed:0 }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="revenue-content" (click)="gotoDetail('year-to-date')">
+    <div class="revenue-box ytd">
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <img src="../../../assets/app-icons/bullets.svg" />
+          </div>
+          <div>Year to Date: {{ (revenueData.yearToDateTotalCarWashed)?revenueData.yearToDateTotalCarWashed:0 }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

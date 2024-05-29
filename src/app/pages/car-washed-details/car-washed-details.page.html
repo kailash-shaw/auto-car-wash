@@ -1,0 +1,86 @@
+<ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
+  <ion-toolbar mode="md" class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/cars-washed"></ion-back-button>
+    </ion-buttons>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Cars Washed</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="banner">
+    <img src="../../../assets/app-images/car-washed-details-banner.jpg" width="100%" />
+  </div>
+
+  <div class="details-content">
+
+    <div class="details-box" *ngFor="let car of carDetails; let i = index">
+      <div class="box-title">
+        <div>{{ car.co_fname }} {{ car.co_lname }}</div>
+        <div class="icon-cont">
+          <a href="tel:{{ car.co_phone }}">
+            <ion-button fill="clear" shape="round">
+              <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon>
+
+            </ion-button>
+          </a>
+          <ion-button fill="clear" shape="round">
+            <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/registration-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Registration Number:</span> {{
+            car.car_registration_no }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
+          <div style="margin-left: 10px; margin-right: 6px;">{{ car.date_washed }} |</div>
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;">{{ car.time_washed }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Wash Type:</span> {{ car.wash_name
+            }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/payment-status-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Payment Status:</span> {{
+            car.payment_status }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/wash-status-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Status:</span> {{ car.status }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="details-box" *ngIf="!carDetails;">
+      <div class="box-title">
+        <div>No data found.</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+</ion-content>

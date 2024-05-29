@@ -1,0 +1,7 @@
+{
+  "name": "autoclick-partner",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

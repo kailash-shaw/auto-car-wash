@@ -1,0 +1,21 @@
+.tab-container {
+    padding: 0 10px 10px 10px;
+
+    .tab-bar {
+        background: #0079CF;
+        border-radius: 10px;
+
+        .tab-btn {
+            background: #0079CF;
+            color: #FFFFFF;
+        
+            .label {
+                margin-top: 5px;
+            }
+        }
+
+        .tab-btn.tab-selected {
+            color: #ffff00;
+        }
+    }
+}

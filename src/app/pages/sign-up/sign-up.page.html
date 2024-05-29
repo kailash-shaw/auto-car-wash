@@ -1,0 +1,61 @@
+<ion-content [fullscreen]="true">
+  <div class="app-logo">
+    <img src="../../../assets/app-images/autoclick-logo.png" />
+  </div>
+
+  <div class="page-image">
+    <img src="../../../assets/app-images/login-page-car.jpg" />
+  </div>
+
+  <div style="padding: 0 15px; ">
+    <div class="form-container">
+      <div class="input-item-cont">
+        <div class="input-item-label">Full Name</div>
+        <div class="input-field-box">
+          <input placeholder="Enter company name"/>
+        </div>
+      </div>
+  
+      <div class="input-item-cont" style="margin-bottom: 5px;">
+        <div class="input-item-label">Password</div>
+        <div class="input-field-box">
+          <input placeholder="Enter Password" type="password"/>
+        </div>
+      </div>
+
+      <div class="input-item-cont">
+        <div class="input-item-label">Email</div>
+        <div class="input-field-box">
+          <input placeholder="Enter email"/>
+        </div>
+      </div>
+
+      <div class="input-item-cont">
+        <div class="input-item-label">Phone</div>
+        <div class="input-field-box">
+          <input placeholder="Enter phone"/>
+        </div>
+      </div>
+
+      <div class="input-item-cont">
+        <div class="input-item-label">Address</div>
+        <div class="input-field-box" style="margin-bottom: 10px;">
+          <input placeholder="Enter Address"/>
+        </div>
+
+        <div class="input-field-box">
+          <input placeholder="Enter city, state, zip etc."/>
+        </div>
+      </div>
+
+      
+    </div>
+  
+  
+    <ion-button expand="block" (click)="goToPage('login')">Submit</ion-button>
+  
+    <div class="sign-up-btn">Already have an Account? <span style="color: #0079CF" (click)="goToPage('login')">Login</span></div>
+  </div>
+
+  
+</ion-content>
