@@ -54,3 +54,16 @@
     align-items: center;
   }
 }
+
+.change-status-box {
+  border: 1px solid #1c9cea; 
+  border-radius: 5px; 
+  width: 50%; 
+  padding: 0 10px;
+}
+
+.item-label {
+  font-size: 14px;
+  font-style: italic;
+  color: #1c9cea;
+}

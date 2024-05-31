@@ -20,8 +20,10 @@ export class CarWashedDetailsPage implements OnInit {
     public route: ActivatedRoute
   ) {}
 
-  async ngOnInit() {
-    await this.load();
+  ngOnInit() {}
+
+  ionViewDidEnter(){
+    this.load();
   }
 
   async load() {

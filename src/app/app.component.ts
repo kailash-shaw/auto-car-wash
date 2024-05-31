@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -16,5 +18,14 @@ export class AppComponent {
     { title: 'Terms & Conditions', url: '', icon: 'trash' },
     { title: 'Logout', url: '', icon: 'trash' }
   ];
-  constructor() {}
+  constructor(
+    private router:Router
+  ) {}
+
+  logOut(){
+    console.log("logout");
+    localStorage.clear();
+    this.router.navigate(['/login'])
+
+  }
 }

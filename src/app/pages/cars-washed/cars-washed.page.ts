@@ -15,8 +15,10 @@ export class CarsWashedPage implements OnInit {
 
   constructor(private router: Router, private api: ApiService) {}
 
-  async ngOnInit() {
-    await this.load();
+  ngOnInit() {}
+
+  ionViewDidEnter(){
+    this.load();
   }
 
   async load() {

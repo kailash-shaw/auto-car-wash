@@ -3,7 +3,12 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
     </ion-buttons>
-    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Total Cars Queue {{ carsInQueueCount }}</ion-title>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">{{ carsInQueueCount }} Cars Queue</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="search"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -68,6 +73,26 @@
           <div style="margin-left: 10px;"><span style="font-weight: bold;">Status:</span> {{ car.status }}
           </div>
         </div>
+      </div>
+
+
+      <div style="display: flex; align-items: center; justify-content: flex-end;" *ngIf="car.status_id != 3">
+        <div class="change-status-box">
+          <ion-select label="Change Status " label-placement="floating" [(ngModel)]="car.status_id" (ionChange)="onChangeStatus(car)">
+            <ng-container *ngFor="let stasusItem of statuses;">
+              <ion-select-option [value]="stasusItem.id">{{stasusItem.name}}</ion-select-option>
+            </ng-container>
+            
+          </ion-select>
+        </div>        
+      </div>
+      
+      <div style="text-align: right; margin-top: 15px;">
+        <ion-label class="item-label">Has he/she Paid?</ion-label>
+        <div style="display: flex; align-items: center; justify-content: flex-end;">
+          <ion-button [disabled]="car.payment_status_id == 1">Click/Tap To Confirm</ion-button>
+        </div>
+        
       </div>
     </div>
 
