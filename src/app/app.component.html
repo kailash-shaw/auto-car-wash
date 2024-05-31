@@ -72,7 +72,7 @@
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
+          <ion-menu-toggle auto-hide="false" (click)="logOut()">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/logout.svg"></ion-icon>
               <ion-label>Logout</ion-label>

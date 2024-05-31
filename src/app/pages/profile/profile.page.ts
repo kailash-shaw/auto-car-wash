@@ -63,7 +63,11 @@ export class ProfilePage implements OnInit {
       ),
       password: new FormControl('', Validators.compose([Validators.required])),
     });
-    await this.load();
+  }
+
+
+  ionViewDidEnter(){
+    this.load();
   }
 
   async load() {

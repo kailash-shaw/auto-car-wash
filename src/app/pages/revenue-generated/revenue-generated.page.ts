@@ -18,8 +18,10 @@ export class RevenueGeneratedPage implements OnInit {
 
   constructor(private api: ApiService) {}
 
-  async ngOnInit() {
-    await this.load();
+  ngOnInit() {}
+
+  ionViewDidEnter(){
+    this.load();
   }
 
   async load() {
