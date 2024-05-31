@@ -4,7 +4,7 @@
       <ion-content>
 
         <div class="profile-image-cont">
-          <img src="../assets/app-images/profile-pic.png" height="100%"/>
+          <img src="../assets/app-images/profile-pic.png" height="100%" />
         </div>
 
         <ion-list id="inbox-list">
@@ -15,28 +15,28 @@
             </ion-item>
           </ion-menu-toggle> -->
 
-          <ion-menu-toggle auto-hide="false">
+          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/home-icon.svg"></ion-icon>
               <ion-label>Dashboard</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle auto-hide="false">
+          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/scan-a-car-icon.svg"></ion-icon>
               <ion-label>Scan a Car</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle auto-hide="false">
+          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/manual-entry']">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/manual-entry-icon.svg"></ion-icon>
               <ion-label>Manual Entry</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle auto-hide="false">
+          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
               <ion-label>Search for a car/Status Update</ion-label>
@@ -44,35 +44,35 @@
           </ion-menu-toggle>
 
 
-          <ion-menu-toggle auto-hide="false">
+          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/revenue-generated']">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
               <ion-label>Revenue Generated</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle auto-hide="false">
+          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
               <ion-label>Contact Support</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle auto-hide="false">
+          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
               <ion-label>Reviews</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle auto-hide="false">
+          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
               <ion-label>Terms & Conditions</ion-label>
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle auto-hide="false">
+          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
             <ion-item class="menu-item" lines="none" detail="false">
               <ion-icon slot="start" src="../assets/menu-icons/logout.svg"></ion-icon>
               <ion-label>Logout</ion-label>
@@ -87,7 +87,7 @@
 
       </ion-content>
 
-      
+
     </ion-menu>
     <ion-router-outlet id="main-content"></ion-router-outlet>
   </ion-split-pane>
