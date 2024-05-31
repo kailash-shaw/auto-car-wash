@@ -53,6 +53,14 @@ const routes: Routes = [
             (m) => m.ManualEntryPageModule
           ),
       },
+
+      {
+        path: 'cars-queue',
+        loadChildren: () =>
+          import('../cars-queue/cars-queue.module').then(
+            (m) => m.CarsQueuePageModule
+          ),
+      },
     ],
   },
 ];

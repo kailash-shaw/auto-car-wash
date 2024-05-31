@@ -10,9 +10,9 @@
       <img src="../../../assets/app-icons/dashboard-header-logo.png" />
       <ion-searchbar mode="md" show-clear-button="focus" class="search-bar"></ion-searchbar>
     </div>
-    
+
     <div class="dashboard-banner">
-      <img src="../../../assets/app-images/dashboard-banner.jpg" width="100%"/>
+      <img src="../../../assets/app-images/dashboard-banner.jpg" width="100%" />
     </div>
 
     <div class="dashboard-item-container">
@@ -20,7 +20,7 @@
         <div class="dashboard-item">
           <div>Scan A Car (South Africa Only)</div>
           <div class="icon-cont">
-            <img src="../../../assets/app-icons/scan-a-car-icon.svg" />           
+            <img src="../../../assets/app-icons/scan-a-car-icon.svg" />
           </div>
         </div>
         <ion-ripple-effect></ion-ripple-effect>
@@ -30,7 +30,7 @@
         <div class="dashboard-item">
           <div>Manual Entry</div>
           <div class="icon-cont">
-            <img src="../../../assets/app-icons/manual-entry-icon.svg"/>
+            <img src="../../../assets/app-icons/manual-entry-icon.svg" />
           </div>
         </div>
         <ion-ripple-effect></ion-ripple-effect>
@@ -40,17 +40,17 @@
         <div class="dashboard-item">
           <div>Pre-Booked Cars</div>
           <div class="icon-cont">
-            <img src="../../../assets/app-icons/booked-cars.svg" />                            
+            <img src="../../../assets/app-icons/booked-cars.svg" />
           </div>
         </div>
         <ion-ripple-effect></ion-ripple-effect>
       </div>
 
-      <div class="dashboard-elem ion-activatable ripple-parent">
+      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('cars-queue')">
         <div class="dashboard-item">
           <div>Cars in the Queue</div>
           <div class="icon-cont">
-            <img src="../../../assets/app-icons/cars-in-queue.svg" />          
+            <img src="../../../assets/app-icons/cars-in-queue.svg" />
           </div>
         </div>
         <ion-ripple-effect></ion-ripple-effect>
