@@ -7,7 +7,12 @@ import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 import { HttpClientModule } from '@angular/common/http';
+// import { Camera } from '@awesome-cordova-plugins/camera/ngx';
+
 import { Camera } from '@awesome-cordova-plugins/camera/ngx';
+import { FilePath } from '@awesome-cordova-plugins/file-path/ngx';
+import { File } from '@awesome-cordova-plugins/file/ngx';
+import { WebView } from '@awesome-cordova-plugins/ionic-webview/ngx';
 
 @NgModule({
   declarations: [AppComponent],
@@ -20,6 +25,10 @@ import { Camera } from '@awesome-cordova-plugins/camera/ngx';
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     Camera,
+
+    File,
+    FilePath,
+    WebView,
   ],
   bootstrap: [AppComponent],
 })
