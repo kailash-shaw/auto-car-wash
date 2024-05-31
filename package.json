@@ -23,6 +23,9 @@
     "@angular/router": "^17.0.2",
     "@awesome-cordova-plugins/camera": "^6.7.0",
     "@awesome-cordova-plugins/core": "^6.7.0",
+    "@awesome-cordova-plugins/file": "^6.7.0",
+    "@awesome-cordova-plugins/file-path": "^6.7.0",
+    "@awesome-cordova-plugins/ionic-webview": "^6.7.0",
     "@ionic/angular": "^8.0.0",
     "@ionic/cordova-builders": "^11.0.0",
     "ionicons": "^7.0.0",
@@ -45,7 +48,10 @@
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "cordova-android": "^12.0.1",
+    "cordova-plugin-camera": "^7.0.0",
     "cordova-plugin-device": "2.0.2",
+    "cordova-plugin-file": "^8.0.1",
+    "cordova-plugin-filepath": "^1.6.0",
     "cordova-plugin-ionic-keyboard": "^2.0.5",
     "cordova-plugin-ionic-webview": "^5.0.0",
     "cordova-plugin-splashscreen": "5.0.2",
@@ -70,7 +76,14 @@
       "cordova-plugin-device": {},
       "cordova-plugin-splashscreen": {},
       "cordova-plugin-ionic-webview": {},
-      "cordova-plugin-ionic-keyboard": {}
+      "cordova-plugin-ionic-keyboard": {},
+      "cordova-plugin-camera": {
+        "ANDROIDX_CORE_VERSION": "1.6.+"
+      },
+      "cordova-plugin-filepath": {},
+      "cordova-plugin-file": {
+        "ANDROIDX_WEBKIT_VERSION": "1.4.0"
+      }
     },
     "platforms": [
       "android"
