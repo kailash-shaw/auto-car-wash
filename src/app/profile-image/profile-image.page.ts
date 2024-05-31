@@ -153,66 +153,6 @@ export class ProfileImagePage implements OnInit {
     toast.present();
   }
 
-  /*async checkCameraPermission() {
-    alert(55);
-    await this.diagnostic
-      .getPermissionAuthorizationStatus(this.diagnostic.permission.CAMERA)
-      .then(async (status) => {
-        alert('status');
-        alert(status);
-        if (status === this.diagnostic.permissionStatus.GRANTED) {
-          alert(1);
-          return await this.selectImage();
-        } else if (status === this.diagnostic.permissionStatus.DENIED_ALWAYS) {
-          alert(2);
-          await this.showSettingsRedirect();
-        } else if (status === this.diagnostic.permissionStatus.NOT_REQUESTED) {
-          alert(3);
-          return await this.requestCameraPermission();
-        }
-      })
-      .catch((err) => console.error(err));
-  }*/
-
-  /*async requestCameraPermission() {
-    alert('camera request');
-    await this.diagnostic
-      .requestRuntimePermission(this.diagnostic.permission.CAMERA)
-      .then(async (status) => {
-        alert('request permission');
-        alert(status);
-        if (status === this.diagnostic.permissionStatus.GRANTED) {
-          alert('granted');
-          return await this.selectImage();
-        } else {
-          alert('Camera permission denied');
-        }
-      });
-  }*/
-
-  /*async showSettingsRedirect() {
-    const alert = await this.alertCtrl.create({
-      header: 'Camera Permission',
-      message:
-        'Camera access is required for this feature. Please enable it in the app settings.',
-      buttons: [
-        {
-          text: 'Cancel',
-          role: 'cancel',
-          cssClass: 'secondary',
-        },
-        {
-          text: 'Open Settings',
-          handler: () => {
-            this.diagnostic.switchToSettings();
-          },
-        },
-      ],
-    });
-
-    await alert.present();
-  }*/
-
   /***:- select images -:****/
   async selectImage() {
     const actionSheet = await this.actionSheetController.create({
@@ -288,69 +228,8 @@ export class ProfileImagePage implements OnInit {
           newFileName = d + '.jpg';
         this.copyFileToLocalDir(correctPath, currentName, newFileName);
       }
-      /*
-      this.crop
-        .crop(imagePath, { quality: 100, targetWidth: -1, targetHeight: -1 })
-        .then(
-          async (newImage: any) => {
-            imagePath = await newImage;
-            if (
-              this.plt.is('android') &&
-              sourceType === this.camera.PictureSourceType.PHOTOLIBRARY
-            ) {
-
-
-              const filePath = imagePath;
-
-              const correctPath = filePath.substr(
-                0,
-                filePath.lastIndexOf('/') + 1
-              );
-
-              const currentName = imagePath.substring(
-                imagePath.lastIndexOf('/') + 1,
-                imagePath.lastIndexOf('?')
-              );
-              const d = +new Date();
-              const newFileName = d + '.jpg';
-              this.copyFileToLocalDir(correctPath, currentName, newFileName);
-
-            } else {
-              imagePath = imagePath.split('?')[0];
-              const copyPath = imagePath;
-              const splitPath = copyPath.split('/');
-
-              const imageName = splitPath[splitPath.length - 1];
-              const filePath = imagePath.split(imageName)[0];
-              const filePathName = imagePath.split(imageName)[1];
-
-              const correctPath = filePath;
-              const currentName = imageName;
-
-              const d = +new Date();
-              const newFileName = d + '.jpg';
-
-              this.copyFileToLocalDir(correctPath, currentName, newFileName);
-            }
-
-            //this.checkEmptyValue();
-          },
-          (error: any) => console.error('Error cropping image', error)
-        );*/
     });
   }
-
-  /*
-  cropImage(fileUrl:any) {
-    this.crop.crop(fileUrl, { quality: 50 }).then(
-      (newPath:any) => {
-        // this.showCroppedImage( newPath.split( '?' )[0] )
-      },
-      (error) => {
-        alert('Error cropping image' + error);
-      }
-    );
-  }*/
 
   copyFileToLocalDir(namePath: any, currentName: any, newFileName: any) {
     this.file
@@ -370,7 +249,7 @@ export class ProfileImagePage implements OnInit {
     try {
       const filePath = this.file.dataDirectory + name;
       const resPath = this.pathForImage(filePath);
-      // const user_info=this.fullData[0];
+
       const newEntry = {
         name,
         image_path: resPath,
@@ -379,13 +258,8 @@ export class ProfileImagePage implements OnInit {
 
       this.imageData = newEntry;
 
-      /* this.fullData = [];
-      this.fullData.push(newEntry);
-      this.fullData = this.fullData.reverse();
-      // this.checkEmptyValue();
-      this.validateSubmitBtn = true;*/
-      this.ref.detectChanges(); // trigger change detection cycle
-      //} );
+      this.ref.detectChanges();
+      // trigger change detection cycle
     } catch (err: any) {
       alert(err.error.message);
     }
