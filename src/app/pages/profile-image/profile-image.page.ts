@@ -281,82 +281,85 @@ export class ProfileImagePage implements OnInit {
 
   async uploadImageData(values: any) {
     if (this.imageData.filePath) {
-      await this.file
-        .resolveLocalFilesystemUrl(this.imageData.filePath)
-        .then(async (entry: any) => {
-          await (entry as FileEntry).file(async (file: any) => {
-            const reader: any = new FileReader();
-            const imgData = new FormData();
-            reader.onloadend = async () => {
-              const imgBlob = new Blob([reader.result], {
-                type: file.type,
-              });
-
-              imgData.append('image', imgBlob, file.name);
-              imgData.append('name', values.name);
-              imgData.append('user_id', this.userInfo.user_id);
-              imgData.append('email', values.email);
-              imgData.append('phone', values.phone);
-              imgData.append('address', values.address);
-            };
-
-            reader.readAsArrayBuffer(file);
-            const loading = await this.loadingController.create();
-            await loading.present();
-            await this.api
-              .authApiPostFile(`${this.fileUploadUrl}`, imgData, true)
-              .then(
-                async (res: any) => {
-                  loading.dismiss();
-                  if (res.success) {
-                    alert('Your profile has been updated successful.');
-                    await this.getUserDetails();
-                    return;
-                  } else {
-                    alert(JSON.stringify(res));
-                    this.presentToast('File upload failed.');
-                    this.loginErr.errStatus = true;
-                    this.loginErr.msg = res.message;
-                    this.loginErr.color = 'danger';
-
-                    setTimeout(() => {
-                      this.loginErr.errStatus = false;
-                    }, 10000);
-                    // loading.dismiss();
-                  }
-                },
-                (err) => {
-                  console.log('err', err);
-                  if (err.status === 401) {
-                    alert(err.error.message);
-                    localStorage.clear();
-                    this.route.navigate(['/login']);
-                  } else {
-                    alert('file upload err:=> ' + JSON.stringify(err));
-                    loading.dismiss();
-                  }
-                }
-              )
-              .catch((err) => {
-                {
-                  loading.dismiss();
-                  console.log('err', err);
-                  if (err.status === 401) {
-                    alert(err.error.message);
-                  } else {
-                    alert('file upload catch:=> ' + JSON.stringify(err));
-                    loading.dismiss();
-                  }
-                }
-              });
-          });
-        })
-        .catch((err: any) => {
-          this.presentToast('Error while reading file.');
-        });
+      await this.dataWithFile(values);
     } else {
       await this.formDataOnly(values);
     }
+  }
+  async dataWithFile(values: any) {
+    await this.file
+      .resolveLocalFilesystemUrl(this.imageData.filePath)
+      .then(async (entry: any) => {
+        await (entry as FileEntry).file(async (file: any) => {
+          const reader: any = new FileReader();
+          const imgData = new FormData();
+          reader.onloadend = async () => {
+            const imgBlob = new Blob([reader.result], {
+              type: file.type,
+            });
+
+            imgData.append('image', imgBlob, file.name);
+            imgData.append('name', values.name);
+            imgData.append('user_id', this.userInfo.user_id);
+            imgData.append('email', values.email);
+            imgData.append('phone', values.phone);
+            imgData.append('address', values.address);
+          };
+
+          reader.readAsArrayBuffer(file);
+          const loading = await this.loadingController.create();
+          await loading.present();
+          await this.api
+            .authApiPostFile(`${this.fileUploadUrl}`, imgData, true)
+            .then(
+              async (res: any) => {
+                loading.dismiss();
+                if (res.success) {
+                  alert('Your profile has been updated successful.');
+                  await this.getUserDetails();
+                  return;
+                } else {
+                  alert(JSON.stringify(res));
+                  this.presentToast('File upload failed.');
+                  this.loginErr.errStatus = true;
+                  this.loginErr.msg = res.message;
+                  this.loginErr.color = 'danger';
+
+                  setTimeout(() => {
+                    this.loginErr.errStatus = false;
+                  }, 10000);
+                  // loading.dismiss();
+                }
+              },
+              (err) => {
+                console.log('err', err);
+                if (err.status === 401) {
+                  alert(err.error.message);
+                  localStorage.clear();
+                  this.route.navigate(['/login']);
+                } else {
+                  alert('file upload err:=> ' + JSON.stringify(err));
+                  loading.dismiss();
+                }
+              }
+            )
+            .catch((err) => {
+              {
+                loading.dismiss();
+                console.log('err', err);
+                if (err.status === 401) {
+                  alert(err.error.message);
+                } else {
+                  alert('file upload catch:=> ' + JSON.stringify(err));
+                  loading.dismiss();
+                }
+              }
+            });
+        });
+      })
+      .catch((err: any) => {
+        this.presentToast('Error while reading file.');
+      });
   }
 
   async formDataOnly(values: any) {
