@@ -61,6 +61,14 @@ const routes: Routes = [
             (m) => m.CarsQueuePageModule
           ),
       },
+
+      {
+        path: 'profile-image',
+        loadChildren: () =>
+          import('../profile-image/profile-image.module').then(
+            (m) => m.ProfileImagePageModule
+          ),
+      },
     ],
   },
 ];
