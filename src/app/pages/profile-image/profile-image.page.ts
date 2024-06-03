@@ -310,6 +310,7 @@ export class ProfileImagePage implements OnInit {
                   loading.dismiss();
                   if (res.success) {
                     alert('Your profile has been updated successful.');
+                    await this.getUserDetails();
                     return;
                   } else {
                     alert(JSON.stringify(res));
@@ -356,8 +357,6 @@ export class ProfileImagePage implements OnInit {
     } else {
       await this.formDataOnly(values);
     }
-
-    await this.getUserDetails();
   }
 
   async formDataOnly(values: any) {
@@ -368,6 +367,8 @@ export class ProfileImagePage implements OnInit {
         async (res: any) => {
           if (res.success) {
             alert('Your profile has been updated successful.');
+            await this.getUserDetails();
+            return;
           } else {
             const errData = res.data;
             this.loginErr.errStatus = true;
