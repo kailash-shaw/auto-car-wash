@@ -7,20 +7,20 @@
       <ng-container *ngIf="currentTab != 'dashboard'">
         <ion-icon src="../../../assets/app-icons/home-icon.svg"></ion-icon>
       </ng-container>
-      
+
       <div class="label">Home</div>
-      
+
     </ion-tab-button>
 
-    <ion-tab-button tab="profile" class="tab-btn">
-      <ng-container *ngIf="currentTab == 'profile'">
+    <ion-tab-button tab="profile-image" class="tab-btn">
+      <ng-container *ngIf="currentTab == 'profile-image'">
         <ion-icon src="../../../assets/app-icons/profile-icon-selected.svg"></ion-icon>
       </ng-container>
 
-      <ng-container *ngIf="currentTab != 'profile'">
+      <ng-container *ngIf="currentTab != 'profile-image'">
         <ion-icon src="../../../assets/app-icons/profile-icon.svg"></ion-icon>
       </ng-container>
-      
+
       <div class="label">Profile</div>
     </ion-tab-button>
 

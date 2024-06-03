@@ -14,29 +14,20 @@ import {
   Validators,
 } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-// import { ImageViewerComponent } from '../shared/components/image-viewer/image-viewer.component';
 import { Router, ActivatedRoute } from '@angular/router';
+
 import {
   Camera,
   CameraOptions,
   PictureSourceType,
 } from '@awesome-cordova-plugins/camera/ngx';
-// import { NativeStorage } from '@ionic-native/native-storage/ngx';
-// import { Crop } from '@ionic-native/crop/ngx';
-
 import { File, FileEntry } from '@awesome-cordova-plugins/file/ngx';
 import { WebView } from '@awesome-cordova-plugins/ionic-webview/ngx';
-// import { Storage } from '@ionic/storage';
 import { FilePath } from '@awesome-cordova-plugins/file-path/ngx';
 
-import { finalize } from 'rxjs/operators';
-// import { Diagnostic } from '@ionic-native/diagnostic/ngx';
+import { ApiService } from '../../services/api.service';
+import { HelperService } from '../../services/helper.service';
 
-const STORAGE_KEY = 'MahavirSolutions';
-
-import { ApiService } from '../services/api.service';
-import { HelperService } from '../services/helper.service';
-// import { AndroidPermissions } from '@ionic-native/android-permissions/ngx';
 @Component({
   selector: 'app-profile-image',
   templateUrl: './profile-image.page.html',
@@ -76,21 +67,12 @@ export class ProfileImagePage implements OnInit {
   constructor(
     private helperService: HelperService,
     private formBuilder: FormBuilder,
-    private activatedRoute: ActivatedRoute,
-    private router: ActivatedRoute,
     private route: Router,
-    // private data: MasterDataService,
-
     public alertCtrl: AlertController,
     private loadingCtrl: LoadingController,
     public modalController: ModalController,
-
     private api: ApiService,
-    private renderer: Renderer2,
-
     private camera: Camera,
-    // private crop: Crop,
-
     private file: File,
     private http: HttpClient,
     private webview: WebView,
@@ -99,7 +81,7 @@ export class ProfileImagePage implements OnInit {
     private plt: Platform,
     private loadingController: LoadingController,
     private ref: ChangeDetectorRef,
-    private filePath: FilePath // private storage: NativeStorage
+    private filePath: FilePath
   ) {}
 
   customPopoverOptions: any = {
@@ -121,7 +103,6 @@ export class ProfileImagePage implements OnInit {
       password: new FormControl('', Validators.compose([Validators.required])),
     });
 
-    // this.service = localStorage.getItem('service');
     this.imageData = {
       name: '',
       image_path: '',
@@ -148,7 +129,9 @@ export class ProfileImagePage implements OnInit {
     await this.api.authApiPostData(`${this.url}`, data, true).then(
       async (res: any) => {
         this.userDetails = await res;
-
+        this.imageData = {
+          image_path: this.userDetails.image,
+        };
         this.validationsForm.patchValue({
           name: this.userDetails.name ? this.userDetails.name : '',
           phone: this.userDetails.phone ? this.userDetails.phone : '',
@@ -218,23 +201,18 @@ export class ProfileImagePage implements OnInit {
         this.plt.is('android') &&
         sourceType === this.camera.PictureSourceType.PHOTOLIBRARY
       ) {
-        alert('PHOTOLIBRARY');
         imagePath = 'file://' + imagePath;
 
         this.filePath.resolveNativePath(imagePath).then(
           (filePath) => {
-            alert(filePath);
-
             const correctPath = filePath.substr(
               0,
               filePath.lastIndexOf('/') + 1
             );
-            alert(correctPath);
             const currentName = imagePath.substring(
               imagePath.lastIndexOf('/') + 1,
               imagePath.lastIndexOf('?')
             );
-            alert(currentName);
             const d = +new Date(),
               newFileName = d + '.jpg';
             this.copyFileToLocalDir(correctPath, currentName, newFileName);
@@ -246,7 +224,6 @@ export class ProfileImagePage implements OnInit {
           }
         );
       } else {
-        alert('else');
         const currentName = imagePath.substr(imagePath.lastIndexOf('/') + 1);
         const correctPath = imagePath.substr(0, imagePath.lastIndexOf('/') + 1);
         const d = +new Date(),
@@ -304,8 +281,6 @@ export class ProfileImagePage implements OnInit {
 
   async uploadImageData(values: any) {
     if (this.imageData.filePath) {
-      console.log('this.imageData', this.imageData);
-
       await this.file
         .resolveLocalFilesystemUrl(this.imageData.filePath)
         .then(async (entry: any) => {
@@ -363,11 +338,10 @@ export class ProfileImagePage implements OnInit {
               )
               .catch((err) => {
                 {
+                  loading.dismiss();
                   console.log('err', err);
                   if (err.status === 401) {
                     alert(err.error.message);
-                    localStorage.clear();
-                    this.route.navigate(['/login']);
                   } else {
                     alert('file upload catch:=> ' + JSON.stringify(err));
                     loading.dismiss();
@@ -380,22 +354,20 @@ export class ProfileImagePage implements OnInit {
           this.presentToast('Error while reading file.');
         });
     } else {
-      console.log('else part');
-
-      await this.onSubmit(values);
+      await this.formDataOnly(values);
     }
+
+    await this.getUserDetails();
   }
 
-  async onSubmit(values: any) {
+  async formDataOnly(values: any) {
     if (this.validationsForm.valid) {
-      console.log(values, this.userInfo.user_id);
-
       values.user_id = this.userInfo.user_id;
 
       await this.api.authApiPostData(this.apiUrl, values, true).then(
         async (res: any) => {
           if (res.success) {
-            alert('data uploaded');
+            alert('Your profile has been updated successful.');
           } else {
             const errData = res.data;
             this.loginErr.errStatus = true;
@@ -406,7 +378,7 @@ export class ProfileImagePage implements OnInit {
             }, 30000);
           }
         },
-        (err) => alert('data upload error: ' + JSON.stringify(err))
+        (err) => alert('form data upload error: ' + JSON.stringify(err))
       );
     } else {
       return this.markFormGroupTouched(this.validationsForm);
@@ -428,9 +400,7 @@ export class ProfileImagePage implements OnInit {
         {
           text: 'Yes',
           handler: async (data) => {
-            // await this.deleteFileFromLocalStorage( imgEntry );
-            this.fullData.splice(index, 1);
-            // this.checkEmptyValue();
+            await this.deleteFileFromLocalStorage(imgEntry);
           },
         },
       ],
@@ -438,141 +408,23 @@ export class ProfileImagePage implements OnInit {
     });
     await prompt.present();
   }
-  /*
-  deleteFileFromLocalStorage(imgEntry: any) {
-    this.storage.getItem(STORAGE_KEY).then(
-      (images) => {
-        const arr = JSON.parse(images);
-        const filtered = arr.filter((name) => name !== imgEntry.name);
-        this.storage.setItem(STORAGE_KEY, JSON.stringify(filtered));
 
-        const correctPath = imgEntry.filePath.substr(
-          0,
-          imgEntry.filePath.lastIndexOf('/') + 1
-        );
-
-        this.file.removeFile(correctPath, imgEntry.name).then(
-          (res) => {
-            this.ref.detectChanges(); // trigger change detection cycle
-            // this.presentToast( 'File removed.' );
-          },
-          (err) => alert('local file delete error :' + JSON.stringify(err))
-        );
-      },
-      (err) => alert('storage file error: ' + JSON.stringify(err))
+  /***:- delete images -:***/
+  async deleteFileFromLocalStorage(imgEntry: any) {
+    const correctPath = imgEntry.filePath.substr(
+      0,
+      imgEntry.filePath.lastIndexOf('/') + 1
     );
-  }
 
-  async picZoom(src: string, note: string) {
-    // this.helperService.alert(this.domSanitizer.bypassSecurityTrustUrl(src));
-    const modal = await this.modalController.create({
-      component: ImageViewerComponent,
-      componentProps: {
-        imgSource: src,
-        imgTitle: note,
-        imgDescription: src,
+    this.file.removeFile(correctPath, imgEntry.name).then(
+      (res) => {
+        this.ref.detectChanges();
+        this.presentToast('File removed.');
       },
-      cssClass: 'modal-fullscreen',
-      keyboardClose: true,
-      showBackdrop: true,
-    });
-
-    return await modal.present();
-  }*/
-
-  /***:- update array -:***/
-  /*
-  async updateOpt(e, index, type) {
-    console.log('services', e.target.value);
-
-    this.fullData = await this.fullData.map((val, i) => {
-      if (i === index) {
-
-        let value = e.target.value;
-        if (type == 'service') {
-
-          value = e.detail.value;
-          value = value.toString();
-        }
-        val[type] = value;
-      }
-      return val;
-    });
-    this.checkEmptyValue();
-    console.log(this.fullData);
+      (err) => alert('local file delete error :' + JSON.stringify(err))
+    );
+    this.imageData = {};
   }
-
-  checkEmptyValue() {
-    let count = 0;
-    this.fullData.map((e, i) => {
-      if (
-        !e.first_name ||
-        !e.last_name ||
-        !e.address ||
-        !e.phone ||
-        !e.service ||
-        !e.experience
-      ) {
-        count++;
-      }
-    });
-
-    if (count > 0) {
-      this.validateSubmitBtn = true;
-    } else {
-      this.validateSubmitBtn = false;
-    }
-  }
-
-  setData(data) {
-    localStorage.setItem('userInfo', JSON.stringify(data));
-  }*/
-
-  /*
-  async onSubmit(values: any) {
-    if (this.validationsForm.valid) {
-      if (this.fullData.length == 0) {
-        alert('Please select the hospital image.');
-        return false;
-      }
-
-      await this.api.postApiData(this.url, values, true).then(
-        async (res: any) => {
-          if (res.success) {
-            const ID = await res.data.id;
-            if (this.fullData.length > 0) {
-              await this.startUpload(ID);
-            }
-          } else {
-            const errData = res.data;
-            this.loginErr.errStatus = true;
-            this.loginErr.color = 'danger';
-            if (errData.authorizePersonPhone) {
-              this.loginErr.msg = errData.authorizePersonPhone[0];
-            }
-            if (errData.authorizePersonEmail) {
-              this.loginErr.msg = errData.authorizePersonEmail[0];
-            }
-            setTimeout(() => {
-              this.loginErr.errStatus = false;
-            }, 30000);
-          }
-        },
-        (err) => alert('data upload error: ' + JSON.stringify(err))
-      );
-    } else {
-      //this.markFormGroupTouched(this.validationsForm);
-      return false;
-    }
-  }*/
-
-  /* textToLower(event) {
-    console.log(event.target.value);
-
-    this.validationsForm
-      .get('authorizePersonEmail')
-      .setValue(event.target.value.toLowerCase());
-  }*/
 
   private markFormGroupTouched(formGroup: FormGroup) {
     Object.values(formGroup.controls).forEach((control) => {

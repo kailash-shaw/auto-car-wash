@@ -1,24 +1,7 @@
-<!-- <ion-content [fullscreen]="true">
-  <div class="app-logo-cont">
-    <div class="app-logo">
-      <img *ngIf="imageData.image_path" src="{{ imageData.image_path }}" alt="" />
-      <img *ngIf="!imageData.image_path" src="../../../assets/app-images/profile-pic.png" alt="" />
-    </div>
-    <div class="camera-btn" (click)="selectImage()">
-      <ion-button shape="round">
-        <ion-icon slot="icon-only" src="../../../assets/app-icons/camera-icon.svg"></ion-icon>
-      </ion-button>
-    </div>
-  </div>
-</ion-content> -->
-
-
-
-
 <ion-content [fullscreen]="true">
   <div class="app-logo-cont">
     <div class="app-logo">
-      <img *ngIf="imageData.image_path" src="{{ imageData.image_path }}" alt="" />
+      <img *ngIf="imageData.image_path" src="{{ imageData.image_path }}" alt="{{ imageData.image_path }}" />
       <img *ngIf="!imageData.image_path" src="../../../assets/app-images/profile-pic.png" alt="" />
     </div>
     <div class="camera-btn">
