@@ -44,51 +44,34 @@ import { HelperService } from '../services/helper.service';
 })
 export class ProfileImagePage implements OnInit {
   res: any;
-  keepLogin = true;
+
   loginErr: any = {
     errStatus: false,
     msg: '',
     color: 'success',
   };
 
-  slideOpts = {
-    initialSlide: 0,
-    speed: 400,
-  };
-
   validateSubmitBtn = true;
 
-  url: any = 'hospital-register';
-  fileUploadUrl: any = 'hospital-image-upload';
-  countryUrl: any = 'country';
-  cityUrl: any = 'city';
+  fileUploadUrl: any = 'cwo/user/update';
 
   images = [];
 
-  typeId: any;
-  pageTitle: any;
-  jobDetail: any;
-
-  quest: any;
   fullData: any;
   imageData: any;
 
-  postData = [];
-  postImage = [];
-  catIndex: any;
-
-  arrLen: any;
-  incrLen: any;
-  incrImg: any = 0;
-  arrImg: any;
-
   userInfo: any;
-
   sync: any;
-
   service: any;
-  countryData: any;
-  cityData: any;
+
+  userDetails: any = [];
+
+  urlTypeName: any;
+  url: any = 'cwo/user/detail';
+
+  apiUrl: any = 'cwo/user/update';
+  validationsForm: FormGroup;
+  validationMessages = this.helperService.validationMessageProfileUpdate();
 
   constructor(
     private helperService: HelperService,
@@ -119,20 +102,62 @@ export class ProfileImagePage implements OnInit {
     private filePath: FilePath // private storage: NativeStorage
   ) {}
 
-  validationsForm: FormGroup;
-  validationMessages = this.helperService.validationMessage();
-
   customPopoverOptions: any = {
     cssClass: 'popoverCss',
   };
 
   async ngOnInit() {
-    this.service = localStorage.getItem('service');
+    this.validationsForm = this.formBuilder.group({
+      name: new FormControl('', Validators.compose([Validators.required])),
+      phone: new FormControl('', Validators.compose([Validators.required])),
+      address: new FormControl('', Validators.compose([Validators.required])),
+      email: new FormControl(
+        '',
+        Validators.compose([
+          Validators.required,
+          Validators.pattern('^[a-z]+[a-z0-9._]+@[a-z]+.[a-z.]{2,5}$'),
+        ])
+      ),
+      password: new FormControl('', Validators.compose([Validators.required])),
+    });
+
+    // this.service = localStorage.getItem('service');
     this.imageData = {
       name: '',
       image_path: '',
       filePath: '',
     };
+  }
+
+  async ionViewDidEnter() {
+    await this.load();
+  }
+
+  async load() {
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
+
+    /***:- Load Jobs Data -:***/
+    await this.getUserDetails();
+  }
+
+  async getUserDetails() {
+    let data = {
+      user_id: this.userInfo.user_id,
+    };
+    await this.api.authApiPostData(`${this.url}`, data, true).then(
+      async (res: any) => {
+        this.userDetails = await res;
+
+        this.validationsForm.patchValue({
+          name: this.userDetails.name ? this.userDetails.name : '',
+          phone: this.userDetails.phone ? this.userDetails.phone : '',
+          email: this.userDetails.email ? this.userDetails.email : '',
+          address: this.userDetails.address ? this.userDetails.address : '',
+        });
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
   }
 
   pathForImage(img: any) {
@@ -266,119 +291,125 @@ export class ProfileImagePage implements OnInit {
   }
 
   /***:- post api data -:***/
-  async startUpload(issueId: any) {
-    this.incrLen = 0;
-    this.arrLen = this.fullData.length;
-    // await this.uploadImageData();
+  async startUpload(values: any) {
     const loading = await this.loadingCtrl.create();
     await loading.present();
 
     return new Promise(async (resolve, reject) => {
-      await this.uploadImageData(issueId);
+      await this.uploadImageData(values);
       await loading.dismiss();
       return resolve(true);
     });
   }
 
-  async uploadImageData(issueId: any) {
-    if (this.incrLen < this.arrLen) {
-      const imgEntry = this.fullData[this.incrImg];
+  async uploadImageData(values: any) {
+    if (this.imageData.filePath) {
+      console.log('this.imageData', this.imageData);
 
-      if (imgEntry.filePath) {
-        await this.file
-          .resolveLocalFilesystemUrl(imgEntry.filePath)
-          .then(async (entry: any) => {
-            await (entry as FileEntry).file(async (file: any) => {
-              const reader: any = new FileReader();
-              const imgData = new FormData();
-              reader.onloadend = async () => {
-                const imgBlob = new Blob([reader.result], {
-                  type: file.type,
-                });
+      await this.file
+        .resolveLocalFilesystemUrl(this.imageData.filePath)
+        .then(async (entry: any) => {
+          await (entry as FileEntry).file(async (file: any) => {
+            const reader: any = new FileReader();
+            const imgData = new FormData();
+            reader.onloadend = async () => {
+              const imgBlob = new Blob([reader.result], {
+                type: file.type,
+              });
 
-                imgData.append('file', imgBlob, file.name);
-                imgData.append('id', issueId);
-              };
+              imgData.append('image', imgBlob, file.name);
+              imgData.append('name', values.name);
+              imgData.append('user_id', this.userInfo.user_id);
+              imgData.append('email', values.email);
+              imgData.append('phone', values.phone);
+              imgData.append('address', values.address);
+            };
 
-              reader.readAsArrayBuffer(file);
-              const loading = await this.loadingController.create();
-              await loading.present();
-              await this.api
-                .authApiPostFile(
-                  `${this.fileUploadUrl}/${issueId}`,
-                  imgData,
-                  true
-                )
-                .then(
-                  async (res: any) => {
+            reader.readAsArrayBuffer(file);
+            const loading = await this.loadingController.create();
+            await loading.present();
+            await this.api
+              .authApiPostFile(`${this.fileUploadUrl}`, imgData, true)
+              .then(
+                async (res: any) => {
+                  loading.dismiss();
+                  if (res.success) {
+                    alert('Your profile has been updated successful.');
+                    return;
+                  } else {
+                    alert(JSON.stringify(res));
+                    this.presentToast('File upload failed.');
+                    this.loginErr.errStatus = true;
+                    this.loginErr.msg = res.message;
+                    this.loginErr.color = 'danger';
+
+                    setTimeout(() => {
+                      this.loginErr.errStatus = false;
+                    }, 10000);
+                    // loading.dismiss();
+                  }
+                },
+                (err) => {
+                  console.log('err', err);
+                  if (err.status === 401) {
+                    alert(err.error.message);
+                    localStorage.clear();
+                    this.route.navigate(['/login']);
+                  } else {
+                    alert('file upload err:=> ' + JSON.stringify(err));
                     loading.dismiss();
-                    if (res.success) {
-                      this.incrLen++;
-                      if (this.incrLen === this.arrLen) {
-                        // const user=await res.data.user;
-                        localStorage.removeItem('service');
-                        alert(
-                          'Your hospital registration has been successful.'
-                        );
-
-                        this.route.navigate(['/login']);
-                        return;
-                      } else {
-                        await this.uploadImageData(issueId);
-                      }
-                    } else {
-                      alert(JSON.stringify(res));
-                      this.presentToast('File upload failed.');
-                      this.loginErr.errStatus = true;
-                      this.loginErr.msg = res.message;
-                      this.loginErr.color = 'danger';
-
-                      setTimeout(() => {
-                        this.loginErr.errStatus = false;
-                      }, 10000);
-                      // loading.dismiss();
-                    }
-                  },
-                  (err) => {
-                    console.log('err', err);
-                    if (err.status === 401) {
-                      alert(err.error.message);
-                      localStorage.clear();
-                      this.route.navigate(['/login']);
-                    } else {
-                      alert('file upload err:=> ' + JSON.stringify(err));
-                      loading.dismiss();
-                    }
                   }
-                )
-                .catch((err) => {
-                  {
-                    console.log('err', err);
-                    if (err.status === 401) {
-                      alert(err.error.message);
-                      localStorage.clear();
-                      this.route.navigate(['/login']);
-                    } else {
-                      alert('file upload catch:=> ' + JSON.stringify(err));
-                      loading.dismiss();
-                    }
+                }
+              )
+              .catch((err) => {
+                {
+                  console.log('err', err);
+                  if (err.status === 401) {
+                    alert(err.error.message);
+                    localStorage.clear();
+                    this.route.navigate(['/login']);
+                  } else {
+                    alert('file upload catch:=> ' + JSON.stringify(err));
+                    loading.dismiss();
                   }
-                });
-            });
-          })
-          .catch((err: any) => {
-            this.presentToast('Error while reading file.');
+                }
+              });
           });
-      } else {
-        alert('Please upload at least one service issue file.');
-      }
+        })
+        .catch((err: any) => {
+          this.presentToast('Error while reading file.');
+        });
     } else {
-      if (this.incrLen === this.arrLen) {
-        this.loginErr.errStatus = true;
-        this.loginErr.msg = 'The file upload done.';
-        this.loginErr.color = 'success';
-        return;
-      }
+      console.log('else part');
+
+      await this.onSubmit(values);
+    }
+  }
+
+  async onSubmit(values: any) {
+    if (this.validationsForm.valid) {
+      console.log(values, this.userInfo.user_id);
+
+      values.user_id = this.userInfo.user_id;
+
+      await this.api.authApiPostData(this.apiUrl, values, true).then(
+        async (res: any) => {
+          if (res.success) {
+            alert('data uploaded');
+          } else {
+            const errData = res.data;
+            this.loginErr.errStatus = true;
+            this.loginErr.color = 'danger';
+            this.loginErr.msg = 'error';
+            setTimeout(() => {
+              this.loginErr.errStatus = false;
+            }, 30000);
+          }
+        },
+        (err) => alert('data upload error: ' + JSON.stringify(err))
+      );
+    } else {
+      return this.markFormGroupTouched(this.validationsForm);
     }
   }
 
@@ -541,7 +572,7 @@ export class ProfileImagePage implements OnInit {
     this.validationsForm
       .get('authorizePersonEmail')
       .setValue(event.target.value.toLowerCase());
-  }
+  }*/
 
   private markFormGroupTouched(formGroup: FormGroup) {
     Object.values(formGroup.controls).forEach((control) => {
@@ -551,5 +582,5 @@ export class ProfileImagePage implements OnInit {
         this.markFormGroupTouched(control);
       }
     });
-  }*/
+  }
 }

@@ -65,8 +65,7 @@ export class ProfilePage implements OnInit {
     });
   }
 
-
-  ionViewDidEnter(){
+  ionViewDidEnter() {
     this.load();
   }
 
@@ -170,9 +169,6 @@ export class ProfilePage implements OnInit {
     await this.api.authApiPostData(this.apiUrl, values, true).then(
       async (res: any) => {
         if (res.success) {
-          // localStorage.setItem('userInfo', JSON.stringify(res));
-          // localStorage.setItem('token', res.token);
-
           this.router.navigate([`/tabs`]);
         } else {
           alert(res.message);
