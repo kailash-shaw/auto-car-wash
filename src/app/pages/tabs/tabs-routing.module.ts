@@ -76,6 +76,11 @@ const routes: Routes = [
             (m) => m.ProfileImagePageModule
           ),
       },
+      {
+        path: 'scan-a-car',
+        loadChildren: () => import('../scan-a-car/scan-a-car.module').then( m => m.ScanACarPageModule)
+      }
+
     ],
   },
 ];
