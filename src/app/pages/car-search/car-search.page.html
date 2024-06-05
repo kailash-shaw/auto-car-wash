@@ -1,0 +1,112 @@
+<ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
+  <ion-toolbar mode="md" class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">
+
+      <ion-searchbar mode="md" style="padding: 0px  !important;" type="text" placeholder="Search"
+        (ionChange)="getItems($event)" spellcheck="true" debounce="500" (ionCancel)="getItems($event)">
+      </ion-searchbar>
+    </ion-title>
+    <!-- <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="search"></ion-icon>
+      </ion-button>
+    </ion-buttons> -->
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="banner">
+    <img src="../../../assets/app-images/car-washed-details-banner.jpg" width="100%" />
+  </div>
+
+  <div class="details-content">
+    <ion-label mode="md" style="padding-left: 0; font-size: 12px;">Search Result(s)</ion-label>
+    <div class="details-box" *ngFor="let car of carDetails; let i = index">
+      <div class="box-title">
+        <div>{{ car.co_fname }} {{ car.co_lname }}</div>
+        <div class="icon-cont">
+          <a href="tel:{{ car.co_phone }}">
+            <ion-button fill="clear" shape="round">
+              <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon>
+
+            </ion-button>
+          </a>
+          <ion-button fill="clear" shape="round">
+            <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon>
+          </ion-button>
+        </div>
+      </div>
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/registration-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Registration Number:</span> {{
+            car.car_registration_no }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
+          <div style="margin-left: 10px; margin-right: 6px;">{{ car.date_washed }} |</div>
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;">{{ car.time_washed }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Wash Type:</span> {{ car.wash_name
+            }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/payment-status-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Payment Status:</span> {{
+            car.payment_status }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/wash-status-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Status:</span> {{ car.status }}
+          </div>
+        </div>
+      </div>
+
+
+      <div style="display: flex; align-items: center; justify-content: flex-end;" *ngIf="car.status_id != 3">
+        <div class="change-status-box">
+          <ion-select label="Change Status " label-placement="floating" [(ngModel)]="car.status_id"
+            (ionChange)="onChangeStatus(car)">
+            <ng-container *ngFor="let stasusItem of statuses;">
+              <ion-select-option [value]="stasusItem.id">{{stasusItem.name}}</ion-select-option>
+            </ng-container>
+          </ion-select>
+        </div>
+      </div>
+
+      <div style="text-align: right; margin-top: 15px;">
+        <ion-label class="item-label">Has he/she Paid?</ion-label>
+        <div style="display: flex; align-items: center; justify-content: flex-end;">
+          <ion-button [disabled]="car.payment_status_id == 1">Click/Tap To Confirm</ion-button>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="details-box" *ngIf="carDetails.length==0;">
+      <div class="box-title">
+        <div>No data found.</div>
+      </div>
+    </div>
+  </div>
+
+
+</ion-content>
