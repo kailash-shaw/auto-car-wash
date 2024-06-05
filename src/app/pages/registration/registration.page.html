@@ -1,0 +1,95 @@
+<ion-content [fullscreen]="true">
+  <div class="app-logo">
+    <img src="../../../assets/app-images/autoclick-logo.png" />
+  </div>
+
+  <div class="page-image">
+    <img src="../../../assets/app-images/login-page-car.jpg" />
+  </div>
+
+  <div style="padding: 0 15px; ">
+    <!-- <div class="form-container">
+      <div class="input-item-cont">
+        <div class="input-item-label">Full Name</div>
+        <div class="input-field-box">
+          <input placeholder="Enter company name" />
+        </div>
+      </div>
+
+      <div class="input-item-cont" style="margin-bottom: 5px;">
+        <div class="input-item-label">Password</div>
+        <div class="input-field-box">
+          <input placeholder="Enter Password" type="password" />
+        </div>
+      </div>
+
+      <div class="input-item-cont">
+        <div class="input-item-label">Email</div>
+        <div class="input-field-box">
+          <input placeholder="Enter email" />
+        </div>
+      </div>
+
+      <div class="input-item-cont">
+        <div class="input-item-label">Phone</div>
+        <div class="input-field-box">
+          <input placeholder="Enter phone" />
+        </div>
+      </div>
+
+      <div class="input-item-cont">
+        <div class="input-item-label">Address</div>
+        <div class="input-field-box" style="margin-bottom: 10px;">
+          <input placeholder="Enter Address" />
+        </div>
+
+        <div class="input-field-box">
+          <input placeholder="Enter city, state, zip etc." />
+        </div>
+      </div>
+
+
+    </div>
+    <ion-button expand="block" (click)="goToPage('login')">Submit</ion-button> -->
+    <form action=" https://sandbox.payfast.co.za​/eng/process" method="post">
+      <input type="hidden" name="merchant_id" value="10000100">
+      <input type="hidden" name="merchant_key" value="46f0cd694581a">
+      <!-- <input type="hidden" name="return_url" value="https://www.example.com/success">
+    <input type="hidden" name="cancel_url" value="https://www.example.com/cancel">
+    <input type="hidden" name="notify_url" value="https://www.example.com/notify"> -->
+
+
+      <input type="hidden" name="amount" value="100.00">
+      <input type="hidden" name="item_name" value="Test Product">
+
+      <ion-button type="submit" expand="block">PayNow</ion-button>
+    </form>
+
+    <form name="PayFastPayNowForm" action="https://payment.payfast.io/eng/process" method="post">
+      <input required type="hidden" name="cmd" value="_paynow">
+      <input required type="hidden" name="receiver" pattern="[0-9]" value="10929733">
+      <input required type="hidden" name="amount" value="100">
+      <input required type="hidden" name="item_name" maxlength="255" value="testing">
+      <input type="hidden" name="item_description" maxlength="255" value="testing des">
+      <table>
+        <tr>
+          <td colspan=2 align=center>
+            <input type="image" src="https://my.payfast.io/images/buttons/PayNow/Light-Large-PayNow.png" alt="Pay Now"
+              title="Pay Now with Payfast">
+          </td>
+        </tr>
+      </table>
+    </form>
+
+
+    <span style="color: #0079CF" (click)="initiatePayment()">pay now</span>
+
+    <div class="sign-up-btn">Already have an Account?
+      <span style="color: #0079CF" (click)="goToPage('login')">Login</span>
+    </div>
+  </div>
+
+
+
+
+</ion-content>

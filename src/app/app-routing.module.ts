@@ -45,7 +45,11 @@ const routes: Routes = [
     canActivate: [LoginCheckService],
     loadChildren: () =>
       import('./pages/sign-up/sign-up.module').then((m) => m.SignUpPageModule),
+  },  {
+    path: 'registration',
+    loadChildren: () => import('./pages/registration/registration.module').then( m => m.RegistrationPageModule)
   },
+
 ];
 
 @NgModule({
