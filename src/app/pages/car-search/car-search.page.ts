@@ -1,0 +1,99 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ApiService } from '../../services/api.service';
+
+@Component({
+  selector: 'app-car-search',
+  templateUrl: './car-search.page.html',
+  styleUrls: ['./car-search.page.scss'],
+})
+export class CarSearchPage implements OnInit {
+  carDetails: any = [];
+  userInfo: any;
+
+  urlTypeName: any;
+  typeName: any;
+  url: any = 'cwo/car-search-list';
+
+  carsInQueueCount: any = 0;
+
+  statuses: any[] = [
+    { id: 0, name: 'In-Queue' },
+    { id: 1, name: 'Started' },
+    { id: 2, name: 'Drying' },
+    { id: 3, name: 'Completed' },
+  ];
+
+  constructor(
+    private router: Router,
+    private api: ApiService,
+    public route: ActivatedRoute
+  ) {}
+
+  ngOnInit() {
+    this.typeName = this.route.snapshot.paramMap.get('type');
+  }
+
+  ionViewDidEnter() {
+    this.load();
+  }
+
+  async load() {
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
+
+    /***:- Load Jobs Data -:***/
+    await this.getRevenueList();
+  }
+
+  async getRevenueList(search_term: any = this.typeName) {
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+      search_term,
+    };
+    await this.api.authApiPostData(`${this.url}`, data, true).then(
+      async (res: any) => {
+        this.carDetails = await res.carList;
+        // this.carsInQueueCount = await res.carsInQueueCount;
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  onChangeStatus(carItem: any) {
+    console.log(carItem);
+    this.changeStatus(carItem);
+  }
+
+  async changeStatus(carItem: any) {
+    let _url = 'wash-status/change';
+    let data = {
+      wash_id: carItem.id,
+      status: carItem.status_id,
+    };
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        this.load();
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  async getItems(ev: any) {
+    const val = ev.target.value;
+    if (val.length >= 3) {
+      await this.getRevenueList(val);
+    }
+    if (val && val.trim() !== '') {
+      /*this.jobsData = this.jobsData.filter((item) => {
+        console.log(item.name.toLowerCase());
+        console.log(item.name.toLowerCase().indexOf(val.toLowerCase()) > -1);
+
+        return item.name.toLowerCase().indexOf(val.toLowerCase()) > -1;
+      });*/
+    } else {
+      await this.getRevenueList();
+    }
+  }
+}

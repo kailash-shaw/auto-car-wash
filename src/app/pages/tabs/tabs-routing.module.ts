@@ -47,6 +47,13 @@ const routes: Routes = [
           ),
       },
       {
+        path: 'car-search/:type',
+        loadChildren: () =>
+          import('../car-search/car-search.module').then(
+            (m) => m.CarSearchPageModule
+          ),
+      },
+      {
         path: 'manual-entry',
         loadChildren: () =>
           import('../manual-entry/manual-entry.module').then(
