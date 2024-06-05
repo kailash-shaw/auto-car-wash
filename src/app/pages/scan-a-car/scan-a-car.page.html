@@ -1,0 +1,83 @@
+<ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
+  <ion-toolbar mode="md" class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Scan-A-Car</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-content style="--background: #f2f2f2">
+    <ion-card mode="ios">
+      <ion-card-content style="background: #FFFFFF;">
+        <div class="barcodeImg">
+          <img src="assets/app-images/barcodeimg.jpg" width="100%"/> 
+        </div>
+        <div class="barcodeText">Get car details by scanning the barcode on the car’s licence disk on the windscreen.</div>
+        
+        <div class="submitScanDiv">
+          <ion-button size="small" (click)="openUpScanner()">Scan A Car</ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    
+    <ion-card style="background: #FFFFFF;" *ngIf="viewScanSection">
+      <ion-card-header>
+        <ion-card-title style="font-size: 16px; font-weight: bold;">Scanned Car Details</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content >
+        <form [formGroup]="carInformationForm" novalidate (ngSubmit)="updateCarInfo()">
+                  <ion-list lines="full">
+            <ion-item>
+              <ion-label position="stacked">Registration No</ion-label>
+              <ion-input  type="text"  [formControl]="carInformationForm.controls['regn_no']" formControlName="regn_no" ></ion-input>
+                      </ion-item>
+  
+            <ion-item>
+              <ion-label position="stacked">Control No</ion-label>
+              <ion-input  type="text"  [formControl]="carInformationForm.controls['control_no']" formControlName="control_no" ></ion-input>
+            </ion-item>
+      
+            <ion-item>
+              <ion-label position="stacked">Body Type</ion-label>
+              <ion-input  type="text"  [formControl]="carInformationForm.controls['btype']" formControlName="btype" ></ion-input>
+            </ion-item>
+                        
+            <ion-item>
+              <ion-label position="stacked">Make</ion-label>
+              <ion-input  type="text"  [formControl]="carInformationForm.controls['make']" formControlName="make" ></ion-input>
+            </ion-item>
+                        
+            <ion-item>
+              <ion-label position="stacked">Engine Number</ion-label>
+              <ion-input  type="text"  [formControl]="carInformationForm.controls['engine_num']" formControlName="engine_num" ></ion-input>
+            </ion-item>
+                        
+            <!-- <ion-item>
+              <ion-label position="stacked">Color</ion-label>
+              <ion-input  type="text"  [formControl]="carInformationForm.controls['Color']" formControlName="Color" ></ion-input>
+            </ion-item> -->
+      
+            <ion-item>
+              <ion-label position="stacked">VIN</ion-label>
+              <ion-input  type="text"  [formControl]="carInformationForm.controls['vin']" formControlName="vin" ></ion-input>
+            </ion-item>
+      
+            <ion-item>
+              <ion-label position="stacked"> Licence Expiry Date</ion-label>
+              <ion-input  [formControl]="carInformationForm.controls['licence_expiry']" formControlName="licence_expiry"></ion-input>
+            </ion-item>
+  
+          </ion-list>
+          
+          <div class="submit-cont">
+            <ion-button size="small" type="submit">Submit</ion-button>
+          </div>
+              </form>
+      </ion-card-content>
+    </ion-card>
+   
+  </ion-content>
+</ion-content>

@@ -49,7 +49,7 @@ const routes: Routes = [
   {
     path: 'profile-image',
     loadChildren: () => import('./profile-image/profile-image.module').then( m => m.ProfileImagePageModule)
-  },
+  }
 ];
 
 @NgModule({
