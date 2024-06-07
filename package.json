@@ -26,6 +26,7 @@
     "@awesome-cordova-plugins/core": "^6.7.0",
     "@awesome-cordova-plugins/file": "^6.7.0",
     "@awesome-cordova-plugins/file-path": "^6.7.0",
+    "@awesome-cordova-plugins/in-app-browser": "^6.7.0",
     "@awesome-cordova-plugins/ionic-webview": "^6.7.0",
     "@ionic/angular": "^8.0.0",
     "@ionic/cordova-builders": "^11.0.0",
@@ -53,6 +54,7 @@
     "cordova-plugin-device": "2.0.2",
     "cordova-plugin-file": "^8.0.1",
     "cordova-plugin-filepath": "^1.6.0",
+    "cordova-plugin-inappbrowser": "^6.0.0",
     "cordova-plugin-ionic-keyboard": "^2.0.5",
     "cordova-plugin-ionic-webview": "^5.0.0",
     "cordova-plugin-splashscreen": "5.0.2",
@@ -86,6 +88,7 @@
       "cordova-plugin-file": {
         "ANDROIDX_WEBKIT_VERSION": "1.4.0"
       },
+      "cordova-plugin-inappbrowser": {},
       "phonegap-plugin-barcodescanner": {
         "ANDROID_SUPPORT_V4_VERSION": "27.+"
       }
