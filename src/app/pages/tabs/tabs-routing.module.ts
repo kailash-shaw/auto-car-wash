@@ -76,6 +76,27 @@ const routes: Routes = [
             (m) => m.ProfileImagePageModule
           ),
       },
+      {
+        path: 'scan-a-car',
+        loadChildren: () =>
+          import('../scan-a-car/scan-a-car.module').then(
+            (m) => m.ScanACarPageModule
+          ),
+      },
+      {
+        path: 'wash-type',
+        loadChildren: () =>
+          import('../wash-type/wash-type.module').then(
+            (m) => m.WashTypePageModule
+          ),
+      },
+      {
+        path: 'driver-details',
+        loadChildren: () =>
+          import('../driver-details/driver-details.module').then(
+            (m) => m.DriverDetailsPageModule
+          ),
+      },
     ],
   },
 ];

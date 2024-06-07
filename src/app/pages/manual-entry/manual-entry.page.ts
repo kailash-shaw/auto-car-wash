@@ -1,40 +1,125 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-
+import { ApiService } from '../../services/api.service';
 @Component({
   selector: 'app-manual-entry',
   templateUrl: './manual-entry.page.html',
   styleUrls: ['./manual-entry.page.scss'],
 })
 export class ManualEntryPage implements OnInit {
-  
-  manualsubmittedForCarInfo:boolean = false;
-	manualInformationForm: FormGroup;
-	driverSection: boolean = false;
+  userInfo: any;
+  carDetails: any;
+  ownerDetails: any;
+  bodyTypeUrl: any = 'get-body-types';
+  manualsubmittedForCarInfo: boolean = false;
+  manualInformationForm: FormGroup;
   bodyTypeArr: any[] = [
-		{"label": "Sedan/Hatch", "value": "Sedan/Hatch"},
-		{"label": "SUV", "value": "SUV"},
-		{"label": "Bakkie", "value": "Bakkie"}
-	]
-	showScanedBtype:boolean = false;
+    { name: 'Sedan/Hatch', id: 'Sedan/Hatch' },
+    { name: 'SUV', id: 'SUV' },
+    { name: 'Bakkie', id: 'Bakkie' },
+  ];
+  showScanedBtype: boolean = false;
+  driverSection: boolean = false;
 
   constructor(
-    private formBuilder: FormBuilder
-  ) { }
+    private formBuilder: FormBuilder,
+    private api: ApiService,
+    private router: Router
+  ) {}
 
   ngOnInit() {
     this.manualInformationForm = this.formBuilder.group({
       regn_no: ['', Validators.required],
       name: ['', Validators.required],
-      mobile: ['', [Validators.required, Validators.pattern('[0-9]{10}')]],
+      // mobile: ['', [Validators.required, Validators.pattern('[0-9]{10}')]],
+      mobile: ['', [Validators.required]],
       btype: ['', Validators.required],
-      email: ['', [Validators.email]]
-      
+      email: ['', [Validators.email]],
     });
   }
 
-  mannualUpdateCarInfo(isSubmit?:boolean){
-    
+  ionViewDidEnter() {
+    this.load();
   }
 
+  async load() {
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
+
+    /***:- Load Jobs Data -:***/
+    await this.getBodyTypeList();
+  }
+
+  async getBodyTypeList() {
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+    };
+    await this.api.authApiPostData(`${this.bodyTypeUrl}`, data, true).then(
+      async (res: any) => {
+        this.bodyTypeArr = await res.body_types;
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  async mannualUpdateCarInfo(data: any) {
+    let carData: any = {
+      car_registration_no: data.regn_no,
+      body_type_id: data.btype,
+    };
+    console.log('this.ownerDetails', this.ownerDetails);
+
+    if (this.carDetails) {
+      carData.car_id = this.carDetails.id;
+      carData.name = data.name;
+      carData.phone = data.mobile;
+      carData.email = data.email;
+
+      this.addCarOwner(carData);
+    } else {
+      this.getCarData(carData);
+    }
+  }
+
+  async addCarOwner(carData: any) {
+    await this.api.authApiPostData(`add-driver-details`, carData, true).then(
+      async (res: any) => {
+        if (res.success) {
+          alert('Driver/Owner updated successfully.');
+          // this.router.navigate(['tabs/wash-type']);
+          this.router.navigateByUrl('/tabs/wash-type', {
+            state: {
+              carDetails: this.carDetails,
+              ownerDetails: this.ownerDetails,
+            },
+          });
+        } else {
+          alert(res.message);
+        }
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  async getCarData(carData: any) {
+    await this.api.authApiPostData(`car/manual-entry`, carData, true).then(
+      async (res: any) => {
+        this.carDetails = await res.car_details;
+        this.ownerDetails = await res.car_owner_details;
+
+        /***:- update form -:***/
+        this.manualInformationForm.patchValue({
+          name: this.ownerDetails.co_fname
+            ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}`
+            : '',
+          mobile: this.ownerDetails.co_phone
+            ? `${this.ownerDetails.co_phone}`
+            : '',
+          email: this.ownerDetails.email ? this.ownerDetails.email : '',
+        });
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
 }

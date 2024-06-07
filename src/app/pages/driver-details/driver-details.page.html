@@ -1,0 +1,68 @@
+<ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
+  <ion-toolbar mode="md" class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/scan-a-car"></ion-back-button>
+    </ion-buttons>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Driver Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" style="--background: #f2f2f2">
+  <ion-card style="background: #FFFFFF;">
+    <ion-card-header>
+      <ion-card-title style="font-size: 16px; font-weight: bold;">Enter Details</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form [formGroup]="manualInformationForm" novalidate (ngSubmit)="addCarOwner(manualInformationForm.value)">
+        <ion-list lines="full">
+
+
+
+
+          <ion-item>
+            <ion-label position="stacked">Driver/Owner Name*</ion-label>
+            <ion-input type="text" required formControlName="name"></ion-input>
+          </ion-item>
+
+          <div class="error-msg"
+            *ngIf="manualInformationForm.controls['name'].hasError('required') && ( manualInformationForm.controls['name'].dirty || manualInformationForm.controls['name'].touched || (!manualInformationForm.controls['name'].valid && manualsubmittedForCarInfo))">
+            Please enter Driver/Owner name</div>
+
+          <ion-item>
+            <ion-label position="stacked">Cell Number*</ion-label>
+            <ion-input type="tel" maxlength="10" pattern="[0-9]{10}" required formControlName="mobile"></ion-input>
+          </ion-item>
+
+          <div class="error-msg"
+            *ngIf="manualInformationForm.controls['mobile'].hasError('required') && ( manualInformationForm.controls['mobile'].dirty || manualInformationForm.controls['mobile'].touched || (!manualInformationForm.controls['mobile'].valid && manualsubmittedForCarInfo))">
+            Please enter your phone number.</div>
+          <div class="error-msg"
+            *ngIf="manualInformationForm.controls['mobile'].invalid && manualInformationForm.controls['mobile'].value!='' && (manualInformationForm.controls['mobile'].dirty)">
+            Please enter valid 10 digit phone number.
+          </div>
+
+          <ion-item>
+            <ion-label position="stacked">Email</ion-label>
+            <ion-input type="text" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
+              formControlName="email"></ion-input>
+          </ion-item>
+
+          <div class="error-msg" *ngIf="manualInformationForm.controls['email'].errors">Please enter a valid email.
+          </div>
+
+
+
+        </ion-list>
+
+        <div class="submit-cont">
+          <ion-button size="small" type="submit">Submit</ion-button>
+          <!-- <ion-button *ngIf="driverSection" size="small" (click)="addDriverInfo()">Submit</ion-button> -->
+        </div>
+
+      </form>
+    </ion-card-content>
+
+  </ion-card>
+
+</ion-content>

@@ -1,0 +1,96 @@
+.header-toolbar {
+    --background: #1c9cea;
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+.barcodeInfo{
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.barcodeText{
+    margin-top: 10px;
+	font-size: 14px;
+	color: #212121;
+}
+
+.submitDiv{
+	text-align: center;
+	margin-top: 30px;
+}
+
+.barcodeContainer {
+    width: 100%;
+    display: flex;
+    height: 80vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-header {
+	background: #f3f3f3;
+}
+
+.card-header-title {
+	text-transform: uppercase;
+    font-size: 15px;
+   
+}
+
+.submitScanDiv {
+	padding: 10px 0 0;
+	text-align: center;
+}
+
+.signUp {
+	color: #36a1d9;
+	font-weight: bold;
+	margin-top: 50px;
+	font-size: 24px;
+}
+
+.washfyCommunity{
+    text-align: center;
+}
+
+
+.error-msg{
+    color: red;
+}
+
+.form-icon {
+	font-size: 14px;
+    padding-top: 22px;
+}
+
+.error-msg{
+	color: red;
+    font-size: 12px;
+    padding: 5px 15px;
+    text-align: right
+}
+
+.carInfoDiv{
+    width: 100%;
+}
+.userInfoDiv
+{
+    width: 100%;
+}
+
+.barcodeImg {
+	width: 50%;
+	max-width: 75px;
+	margin: 0 auto 20px;
+}
+
+.devider {
+	width: 100%;
+	height: 1px;
+	border-top: 1px solid #ccc;
+}
+
+.submit-cont {
+	text-align: center;
+}
