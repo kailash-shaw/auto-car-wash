@@ -86,8 +86,6 @@ export class ManualEntryPage implements OnInit {
     await this.api.authApiPostData(`add-driver-details`, carData, true).then(
       async (res: any) => {
         if (res.success) {
-          alert('Driver/Owner updated successfully.');
-          // this.router.navigate(['tabs/wash-type']);
           this.router.navigateByUrl('/tabs/wash-type', {
             state: {
               carDetails: this.carDetails,

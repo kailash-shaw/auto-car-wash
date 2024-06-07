@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
     </ion-buttons>
-    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Scan-A-Car</ion-title>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Scan A Car</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -23,13 +23,14 @@
       </ion-card-content>
     </ion-card>
 
+
     <ion-card style="background: #FFFFFF;" *ngIf="viewScanSection">
       <ion-card-header>
         <ion-card-title style="font-size: 16px; font-weight: bold;">Scanned Car Details</ion-card-title>
       </ion-card-header>
 
       <ion-card-content>
-        <form [formGroup]="carInformationForm" novalidate (ngSubmit)="updateCarInfo(carInformationForm.values)">
+        <form [formGroup]="carInformationForm" novalidate (ngSubmit)="updateCarInfo(carInformationForm.value)">
           <ion-list lines="full">
             <ion-item>
               <ion-label position="stacked">Registration No</ion-label>
