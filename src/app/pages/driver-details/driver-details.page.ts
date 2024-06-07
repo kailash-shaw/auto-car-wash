@@ -30,33 +30,44 @@ export class DriverDetailsPage implements OnInit {
     this.manualInformationForm = this.formBuilder.group({
       name: ['', Validators.required],
       // mobile: ['', [Validators.required, Validators.pattern('[0-9]{10}')]],
-      mobile: ['', [Validators.required]],
+      phone: ['', [Validators.required]],
 
       email: ['', [Validators.email]],
     });
-  }
-
-  ionViewDidEnter() {
-    this.load();
-  }
-
-  async load() {
-    let userData: any = localStorage.getItem('userInfo');
-    this.userInfo = JSON.parse(userData);
 
     this.carInfo = this.router.getCurrentNavigation()?.extras;
     this.car_registration_no = this.carInfo.state.car_registration_no;
     this.car_id = this.carInfo.state.car_id;
   }
 
+  async ionViewDidEnter() {
+    await this.load();
+
+    await this.getCarData({
+      car_registration_no: this.car_registration_no,
+    });
+  }
+
+  async load() {
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
+  }
+
   async addCarOwner(carData: any) {
     carData.car_id = this.car_id;
+
     await this.api.authApiPostData(`add-driver-details`, carData, true).then(
       async (res: any) => {
         if (res.success) {
-          alert('Driver/Owner saved successfully.');
-          this.getCarData({
+          //alert('Driver/Owner saved successfully.');
+          await this.getCarData({
             car_registration_no: this.car_registration_no,
+          });
+          this.router.navigateByUrl('/tabs/wash-type', {
+            state: {
+              carDetails: this.carDetails,
+              ownerDetails: this.ownerDetails,
+            },
           });
           return;
         } else {
@@ -73,11 +84,14 @@ export class DriverDetailsPage implements OnInit {
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
 
-        this.router.navigateByUrl('/tabs/wash-type', {
-          state: {
-            carDetails: this.carDetails,
-            ownerDetails: this.ownerDetails,
-          },
+        this.manualInformationForm.patchValue({
+          name: this.ownerDetails.co_fname
+            ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}`
+            : '',
+          phone: this.ownerDetails.co_phone
+            ? `${this.ownerDetails.co_phone}`
+            : '',
+          email: this.ownerDetails.email ? this.ownerDetails.email : '',
         });
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))

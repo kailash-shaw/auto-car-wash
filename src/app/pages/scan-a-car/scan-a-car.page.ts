@@ -87,23 +87,26 @@ export class ScanACarPage implements OnInit {
     data.car_registration_no = values.regn_no;
     data.control_no = values.control_no;
     data.car_model = values.make;
-    data.body_type_id = values.btype;
+    // data.body_type_id = values.btype;
+    data.body_type_id = 2;
     data.engine_no = values.engine_num;
     data.vin = values.vin;
 
     await this.api
-      .authApiPostData('car/scan', values, true)
+      .authApiPostData('car/scan', data, true)
       .then(async (res: any) => {
-        if (res.success == true || res.success == 'true') {
-          this.router.navigateByUrl('/tabs/driver-details', {
-            state: {
-              car_registration_no: res.car_registration_no,
-              car_id: res.car_id,
-            },
-          });
-        } else {
-          alert(res.success);
-        }
+        let car_registration_no = await res.car_registration_no;
+        let car_id = await res.car_id;
+        this.router.navigateByUrl('/tabs/driver-details', {
+          state: {
+            car_registration_no: car_registration_no,
+            car_id: car_id,
+          },
+        });
+      })
+      .catch((err) => {
+        alert(err);
+        // console.log('Error', err);
       });
   }
 }

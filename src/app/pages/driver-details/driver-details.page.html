@@ -31,14 +31,14 @@
 
           <ion-item>
             <ion-label position="stacked">Cell Number*</ion-label>
-            <ion-input type="tel" maxlength="10" pattern="[0-9]{10}" required formControlName="mobile"></ion-input>
+            <ion-input type="tel" required formControlName="phone"></ion-input>
           </ion-item>
 
           <div class="error-msg"
-            *ngIf="manualInformationForm.controls['mobile'].hasError('required') && ( manualInformationForm.controls['mobile'].dirty || manualInformationForm.controls['mobile'].touched || (!manualInformationForm.controls['mobile'].valid && manualsubmittedForCarInfo))">
+            *ngIf="manualInformationForm.controls['phone'].hasError('required') && ( manualInformationForm.controls['phone'].dirty || manualInformationForm.controls['phone'].touched || (!manualInformationForm.controls['phone'].valid && manualsubmittedForCarInfo))">
             Please enter your phone number.</div>
           <div class="error-msg"
-            *ngIf="manualInformationForm.controls['mobile'].invalid && manualInformationForm.controls['mobile'].value!='' && (manualInformationForm.controls['mobile'].dirty)">
+            *ngIf="manualInformationForm.controls['phone'].invalid && manualInformationForm.controls['phone'].value!='' && (manualInformationForm.controls['phone'].dirty)">
             Please enter valid 10 digit phone number.
           </div>
 
