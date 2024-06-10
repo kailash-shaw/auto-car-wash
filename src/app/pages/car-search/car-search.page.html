@@ -5,8 +5,8 @@
     </ion-buttons>
     <ion-title mode="md" style="padding-left: 0; font-size: 18px;">
 
-      <ion-searchbar mode="md" style="padding: 0px  !important;" type="text" placeholder="Search"
-        (ionChange)="getItems($event)" spellcheck="true" debounce="500" (ionCancel)="getItems($event)">
+      <ion-searchbar [(ngModel)]="searchTerm" mode="md" style="padding: 0px  !important;" type="text"
+        placeholder="Search" (ionInput)="getItems($event)" spellcheck="true" debounce="500">
       </ion-searchbar>
     </ion-title>
     <!-- <ion-buttons slot="end">
