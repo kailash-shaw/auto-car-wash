@@ -48,6 +48,8 @@
         <splash density="port-xxhdpi" src="resources/android/splash/drawable-port-xxhdpi-screen.png" />
         <splash density="port-xxxhdpi" src="resources/android/splash/drawable-port-xxxhdpi-screen.png" />
         <preference name="AndroidWindowSplashScreenAnimatedIcon" value="resources/android/splash/splash-288x288.png" />
+        <preference name="AndroidPersistentFileLocation" value="Compatibility" />
+        <hook src="./hooks/permission.js" type="after_prepare" />
     </platform>
     <platform name="ios">
         <allow-intent href="itms:*" />
