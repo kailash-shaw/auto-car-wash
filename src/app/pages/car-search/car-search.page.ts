@@ -10,7 +10,7 @@ import { ApiService } from '../../services/api.service';
 export class CarSearchPage implements OnInit {
   carDetails: any = [];
   userInfo: any;
-
+  searchTerm: string = '';
   urlTypeName: any;
   typeName: any;
   url: any = 'cwo/car-search-list';
@@ -32,6 +32,7 @@ export class CarSearchPage implements OnInit {
 
   ngOnInit() {
     this.typeName = this.route.snapshot.paramMap.get('type');
+    this.searchTerm = this.typeName;
   }
 
   ionViewDidEnter() {
@@ -43,10 +44,10 @@ export class CarSearchPage implements OnInit {
     this.userInfo = JSON.parse(userData);
 
     /***:- Load Jobs Data -:***/
-    await this.getRevenueList();
+    await this.getCarDetailList(this.typeName);
   }
 
-  async getRevenueList(search_term: any = this.typeName) {
+  async getCarDetailList(search_term: any) {
     let data = {
       cwo_id: this.userInfo.cwo_id,
       search_term,
@@ -82,18 +83,15 @@ export class CarSearchPage implements OnInit {
 
   async getItems(ev: any) {
     const val = ev.target.value;
-    if (val.length >= 3) {
-      await this.getRevenueList(val);
-    }
-    if (val && val.trim() !== '') {
-      /*this.jobsData = this.jobsData.filter((item) => {
-        console.log(item.name.toLowerCase());
-        console.log(item.name.toLowerCase().indexOf(val.toLowerCase()) > -1);
 
-        return item.name.toLowerCase().indexOf(val.toLowerCase()) > -1;
-      });*/
+    console.log(val);
+
+    if (val.length >= 2) {
+      setTimeout(async () => {
+        await this.getCarDetailList(val);
+      }, 1000);
     } else {
-      await this.getRevenueList();
+      this.carDetails = [];
     }
   }
 }

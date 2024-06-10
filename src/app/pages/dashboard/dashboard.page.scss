@@ -19,6 +19,28 @@
     overflow: hidden;
   }
 
+  .search-result {
+    width: 100%;
+    height: 250px !important;
+    overflow-x: scroll;
+    ion-item {
+      height: 50px;
+      background: #eeeeee;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+  }
+
+  .search-result ion-item:hover {
+    background-color: #1c9cea !important; // Use !important to override any inline styles
+    transition: background-color 0.3s !important;
+    z-index: 999;
+  }
+
   .dashboard-item-container {
     .dashboard-elem {
       margin-bottom: 10px;

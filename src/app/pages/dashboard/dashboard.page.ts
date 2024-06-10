@@ -1,19 +1,37 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuController } from '@ionic/angular';
-
+import { ApiService } from '../../services/api.service';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.page.html',
   styleUrls: ['./dashboard.page.scss'],
 })
 export class DashboardPage implements OnInit {
-  constructor(private router: Router, private menuCtrl: MenuController) {}
+  searchResult: boolean = false;
+  carDetails: any = [];
+  userInfo: any;
+  url: any = 'cwo/car-search-list';
 
-  ngOnInit() {}
+  searchTerm: string = '';
+
+  constructor(
+    private router: Router,
+    private menuCtrl: MenuController,
+    private api: ApiService
+  ) {}
+
+  ngOnInit() {
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
+  }
 
   ionViewDidEnter() {
     this.menuCtrl.enable(true);
+    this.searchTerm = '';
+    this.carDetails = [];
+
+    this.searchResult = false;
   }
 
   navigateToPage(toPage: any) {
@@ -22,22 +40,37 @@ export class DashboardPage implements OnInit {
     }, 500);
   }
 
-  getItems(ev: any) {
-    const val = ev.target.value;
+  async getSearchList(search_term: any) {
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+      search_term,
+    };
+    await this.api.authApiPostData(`${this.url}`, data, true).then(
+      async (res: any) => {
+        this.carDetails = await res.carList;
+        if (this.carDetails.length > 0) {
+          this.searchResult = false;
+        } else {
+          this.searchResult = true;
+        }
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
 
-    if (val.length >= 3) {
-      setTimeout(() => {
-        this.router.navigate(['tabs/car-search/' + `${val}`]);
-      }, 2000);
+  getItems(val: any) {
+    console.log(val);
+    this.router.navigate(['tabs/car-search/' + `${val}`]);
+  }
+
+  filterItems(ev: any) {
+    const val = ev.target.value;
+    if (val.length >= 2) {
+      this.getSearchList(val.trim().toLowerCase());
     } else {
+      this.carDetails = [];
+      this.searchResult = false;
       return;
-    }
-    if (val && val.trim() !== '') {
-      /*this.jobsData = this.jobsData.filter((item) => {
-        return item.name.toLowerCase().indexOf(val.toLowerCase()) > -1;
-      });*/
-    } else {
-      // this.listData();
     }
   }
 }
