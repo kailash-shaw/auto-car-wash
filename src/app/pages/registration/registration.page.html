@@ -51,38 +51,12 @@
 
     </div>
     <ion-button expand="block" (click)="goToPage('login')">Submit</ion-button> -->
-    <form action=" https://sandbox.payfast.co.za​/eng/process" method="post">
-      <input type="hidden" name="merchant_id" value="10000100">
-      <input type="hidden" name="merchant_key" value="46f0cd694581a">
-      <!-- <input type="hidden" name="return_url" value="https://www.example.com/success">
-    <input type="hidden" name="cancel_url" value="https://www.example.com/cancel">
-    <input type="hidden" name="notify_url" value="https://www.example.com/notify"> -->
 
+    <!-- <ion-content> -->
+    <ion-button (click)="openWebpage('https://autoclick.karmickdev.com/public/payment/fastpay')" expand="block">Pay
+      Now</ion-button>
+    <!-- </ion-content> -->
 
-      <input type="hidden" name="amount" value="100.00">
-      <input type="hidden" name="item_name" value="Test Product">
-
-      <ion-button type="submit" expand="block">PayNow</ion-button>
-    </form>
-
-    <form name="PayFastPayNowForm" action="https://payment.payfast.io/eng/process" method="post">
-      <input required type="hidden" name="cmd" value="_paynow">
-      <input required type="hidden" name="receiver" pattern="[0-9]" value="10929733">
-      <input required type="hidden" name="amount" value="100">
-      <input required type="hidden" name="item_name" maxlength="255" value="testing">
-      <input type="hidden" name="item_description" maxlength="255" value="testing des">
-      <table>
-        <tr>
-          <td colspan=2 align=center>
-            <input type="image" src="https://my.payfast.io/images/buttons/PayNow/Light-Large-PayNow.png" alt="Pay Now"
-              title="Pay Now with Payfast">
-          </td>
-        </tr>
-      </table>
-    </form>
-
-
-    <span style="color: #0079CF" (click)="initiatePayment()">pay now</span>
 
     <div class="sign-up-btn">Already have an Account?
       <span style="color: #0079CF" (click)="goToPage('login')">Login</span>
