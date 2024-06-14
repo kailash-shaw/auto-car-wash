@@ -8,6 +8,14 @@
   margin-top: 50px;
 }
 
+.validation-errors {
+  color: red;
+  font-size: 12px;
+}
+.add-err {
+  position: relative;
+  top: 10px;
+}
 .form-container {
   padding: 15px 0;
   box-sizing: border-box;
@@ -23,6 +31,22 @@
       border-radius: 6px;
 
       input {
+        padding: 5px 10px;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+      }
+    }
+
+    .input-field-box2 {
+      width: 100%;
+      // height: 70px;
+      background: #eeeeee;
+      border-radius: 6px;
+
+      textarea {
         padding: 5px 10px;
         width: 100%;
         height: 100%;
@@ -59,4 +83,8 @@
   color: #9b9b9b;
   text-align: center;
   margin-top: 10px;
+}
+.validation-errors {
+  color: red;
+  font-size: 12px;
 }

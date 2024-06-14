@@ -3,67 +3,168 @@
     <img src="../../../assets/app-images/autoclick-logo.png" />
   </div>
 
-  <div class="page-image">
+  <!-- <div class="page-image">
     <img src="../../../assets/app-images/login-page-car.jpg" />
-  </div>
+  </div> -->
+
+
 
   <div style="padding: 0 15px; ">
-    <!-- <div class="form-container">
-      <div class="input-item-cont">
-        <div class="input-item-label">Full Name</div>
-        <div class="input-field-box">
-          <input placeholder="Enter company name" />
+    <form [formGroup]="validationsForm" (ngSubmit)="formDataOnly(validationsForm.value)">
+      <div class="form-container">
+        <div class="input-item-cont">
+          <div class="input-item-label">Full Name</div>
+          <div class="input-field-box">
+            <input placeholder="Enter owner name" formControlName="cwo_name" />
+          </div>
+          <div class="validation-errors ion-text-left">
+            <ng-container *ngFor="let validation of validationMessages.cwo_name">
+              <div class="error-message" *ngIf="validationsForm.get('cwo_name').hasError(validation.type) && (validationsForm.get('cwo_name').dirty ||
+                                            validationsForm.get('cwo_name').touched)">
+                <label> {{ validation.message }}</label>
+              </div>
+            </ng-container>
+          </div>
         </div>
+
+
+        <div class="input-item-cont">
+          <div class="input-item-label">Company Name</div>
+          <div class="input-field-box">
+            <input placeholder="Enter company name" formControlName="cwo_company" />
+          </div>
+          <div class="validation-errors ion-text-left">
+            <ng-container *ngFor="let validation of validationMessages.cwo_company">
+              <div class="error-message" *ngIf="validationsForm.get('cwo_company').hasError(validation.type) && (validationsForm.get('cwo_company').dirty ||
+                                            validationsForm.get('cwo_company').touched)">
+                <label> {{ validation.message }}</label>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+        <div class="input-item-cont">
+          <div class="input-item-label">Business Details</div>
+          <div class="input-field-box">
+            <input placeholder="Enter business details" formControlName="cwo_business_details" />
+          </div>
+          <div class="validation-errors ion-text-left">
+            <ng-container *ngFor="let validation of validationMessages.cwo_business_details">
+              <div class="error-message"
+                *ngIf="validationsForm.get('cwo_business_details').hasError(validation.type) && (validationsForm.get('cwo_business_details').dirty ||         validationsForm.get('cwo_business_details').touched)">
+                <label> {{ validation.message }}</label>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="input-item-cont">
+          <div class="input-item-label">Phone</div>
+          <div class="input-field-box">
+            <input placeholder="Enter phone" formControlName="cwo_phone" />
+          </div>
+          <div class="validation-errors ion-text-left">
+            <ng-container *ngFor="let validation of validationMessages.cwo_phone">
+              <div class="error-message" *ngIf="validationsForm.get('cwo_phone').hasError(validation.type) && (validationsForm.get('cwo_phone').dirty ||
+                                                                          validationsForm.get('cwo_phone').touched)">
+                <label> {{ validation.message }}</label>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+
+        <div class="input-item-cont">
+          <div class="input-item-label">Email</div>
+          <div class="input-field-box">
+            <input placeholder="Enter email" formControlName="cwo_email" />
+          </div>
+          <div class="validation-errors ion-text-left">
+            <ng-container *ngFor="let validation of validationMessages.cwo_email">
+              <div class="error-message" *ngIf="validationsForm.get('cwo_email').hasError(validation.type) && (validationsForm.get('cwo_email').dirty ||
+                                                              validationsForm.get('cwo_email').touched)">
+                <label> {{ validation.message }}</label>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+        <div class="input-item-cont">
+          <ion-checkbox labelPlacement="start" formControlName="allow_prebooking">Allow Pre-booking</ion-checkbox>
+
+        </div>
+
+
+        <div class="input-item-cont" style="margin-bottom: 5px;">
+          <div class="input-item-label">Password</div>
+          <div class="input-field-box">
+            <input placeholder="Enter Password" type="password" formControlName="password" />
+          </div>
+          <div class="validation-errors ion-text-left">
+            <ng-container *ngFor="let validation of validationMessages.password">
+              <div class="error-message" *ngIf="validationsForm.get('password').hasError(validation.type) && (validationsForm.get('password').dirty ||
+                                            validationsForm.get('password').touched)">
+                <label> {{ validation.message }}</label>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+
+
+
+
+        <div class="input-item-cont">
+          <div class="input-item-label">Address 1</div>
+          <div class="input-field-box">
+            <textarea class="input-field-box2" style="margin-bottom: 10px;" formControlName="address_line_1" cols="10"
+              rows="3" placeholder="Enter address, city, state, zip etc."></textarea>
+          </div>
+
+        </div>
+        <div class="validation-errors ion-text-left add-err">
+          <ng-container *ngFor="let validation of validationMessages.address_line_1">
+            <div class="error-message"
+              *ngIf="validationsForm.get('address_line_1').hasError(validation.type) && (validationsForm.get('address_line_1').dirty ||
+                                                                                  validationsForm.get('address_line_1').touched)">
+              <label> {{ validation.message }}</label>
+            </div>
+          </ng-container>
+        </div>
+        <br>
+        <div class="input-item-cont">
+          <div class="input-item-label">Address 2</div>
+          <div class="input-field-box">
+            <textarea class="input-field-box2" style="margin-bottom: 10px;" formControlName="address_line_2" cols="10"
+              rows="3" placeholder="Enter address , city, state, zip etc."></textarea>
+          </div>
+
+        </div>
+        <div class="validation-errors ion-text-left add-err">
+          <ng-container *ngFor="let validation of validationMessages.address_line_2">
+            <div class="error-message"
+              *ngIf="validationsForm.get('address_line_2').hasError(validation.type) && (validationsForm.get('address_line_2').dirty ||
+                                                                                  validationsForm.get('address_line_2').touched)">
+              <label> {{ validation.message }}</label>
+            </div>
+          </ng-container>
+        </div>
+
+
       </div>
 
-      <div class="input-item-cont" style="margin-bottom: 5px;">
-        <div class="input-item-label">Password</div>
-        <div class="input-field-box">
-          <input placeholder="Enter Password" type="password" />
-        </div>
-      </div>
 
-      <div class="input-item-cont">
-        <div class="input-item-label">Email</div>
-        <div class="input-field-box">
-          <input placeholder="Enter email" />
-        </div>
-      </div>
+      <ion-button type="submit" expand="block">Submit</ion-button>
+    </form>
 
-      <div class="input-item-cont">
-        <div class="input-item-label">Phone</div>
-        <div class="input-field-box">
-          <input placeholder="Enter phone" />
-        </div>
-      </div>
+    <!--:- payment section -:-->
+    <!-- <ion-button (click)="openWebpage('https://autoclick.karmickdev.com/public/payment/fastpay')" expand="block">Pay
+      Now</ion-button> -->
 
-      <div class="input-item-cont">
-        <div class="input-item-label">Address</div>
-        <div class="input-field-box" style="margin-bottom: 10px;">
-          <input placeholder="Enter Address" />
-        </div>
-
-        <div class="input-field-box">
-          <input placeholder="Enter city, state, zip etc." />
-        </div>
-      </div>
-
-
-    </div>
-    <ion-button expand="block" (click)="goToPage('login')">Submit</ion-button> -->
-
-    <!-- <ion-content> -->
-    <ion-button (click)="openWebpage('https://autoclick.karmickdev.com/public/payment/fastpay')" expand="block">Pay
-      Now</ion-button>
-    <!-- </ion-content> -->
 
 
     <div class="sign-up-btn">Already have an Account?
       <span style="color: #0079CF" (click)="goToPage('login')">Login</span>
     </div>
   </div>
-
-
 
 
 </ion-content>
