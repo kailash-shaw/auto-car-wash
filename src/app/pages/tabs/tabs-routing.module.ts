@@ -62,6 +62,14 @@ const routes: Routes = [
       },
 
       {
+        path: 'scan-a-car/:type',
+        loadChildren: () =>
+          import('../scan-a-car/scan-a-car.module').then(
+            (m) => m.ScanACarPageModule
+          ),
+      },
+
+      {
         path: 'cars-queue',
         loadChildren: () =>
           import('../cars-queue/cars-queue.module').then(
@@ -76,13 +84,7 @@ const routes: Routes = [
             (m) => m.ProfileImagePageModule
           ),
       },
-      {
-        path: 'scan-a-car',
-        loadChildren: () =>
-          import('../scan-a-car/scan-a-car.module').then(
-            (m) => m.ScanACarPageModule
-          ),
-      },
+
       {
         path: 'wash-type',
         loadChildren: () =>

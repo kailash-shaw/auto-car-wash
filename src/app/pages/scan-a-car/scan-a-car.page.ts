@@ -22,6 +22,12 @@ export class ScanACarPage implements OnInit {
   userInfo: any;
   carDetails: any;
   ownerDetails: any;
+  urlTypeName: any;
+
+  bodyTypeUrl: any = 'get-body-types';
+  bodyTypeArr: any[] = [];
+
+  timeout: any = null;
 
   constructor(
     private api: ApiService,
@@ -35,10 +41,13 @@ export class ScanACarPage implements OnInit {
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
 
+    let typeName: any = this.route.snapshot.paramMap.get('type');
+    this.urlTypeName = typeName;
+
     this.carInformationForm = this.formBuilder.group({
-      regn_no: [''],
+      regn_no: ['', Validators.required],
       control_no: [''],
-      btype: [''],
+      btype: ['', Validators.required],
       make: [''],
       engine_num: [''],
       vin: [''],
@@ -47,14 +56,35 @@ export class ScanACarPage implements OnInit {
     });
   }
 
-  ionViewDidEnter() {
+  async ionViewDidEnter() {
     this.viewScanSection = false;
+
+    if (this.urlTypeName == 'manual-entry') {
+      this.viewScanSection = true;
+    }
+
+    await this.getBodyTypeList();
+
+    this.carInformationForm.reset();
   }
 
-  openUpScanner() {
+  async getBodyTypeList() {
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+    };
+    await this.api.authApiPostData(`${this.bodyTypeUrl}`, data, true).then(
+      async (res: any) => {
+        this.bodyTypeArr = await res.body_types;
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  async openUpScanner() {
+    await this.getBodyTypeList();
     this.barcodeScanner
       .scan({ formats: 'PDF_417' })
-      .then((barcodeData) => {
+      .then(async (barcodeData) => {
         this.viewScanSection = true;
 
         var barcodeDataST = JSON.stringify(barcodeData.text);
@@ -64,11 +94,21 @@ export class ScanACarPage implements OnInit {
         this.carInformationForm.patchValue({
           regn_no: barcodeDataSTArray[6],
           control_no: barcodeDataSTArray[5],
-          btype: barcodeDataSTArray[8],
+          // btype: barcodeDataSTArray[8],
           make: barcodeDataSTArray[9],
           engine_num: barcodeDataSTArray[13],
           vin: barcodeDataSTArray[12],
           licence_expiry: barcodeDataSTArray[14],
+        });
+
+        await this.bodyTypeArr.filter(async (item) => {
+          if (item.name == barcodeDataSTArray[8]) {
+            alert(`${item.name} -  ${barcodeDataSTArray[8]}`);
+
+            await this.carInformationForm.patchValue({
+              btype: item.id,
+            });
+          }
         });
 
         if (barcodeData.cancelled) {
@@ -91,6 +131,7 @@ export class ScanACarPage implements OnInit {
     data.body_type_id = 2;
     data.engine_no = values.engine_num;
     data.vin = values.vin;
+    data.license_expiry_date = values.licence_expiry;
 
     await this.api
       .authApiPostData('car/scan', data, true)
@@ -101,6 +142,7 @@ export class ScanACarPage implements OnInit {
           state: {
             car_registration_no: car_registration_no,
             car_id: car_id,
+            type: this.urlTypeName,
           },
         });
       })
@@ -108,5 +150,52 @@ export class ScanACarPage implements OnInit {
         alert(err);
         // console.log('Error', err);
       });
+  }
+
+  async getCarData(val: any) {
+    var data = {
+      car_registration_no: val,
+    };
+
+    await this.api.authApiPostData(`car/manual-entry`, data, true).then(
+      async (res: any) => {
+        this.carDetails = await res.car_details;
+        this.ownerDetails = await res.car_owner_details;
+
+        if (this.carDetails) {
+          this.carInformationForm.patchValue({
+            regn_no: this.carDetails.car_registration_no,
+            control_no: this.carDetails.control_no,
+            btype: this.carDetails.body_type_id,
+            make: this.carDetails.make,
+            engine_num: this.carDetails.engine_no,
+            vin: this.carDetails.vin,
+            licence_expiry: this.carDetails.license_expiry_date,
+          });
+        }
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  private onKeySearch(event: any) {
+    clearTimeout(this.timeout);
+    var $this = this;
+    this.timeout = setTimeout(function () {
+      if (event.keyCode != 13) {
+        $this.executeListing(event.target.value);
+      }
+    }, 2000);
+  }
+
+  private executeListing(value: any) {
+    const val = value;
+    if (val.length > 6) {
+      this.getCarData(val);
+    }
+
+    if (val.length == 0) {
+      this.carInformationForm.reset();
+    }
   }
 }

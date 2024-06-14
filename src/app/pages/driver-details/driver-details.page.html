@@ -1,7 +1,7 @@
 <ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
   <ion-toolbar mode="md" class="header-toolbar">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/scan-a-car"></ion-back-button>
+      <ion-back-button defaultHref="/tabs/scan-a-car/{{ type }}"></ion-back-button>
     </ion-buttons>
     <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Driver Details</ion-title>
   </ion-toolbar>
@@ -56,7 +56,7 @@
         </ion-list>
 
         <div class="submit-cont">
-          <ion-button size="small" type="submit">Submit</ion-button>
+          <ion-button size="small" type="submit" [disabled]="!manualInformationForm.valid">Submit</ion-button>
           <!-- <ion-button *ngIf="driverSection" size="small" (click)="addDriverInfo()">Submit</ion-button> -->
         </div>
 
