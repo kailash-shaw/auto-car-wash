@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { NavController } from '@ionic/angular';
+
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
@@ -16,6 +18,7 @@ export class DriverDetailsPage implements OnInit {
   car_id: any;
   carInfo: any;
   ownerDetails: any;
+  type: any;
 
   manualsubmittedForCarInfo: boolean = false;
   manualInformationForm: FormGroup;
@@ -23,21 +26,21 @@ export class DriverDetailsPage implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private api: ApiService,
-    private router: Router
+    private router: Router,
+    private navCtrl: NavController
   ) {}
 
   ngOnInit() {
     this.manualInformationForm = this.formBuilder.group({
       name: ['', Validators.required],
-      // mobile: ['', [Validators.required, Validators.pattern('[0-9]{10}')]],
-      phone: ['', [Validators.required]],
-
+      phone: ['', [Validators.required, Validators.pattern('[0-9]{10}')]],
       email: ['', [Validators.email]],
     });
 
     this.carInfo = this.router.getCurrentNavigation()?.extras;
     this.car_registration_no = this.carInfo.state.car_registration_no;
     this.car_id = this.carInfo.state.car_id;
+    this.type = this.carInfo.state.type;
   }
 
   async ionViewDidEnter() {
@@ -96,5 +99,9 @@ export class DriverDetailsPage implements OnInit {
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );
+  }
+
+  back() {
+    this.navCtrl.back();
   }
 }
