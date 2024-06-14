@@ -91,6 +91,14 @@ export class RegistrationPage implements OnInit {
       fullscreen: 'yes',
     };
 
+    let amount = 10;
+    let firstName = 'Kailash';
+    let lastName = 'Shaw';
+    let emailAddress = 'kailash@yopmail.com';
+    let item_name = 'item name';
+    url = `${url}?amount=${amount}&first_name=${firstName}&last_name=${lastName}&email_address=${emailAddress}&item_name=${item_name}`;
+
+    alert(url);
     const browser = this.iab.create(url, '_blank', options);
 
     browser.on('loadstop').subscribe((event) => {
@@ -100,11 +108,12 @@ export class RegistrationPage implements OnInit {
     });
 
     browser.on('exit').subscribe((event) => {
-      alert('exit');
-      alert(this.currentUrl);
-      alert(JSON.stringify(this.queryParams));
-      alert(this.queryParams['payment']);
-      console.log('Browser closed');
+      let paymentStatus: any = this.queryParams['payment'];
+      if (paymentStatus == 1) {
+        alert('Payment successfully.');
+      } else {
+        alert('Payment failed.');
+      }
     });
   }
 
