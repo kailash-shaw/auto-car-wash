@@ -138,9 +138,9 @@ export class LoginPage implements OnInit {
     browser.on('exit').subscribe((event) => {
       let paymentStatus: any = this.queryParams['payment'];
       if (paymentStatus == 1) {
-        alert('Payment successfully.');
+        alert('Your registration has been successfully.');
       } else {
-        alert('Payment failed.');
+        alert('Registration failed.');
       }
     });
   }
