@@ -125,7 +125,7 @@ export class LoginPage implements OnInit {
     let lastName = 'Shaw';
     let emailAddress = 'kailash@yopmail.com';
     let item_name = 'item name';
-    url = `${url}?amount=${amount}&first_name=${firstName}&last_name=${lastName}&email_address=${emailAddress}&item_name=${item_name}`;
+    // url = `${url}?amount=${amount}&first_name=${firstName}&last_name=${lastName}&email_address=${emailAddress}&item_name=${item_name}`;
 
     const browser = this.iab.create(url, '_blank', options);
 
