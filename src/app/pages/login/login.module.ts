@@ -7,7 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { LoginPageRoutingModule } from './login-routing.module';
 
 import { LoginPage } from './login.page';
-
+import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 @NgModule({
   imports: [
     CommonModule,
@@ -17,5 +17,6 @@ import { LoginPage } from './login.page';
     LoginPageRoutingModule,
   ],
   declarations: [LoginPage],
+  providers: [InAppBrowser],
 })
 export class LoginPageModule {}

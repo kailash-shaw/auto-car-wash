@@ -19,7 +19,7 @@
     <preference name="SplashScreen" value="screen" />
     <preference name="SplashScreenDelay" value="3000" />
     <preference name="AutoHideSplashScreen" value="true" />
-    <preference name="android-targetSdkVersion" value="33" />
+    <preference name="android-targetSdkVersion" value="34" />
     <preference name="android-minSdkVersion" value="28" />
     <access launch-external="yes" origin="tel:*" />
     <platform name="android">
@@ -49,6 +49,7 @@
         <splash density="port-xxxhdpi" src="resources/android/splash/drawable-port-xxxhdpi-screen.png" />
         <preference name="AndroidWindowSplashScreenAnimatedIcon" value="resources/android/splash/splash-288x288.png" />
         <preference name="AndroidPersistentFileLocation" value="Compatibility" />
+        <preference name="ResolveServiceWorkerRequests" value="false" />
         <hook src="./hooks/permission.js" type="after_prepare" />
     </platform>
     <platform name="ios">
