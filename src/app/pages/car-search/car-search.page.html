@@ -6,8 +6,9 @@
     <ion-title mode="md" style="padding-left: 0; font-size: 18px;">
 
       <ion-searchbar [(ngModel)]="searchTerm" mode="md" style="padding: 0px  !important;" type="text"
-        placeholder="Search" (ionInput)="getItems($event)" spellcheck="true" debounce="500">
-      </ion-searchbar>
+        placeholder="Search" (ionInput)="filterItems($event)" spellcheck="true" debounce="500">
+      </ion-searchbar>      
+
     </ion-title>
     <!-- <ion-buttons slot="end">
       <ion-button>
@@ -17,13 +18,27 @@
   </ion-toolbar>
 </ion-header>
 
+<div class="search-result-cont">
+  <ion-list *ngIf="searchedCarDetails.length>0" class="search-result">
+    <ion-item *ngFor="let result of searchedCarDetails" (click)="getItems(result.car_registration_no)" color="light">
+      <ion-label>{{ result.wash_name }} <small><strong>{{ result.car_registration_no }}</strong></small></ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list *ngIf="searchResult">
+    <ion-item>
+      <ion-label>Not found</ion-label>
+    </ion-item>
+  </ion-list>
+</div>
+
 <ion-content [fullscreen]="true">
   <div class="banner">
     <img src="../../../assets/app-images/car-washed-details-banner.jpg" width="100%" />
   </div>
 
   <div class="details-content">
-    <ion-label mode="md" style="padding-left: 0; font-size: 12px;">Search Result(s)</ion-label>
+    <ion-label mode="md" style="padding-left: 0; font-size: 12px; margin-bottom: 15px;">Search Result(s)</ion-label>
     <div class="details-box" *ngFor="let car of carDetails; let i = index">
       <div class="box-title">
         <div>{{ car.co_fname }} {{ car.co_lname }}</div>

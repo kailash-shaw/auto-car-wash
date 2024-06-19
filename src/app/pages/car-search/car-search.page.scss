@@ -17,6 +17,7 @@
     box-sizing: border-box;
     padding: 10px;
     margin-bottom: 10px;
+    margin-top: 5px;
     background: #dcedf2;
 
     .box-title {
@@ -66,4 +67,16 @@
   font-size: 14px;
   font-style: italic;
   color: #1c9cea;
+}
+
+.search-result-cont {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 59px;
+  z-index: 100;
+  border: 1px solid #A5A5a5;
+  box-sizing: border-box;
+  padding-left: 51px;
+  padding-right: 20px;
 }
