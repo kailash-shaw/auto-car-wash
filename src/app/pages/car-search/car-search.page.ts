@@ -118,4 +118,19 @@ export class CarSearchPage implements OnInit {
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );
   }
+
+  async confirmPayment(washId: any){
+    let _url = 'payment-status/change';
+    let data = {
+      'wash_id': washId,
+      'payment_status': 1
+    }
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        await this.getCarDetailList(this.searchTerm);
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
 }

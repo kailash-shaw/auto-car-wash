@@ -37,7 +37,7 @@
             <ion-item>
               <ion-label position="stacked">Registration No</ion-label>
               <ion-input (keyup)="onKeySearch($event)" type="text"
-                [formControl]="carInformationForm.controls['regn_no']" formControlName="regn_no"></ion-input>
+                [formControl]="carInformationForm.controls['regn_no']" formControlName="regn_no" style="text-transform: uppercase;"></ion-input>
             </ion-item>
 
             <div class="error-msg"
