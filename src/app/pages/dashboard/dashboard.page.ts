@@ -14,6 +14,7 @@ export class DashboardPage implements OnInit {
   url: any = 'cwo/car-search-list';
 
   searchTerm: string = '';
+  dashBoardData: any;
 
   constructor(
     private router: Router,
@@ -24,14 +25,17 @@ export class DashboardPage implements OnInit {
   ngOnInit() {
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
+
+    
   }
 
   ionViewDidEnter() {
     this.menuCtrl.enable(true);
     this.searchTerm = '';
     this.carDetails = [];
-
     this.searchResult = false;
+
+    this.getPermissions();
   }
 
   navigateToPage(toPage: any) {
@@ -72,5 +76,23 @@ export class DashboardPage implements OnInit {
       this.searchResult = false;
       return;
     }
+  }
+
+  async getPermissions(){
+    console.log(this.userInfo)
+
+    let _apiURL: any = 'cwo/user-permissions';
+    let data: any = {'user_id': this.userInfo.user_id}
+
+    await this.api.authApiPostData(_apiURL, data, true).then(
+      async (res: any) => {
+
+        this.dashBoardData = res;
+
+        console.log(res);
+       
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
   }
 }

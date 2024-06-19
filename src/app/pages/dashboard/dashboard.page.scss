@@ -84,12 +84,17 @@
   box-shadow: none;
   margin-bottom: 10px;
   font-size: 14px;
-
   padding: 10px 0;
   background-color: #ffffff;
+  display: flex;
+  align-items: center;
 
   .active {
     color: #09b73a;
+  }
+
+  .in-active {
+    color: #f00;
   }
 }
 
