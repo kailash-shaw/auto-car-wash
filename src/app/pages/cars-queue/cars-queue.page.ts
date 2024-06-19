@@ -17,10 +17,10 @@ export class CarsQueuePage implements OnInit {
   carsInQueueCount: any = 0;
 
   statuses: any[] = [
-    {id: 0, name: "In-Queue"},
+    /* {id: 0, name: "In-Queue"},
     {id: 1, name: "Started"},
     {id: 2, name: "Drying"},
-    {id: 3, name: "Completed"}
+    {id: 3, name: "Completed"} */
   ];
 
   constructor(
@@ -32,6 +32,7 @@ export class CarsQueuePage implements OnInit {
   ngOnInit() {}
 
   ionViewDidEnter(){
+    this.getAllWashStatuses();
     this.load();
   }
 
@@ -72,6 +73,34 @@ export class CarsQueuePage implements OnInit {
     await this.api.authApiPostData(_url, data, true).then(
       async (res: any) => {
         this.load();
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  async getAllWashStatuses(){
+
+    let _url = 'carwash-all-status';
+    let data = {}
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        this.statuses = res.washAllStatus;
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  async confirmPayment(washId: any){
+    let _url = 'payment-status/change';
+    let data = {
+      'wash_id': washId,
+      'payment_status': 1
+    }
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        await this.getRevenueList();
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );

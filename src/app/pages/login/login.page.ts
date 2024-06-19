@@ -157,4 +157,8 @@ export class LoginPage implements OnInit {
     }
     return params;
   }
+
+  openExternalWebpage(){
+    window.open('https://autoclick.karmickdev.com/public/payment', '_blank');
+  }
 }

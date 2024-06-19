@@ -6,8 +6,9 @@
     <ion-title mode="md" style="padding-left: 0; font-size: 18px;">
 
       <ion-searchbar [(ngModel)]="searchTerm" mode="md" style="padding: 0px  !important;" type="text"
-        placeholder="Search" (ionInput)="getItems($event)" spellcheck="true" debounce="500">
-      </ion-searchbar>
+        placeholder="Search" (ionInput)="filterItems($event)" spellcheck="true" debounce="500">
+      </ion-searchbar>      
+
     </ion-title>
     <!-- <ion-buttons slot="end">
       <ion-button>
@@ -17,13 +18,27 @@
   </ion-toolbar>
 </ion-header>
 
+<div class="search-result-cont">
+  <ion-list *ngIf="searchedCarDetails.length>0" class="search-result">
+    <ion-item *ngFor="let result of searchedCarDetails" (click)="getItems(result.car_registration_no)" color="light">
+      <ion-label>{{ result.wash_name }} <small><strong>{{ result.car_registration_no }}</strong></small></ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list *ngIf="searchResult">
+    <ion-item>
+      <ion-label>Not found</ion-label>
+    </ion-item>
+  </ion-list>
+</div>
+
 <ion-content [fullscreen]="true">
   <div class="banner">
     <img src="../../../assets/app-images/car-washed-details-banner.jpg" width="100%" />
   </div>
 
   <div class="details-content">
-    <ion-label mode="md" style="padding-left: 0; font-size: 12px;">Search Result(s)</ion-label>
+    <ion-label mode="md" style="padding-left: 0; font-size: 12px; margin-bottom: 15px;">Search Result(s)</ion-label>
     <div class="details-box" *ngFor="let car of carDetails; let i = index">
       <div class="box-title">
         <div>{{ car.co_fname }} {{ car.co_lname }}</div>
@@ -83,10 +98,10 @@
 
       <div style="display: flex; align-items: center; justify-content: flex-end;" *ngIf="car.status_id != 3">
         <div class="change-status-box">
-          <ion-select label="Change Status " label-placement="floating" [(ngModel)]="car.status_id"
+          <ion-select label="Change Status " label-placement="floating" interface="popover" [(ngModel)]="car.status_id"
             (ionChange)="onChangeStatus(car)">
             <ng-container *ngFor="let stasusItem of statuses;">
-              <ion-select-option [value]="stasusItem.id">{{stasusItem.name}}</ion-select-option>
+              <ion-select-option [value]="stasusItem.id" [disabled]="car.payment_status == 0">{{stasusItem.name}}</ion-select-option>
             </ng-container>
           </ion-select>
         </div>
@@ -95,7 +110,7 @@
       <div style="text-align: right; margin-top: 15px;">
         <ion-label class="item-label">Has he/she Paid?</ion-label>
         <div style="display: flex; align-items: center; justify-content: flex-end;">
-          <ion-button [disabled]="car.payment_status_id == 1">Click/Tap To Confirm</ion-button>
+          <ion-button [disabled]="car.payment_status == 1" (click)="confirmPayment(car.id)">Click/Tap To Confirm</ion-button>
         </div>
       </div>
     </div>

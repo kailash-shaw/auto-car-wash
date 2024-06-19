@@ -78,10 +78,10 @@
 
       <div style="display: flex; align-items: center; justify-content: flex-end;" *ngIf="car.status_id != 3">
         <div class="change-status-box">
-          <ion-select label="Change Status " label-placement="floating" [(ngModel)]="car.status_id"
+          <ion-select label="Change Status " label-placement="floating" interface="popover" [(ngModel)]="car.status_id"
             (ionChange)="onChangeStatus(car)">
             <ng-container *ngFor="let stasusItem of statuses;">
-              <ion-select-option [value]="stasusItem.id">{{stasusItem.name}}</ion-select-option>
+              <ion-select-option [value]="stasusItem.id" [disabled]="car.payment_status_id == 0">{{stasusItem.name}}</ion-select-option>
             </ng-container>
 
           </ion-select>
@@ -91,7 +91,7 @@
       <div style="text-align: right; margin-top: 15px;">
         <ion-label class="item-label">Has he/she Paid?</ion-label>
         <div style="display: flex; align-items: center; justify-content: flex-end;">
-          <ion-button [disabled]="car.payment_status_id == 1">Click/Tap To Confirm</ion-button>
+          <ion-button [disabled]="car.payment_status_id == 1" (click)="confirmPayment(car.id)">Click/Tap To Confirm</ion-button>
         </div>
 
       </div>

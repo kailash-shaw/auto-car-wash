@@ -14,8 +14,9 @@ export class CarSearchPage implements OnInit {
   urlTypeName: any;
   typeName: any;
   url: any = 'cwo/car-search-list';
-
+  searchResult: boolean = false;
   carsInQueueCount: any = 0;
+  searchedCarDetails: any[]=[];
 
   statuses: any[] = [
     { id: 0, name: 'In-Queue' },
@@ -36,6 +37,8 @@ export class CarSearchPage implements OnInit {
   }
 
   ionViewDidEnter() {
+    this.searchResult = false;
+    this.searchedCarDetails = [];
     this.load();
   }
 
@@ -81,17 +84,53 @@ export class CarSearchPage implements OnInit {
     );
   }
 
-  async getItems(ev: any) {
+  async getItems(value: any) {
+    const val = value;
+    this.searchedCarDetails = [];
+    await this.getCarDetailList(val);
+  }
+
+  filterItems(ev: any) {
     const val = ev.target.value;
-
-    console.log(val);
-
     if (val.length >= 2) {
-      setTimeout(async () => {
-        await this.getCarDetailList(val);
-      }, 1000);
+      this.getSearchList(val.trim().toLowerCase());
     } else {
-      this.carDetails = [];
+      this.searchedCarDetails = [];
+      this.searchResult = false;
+      return;
     }
+  }
+
+  async getSearchList(search_term: any) {
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+      search_term,
+    };
+    await this.api.authApiPostData(`${this.url}`, data, true).then(
+      async (res: any) => {
+        this.searchedCarDetails = await res.carList;
+        if (this.searchedCarDetails.length > 0) {
+          this.searchResult = false;
+        } else {
+          this.searchResult = true;
+        }
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  async confirmPayment(washId: any){
+    let _url = 'payment-status/change';
+    let data = {
+      'wash_id': washId,
+      'payment_status': 1
+    }
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        await this.getCarDetailList(this.searchTerm);
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
   }
 }

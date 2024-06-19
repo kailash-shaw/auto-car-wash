@@ -2,22 +2,28 @@
   <div class="dashboard-content">
     <div class="dashboard-heading">
       <img src="../../../assets/app-icons/dashboard-header-logo.png" />
-      <ion-searchbar [(ngModel)]="searchTerm" mode="md" show-clear-button="focus" class="search-bar"
+
+      <div style="position: relative;">
+        <ion-searchbar [(ngModel)]="searchTerm" mode="md" show-clear-button="focus" class="search-bar"
         (ionInput)="filterItems($event)" spellcheck="true" debounce="500"></ion-searchbar>
 
+        <div class="search-result-cont">
+          <ion-list *ngIf="carDetails.length>0" class="search-result">
+            <ion-item *ngFor="let result of carDetails" (click)="getItems(result.car_registration_no)" color="light">
+              <ion-label>{{ result.wash_name }} <small><strong>{{ result.car_registration_no }}</strong></small></ion-label>
+            </ion-item>
+          </ion-list>
+  
+          <ion-list *ngIf="searchResult">
+            <ion-item>
+              <ion-label>Not found</ion-label>
+            </ion-item>
+          </ion-list>
+        </div>
 
-
-      <ion-list *ngIf="carDetails.length>0" class="search-result">
-        <ion-item *ngFor="let result of carDetails" (click)="getItems(result.car_registration_no)" color="light">
-          <ion-label>{{ result.wash_name }} <small><strong>{{ result.car_registration_no }}</strong></small></ion-label>
-        </ion-item>
-      </ion-list>
-
-      <ion-list *ngIf="searchResult">
-        <ion-item>
-          <ion-label>Not found</ion-label>
-        </ion-item>
-      </ion-list>
+        
+      </div>
+      
 
     </div>
 
@@ -46,7 +52,7 @@
         <ion-ripple-effect></ion-ripple-effect>
       </div>
 
-      <div class="dashboard-elem ion-activatable ripple-parent">
+      <!-- <div class="dashboard-elem ion-activatable ripple-parent">
         <div class="dashboard-item">
           <div>Pre-Booked Cars</div>
           <div class="icon-cont">
@@ -54,7 +60,7 @@
           </div>
         </div>
         <ion-ripple-effect></ion-ripple-effect>
-      </div>
+      </div> -->
 
       <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('cars-queue')">
         <div class="dashboard-item">
@@ -90,6 +96,6 @@
   </div>
 </ion-content>
 
-<ion-footer class="dashboard-footer" type="md">
-  Subscription <span class="active">Active</span>, Until 15-Sept-2024
+<ion-footer class="dashboard-footer" type="md" *ngIf="dashBoardData">
+  Subscription &nbsp;<span [ngClass]="{'active' : dashBoardData.subscription_status == 'Active', 'in-active': dashBoardData.subscription_status != 'Active'}">{{dashBoardData.subscription_status == 'Active' ? 'Active' : 'Inactive'}}</span>, Until 15-Sept-2024. <ion-button style="margin-left: 10px;" size="small" fill="outline">Pay Now!</ion-button>
 </ion-footer>

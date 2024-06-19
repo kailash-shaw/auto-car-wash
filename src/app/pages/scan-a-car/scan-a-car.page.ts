@@ -162,9 +162,11 @@ export class ScanACarPage implements OnInit {
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
 
+        let regnNumber:any = this.carDetails.car_registration_no;
+
         if (this.carDetails) {
           this.carInformationForm.patchValue({
-            regn_no: this.carDetails.car_registration_no,
+            regn_no: regnNumber.toUpperCase(),
             control_no: this.carDetails.control_no,
             btype: this.carDetails.body_type_id,
             make: this.carDetails.make,

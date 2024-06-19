@@ -41,6 +41,15 @@
     z-index: 999;
   }
 
+  .search-result-cont {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 50px;
+    z-index: 1;
+    border: 1px solid #A5A5a5;
+  }
+
   .dashboard-item-container {
     .dashboard-elem {
       margin-bottom: 10px;
@@ -75,12 +84,17 @@
   box-shadow: none;
   margin-bottom: 10px;
   font-size: 14px;
-
   padding: 10px 0;
   background-color: #ffffff;
+  display: flex;
+  align-items: center;
 
   .active {
     color: #09b73a;
+  }
+
+  .in-active {
+    color: #f00;
   }
 }
 
