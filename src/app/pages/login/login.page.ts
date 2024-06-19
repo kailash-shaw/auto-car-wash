@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuController } from '@ionic/angular';
-
+import {
+  InAppBrowser,
+  InAppBrowserOptions,
+} from '@awesome-cordova-plugins/in-app-browser/ngx';
 import {
   FormBuilder,
   FormControl,
@@ -23,7 +26,12 @@ export class LoginPage implements OnInit {
     errStatus: false,
     msg: '',
   };
+
+  currentUrl: string;
+  queryParams: { [key: string]: string };
+
   constructor(
+    private iab: InAppBrowser,
     private router: Router,
     private menuCtrl: MenuController,
     public api: ApiService,
@@ -48,12 +56,7 @@ export class LoginPage implements OnInit {
           Validators.pattern('^[a-z]+[a-z0-9._]+@[a-z]+.[a-z.]{2,5}$'),
         ])
       ),
-      password: new FormControl(
-        '',
-        Validators.compose([
-          Validators.required,
-        ])
-      ),
+      password: new FormControl('', Validators.compose([Validators.required])),
     });
   }
   async onSubmit(values: any) {
@@ -94,5 +97,64 @@ export class LoginPage implements OnInit {
 
   goToPage(page: any) {
     this.router.navigate(['/' + `${page}`]);
+  }
+
+  openWebpage(url: string) {
+    //  let options = `location=yes, closebuttoncaption=X, closebuttoncolor=#FFFFFF, hidden=yes,hideurlbar=yes,toolbarcolor=#DB222A`;
+
+    const options: InAppBrowserOptions = {
+      location: 'yes',
+
+      hideurlbar: 'yes',
+      clearcache: 'yes',
+      clearsessioncache: 'yes',
+      toolbar: 'yes',
+      closebuttoncaption: 'Close',
+      closebuttoncolor: '#FFFFFF',
+      toolbarcolor: '#0054e9',
+      hidenavigationbuttons: 'yes',
+      zoom: 'no',
+      hardwareback: 'no',
+      mediaPlaybackRequiresUserAction: 'no',
+      shouldPauseOnSuspend: 'no',
+      fullscreen: 'yes',
+    };
+
+    let amount = 10;
+    let firstName = 'Kailash';
+    let lastName = 'Shaw';
+    let emailAddress = 'kailash@yopmail.com';
+    let item_name = 'item name';
+    // url = `${url}?amount=${amount}&first_name=${firstName}&last_name=${lastName}&email_address=${emailAddress}&item_name=${item_name}`;
+
+    const browser = this.iab.create(url, '_blank', options);
+
+    browser.on('loadstop').subscribe((event) => {
+      console.log('Page loaded: ' + event.url);
+      this.currentUrl = event.url; // Store the current URL
+      this.queryParams = this.getQueryParams(event.url); // Parse query parameters
+    });
+
+    browser.on('exit').subscribe((event) => {
+      let paymentStatus: any = this.queryParams['payment'];
+      if (paymentStatus == 1) {
+        alert('Your registration has been successfully.');
+      } else {
+        alert('Registration failed.');
+      }
+    });
+  }
+
+  getQueryParams(url: string): { [key: string]: string } {
+    const params: { [key: string]: string } = {};
+    const parser = document.createElement('a');
+    parser.href = url;
+    const query = parser.search.substring(1);
+    const vars = query.split('&');
+    for (const param of vars) {
+      const pair = param.split('=');
+      params[pair[0]] = decodeURIComponent(pair[1]);
+    }
+    return params;
   }
 }

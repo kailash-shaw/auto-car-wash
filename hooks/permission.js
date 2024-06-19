@@ -12,6 +12,6 @@ let manifest = FS.readFileSync(path, {
 // may need to be adjusted, or repeated for each format.
 
 // manifest = manifest.replace(/^(\s)+<uses-permission android:maxSdkVersion="32" android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>$/gm, ``);
-manifest = manifest.replace(/^(\s)+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>$/gm, ``);
+manifest = manifest.replace(/^(\s)+<uses-permission android:maxSdkVersion="32" android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>$/gm, `<uses-permission android:maxSdkVersion="33" android:name="android.permission.WRITE_EXTERNAL_STORAGE" \/>`);
 
 FS.writeFileSync(path, manifest);

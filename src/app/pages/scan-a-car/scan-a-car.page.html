@@ -3,13 +3,14 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
     </ion-buttons>
-    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Scan A Car</ion-title>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">{{ urlTypeName=='scan'?'Scan A Car':'Manual Entry'
+      }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-content style="--background: #f2f2f2">
-    <ion-card mode="ios">
+    <ion-card mode="ios" *ngIf="urlTypeName=='scan'">
       <ion-card-content style="background: #FFFFFF;">
         <div class="barcodeImg">
           <img src="assets/app-images/barcodeimg.jpg" width="100%" />
@@ -26,7 +27,8 @@
 
     <ion-card style="background: #FFFFFF;" *ngIf="viewScanSection">
       <ion-card-header>
-        <ion-card-title style="font-size: 16px; font-weight: bold;">Scanned Car Details</ion-card-title>
+        <ion-card-title style="font-size: 16px; font-weight: bold;">{{ urlTypeName=='scan'?'Scanned':''
+          }} Car Details</ion-card-title>
       </ion-card-header>
 
       <ion-card-content>
@@ -34,9 +36,15 @@
           <ion-list lines="full">
             <ion-item>
               <ion-label position="stacked">Registration No</ion-label>
-              <ion-input type="text" [formControl]="carInformationForm.controls['regn_no']"
-                formControlName="regn_no"></ion-input>
+              <ion-input (keyup)="onKeySearch($event)" type="text"
+                [formControl]="carInformationForm.controls['regn_no']" formControlName="regn_no"></ion-input>
             </ion-item>
+
+            <div class="error-msg"
+              *ngIf="carInformationForm.controls['regn_no'].hasError('required') && ( carInformationForm.controls['regn_no'].dirty || carInformationForm.controls['regn_no'].touched || (!carInformationForm.controls['regn_no'].valid && manualsubmittedForCarInfo))">
+              Please enter registration number.</div>
+
+
 
             <ion-item>
               <ion-label position="stacked">Control No</ion-label>
@@ -44,11 +52,20 @@
                 formControlName="control_no"></ion-input>
             </ion-item>
 
+
+
+
             <ion-item>
-              <ion-label position="stacked">Body Type</ion-label>
-              <ion-input type="text" [formControl]="carInformationForm.controls['btype']"
-                formControlName="btype"></ion-input>
+              <ion-label style="font-size: 12px;">Body Type*</ion-label>
+              <ion-select interface="popover" style="font-size: 12px;" formControlName="btype">
+                <ion-select-option [value]="item.id" *ngFor="let item of bodyTypeArr">{{item.name}}</ion-select-option>
+              </ion-select>
             </ion-item>
+
+            <div class="error-msg"
+              *ngIf="carInformationForm.controls['btype'].hasError('required') && ( carInformationForm.controls['btype'].dirty || carInformationForm.controls['btype'].touched || (!carInformationForm.controls['btype'].valid && manualsubmittedForCarInfo))">
+              Please select car body type</div>
+
 
             <ion-item>
               <ion-label position="stacked">Make</ion-label>
@@ -62,10 +79,6 @@
                 formControlName="engine_num"></ion-input>
             </ion-item>
 
-            <!-- <ion-item>
-              <ion-label position="stacked">Color</ion-label>
-              <ion-input  type="text"  [formControl]="carInformationForm.controls['Color']" formControlName="Color" ></ion-input>
-            </ion-item> -->
 
             <ion-item>
               <ion-label position="stacked">VIN</ion-label>
@@ -82,7 +95,7 @@
           </ion-list>
 
           <div class="submit-cont">
-            <ion-button size="small" type="submit">Submit</ion-button>
+            <ion-button size="small" type="submit" [disabled]="!carInformationForm.valid">Submit</ion-button>
           </div>
         </form>
       </ion-card-content>

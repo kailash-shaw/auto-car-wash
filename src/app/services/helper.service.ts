@@ -137,10 +137,55 @@ export class HelperService {
         { type: 'required', message: 'Please enter the phone number.' },
         {
           type: 'pattern',
-          message: 'Please enter the valid email format.',
+          message: 'Please enter the valid phone number.',
         },
       ],
       email: [
+        { type: 'required', message: 'Please enter the email address.' },
+        {
+          type: 'pattern',
+          message: 'Please enter the valid email format.',
+        },
+      ],
+
+      password: [
+        { type: 'required', message: 'The enter the password.' },
+        {
+          type: 'minlength',
+          message: 'The password should be minimum 4 digit long.',
+        },
+        {
+          type: 'pattern',
+          message: 'Please enter only number value.',
+        },
+      ],
+    };
+  }
+
+  validationCWORegister() {
+    return {
+      cwo_name: [{ type: 'required', message: 'Please enter the full name.' }],
+      cwo_company: [
+        { type: 'required', message: 'Please enter the company name.' },
+      ],
+      cwo_business_details: [
+        { type: 'required', message: 'Please enter the business detail.' },
+      ],
+      address: [{ type: 'required', message: 'Please enter the address.' }],
+      address_line_1: [
+        { type: 'required', message: 'Please enter the address.' },
+      ],
+      address_line_2: [
+        { type: 'required', message: 'Please enter the address.' },
+      ],
+      cwo_phone: [
+        { type: 'required', message: 'Please enter the phone number.' },
+        {
+          type: 'pattern',
+          message: 'Please enter the valid phone number.',
+        },
+      ],
+      cwo_email: [
         { type: 'required', message: 'Please enter the email address.' },
         {
           type: 'pattern',
