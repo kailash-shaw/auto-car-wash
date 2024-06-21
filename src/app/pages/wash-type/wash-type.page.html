@@ -26,6 +26,36 @@
       </ion-label>
     </ion-item>
   </ion-card>
+
+  <div style="display: flex; justify-content: flex-end; margin-bottom: 15px;" *ngIf="!addCustomSerice">
+    <ion-button (click)="addCustomSerice=true;">Add Custom Service</ion-button>
+  </div>
+
+  <ion-card style="background: #FFFFFF;" *ngIf="addCustomSerice">
+    <ion-card-content>
+      <form [formGroup]="customserviceform">
+        <ion-list lines="full">
+          <ion-item>
+            <ion-label position="stacked" class="form-ion-label">Service Name*</ion-label>
+            <ion-input type="text" required formControlName="name"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked" class="form-ion-label">Price*</ion-label>
+            <ion-input type="number" inputMode="numeric" pattern="[0-9]*" required formControlName="price"></ion-input>
+          </ion-item>
+        </ion-list>
+
+        <div style="display: flex; justify-content: center;">
+          <ion-button [disabled]="!customserviceform.valid" (click)="addCustomService()">Add Custom Service</ion-button>
+        </div>
+
+        
+        
+      </form>
+    </ion-card-content>
+  </ion-card>
+
   <div class="search-bar-cont">
     <ion-searchbar mode="ios" placeholder="Search wash type" class="washtype-search-bar"
       (ionInput)="searchWash($event)"></ion-searchbar>
@@ -41,12 +71,12 @@
         <div class="item-elem wash-name">{{item.wash_name}}</div>
 
 
-        <ion-item *ngFor="let body of item.body_types;  index as bodyIndex" lines="full"
+        <ion-item *ngFor="let body of item.body_types;  index as bodyIndex" lines="none"
           (click)="select_A_Wash(indx,bodyIndex,item.id,body.body_type_id)"
-          [ngClass]="{selectedwashtype: item.selected}">
+          [ngClass]="{'dividerline': true, 'selectedwashtype': item.selected}">
 
           <div class="item-elem"><span class="item-elem-label">Price:</span> {{body.price}} </div>
-          <div class="item-elem"><span class="item-elem-label">Duration :</span> {{body.duration}} </div>
+          <!-- <div class="item-elem"><span class="item-elem-label">Duration :</span> {{body.duration}} </div> -->
 
           <ion-icon name="checkmark-circle" slot="end" mode="ios" *ngIf="body.selected"></ion-icon>
           <ion-icon name="radio-button-off" slot="end" mode="ios" *ngIf="!body.selected"></ion-icon>
@@ -56,10 +86,7 @@
 				<div class="item-elem"><span class="item-elem-label">Estimated Start Time:</span> 04:00PM </div>
 				<div class="item-elem"><span class="item-elem-label">Will be start within:</span> 10mins </div> -->
 
-
       </ion-label>
-
-
 
     </ion-item>
 
@@ -70,7 +97,7 @@
   </ion-list>
 
   <div class="submit-cont">
-    <ion-button size="small" (click)="confirmWash()">Confirm</ion-button>
+    <ion-button expand="block" (click)="confirmWash()">Confirm</ion-button>
 
   </div>
 

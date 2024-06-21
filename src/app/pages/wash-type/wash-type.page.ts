@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-wash-type',
@@ -21,19 +22,31 @@ export class WashTypePage implements OnInit {
   washTypeId: any;
   bodyTypeId: any;
 
+  customserviceform: FormGroup;
+  addCustomSerice:boolean = false;
+
+  customServices: any[] = [];
+
   constructor(
     public alertController: AlertController,
     private router: Router,
-
+    private formBuilder: FormBuilder,
     public api: ApiService
   ) {
-    let carInfo: any = this.router.getCurrentNavigation()?.extras;
+    /* let carInfo: any = this.router.getCurrentNavigation()?.extras;
 
     this.carDetails = carInfo.state.carDetails;
-    this.ownerDetails = carInfo.state.ownerDetails;
+    this.ownerDetails = carInfo.state.ownerDetails; */
   }
 
   ngOnInit() {
+
+    this.customserviceform = this.formBuilder.group({
+      name: ['', Validators.required],
+      price: ['', Validators.required]
+    });
+
+
     this.customerDetails = [];
 
     let userData: any = localStorage.getItem('userInfo');
@@ -59,17 +72,20 @@ export class WashTypePage implements OnInit {
       car_id: this.carDetails.id,
       wash_type_id: this.washTypeId,
       body_type_id: this.bodyTypeId,
+      entry_date: this.carDetails.entry_date,
+      extras: this.customServices
     };
 
     console.log('params', params);
 
-    await this.api
+    /* await this.api
       .authApiPostData('cwo/add-car-wash', params, true)
       .then(async (res: any) => {
         if (res.success == true || res.success == 'true') {
+          this.customServices = [];
           this.router.navigate([`tabs/cars-queue`]);
         }
-      });
+      }); */
   }
 
   async getWashType() {
@@ -100,17 +116,7 @@ export class WashTypePage implements OnInit {
     washTypeId: any,
     bodyTypeId: any
   ) {
-    console.log(
-      'indx',
-      indx,
-      'bodyIndex',
-      bodyIndex,
-      'washTypeId',
-      washTypeId,
-      'bodyTypeId',
-      bodyTypeId
-    );
-
+    
     this.washTypeId = washTypeId;
     this.bodyTypeId = bodyTypeId;
 
@@ -137,5 +143,13 @@ export class WashTypePage implements OnInit {
         });
       }
     });
+  }
+
+  addCustomService(){
+    let customeServviceVal = this.customserviceform.value;
+    let customServiceItem: any = {"optional_extra": customeServviceVal.name, "price": customeServviceVal.price};
+    this.customServices.push(customServiceItem);
+    this.addCustomSerice = false;
+    this.customserviceform.reset();
   }
 }
