@@ -42,7 +42,7 @@
         <ion-ripple-effect></ion-ripple-effect>
       </div>
 
-      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('scan-a-car/manual-entry')">
+      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('manual-entry')">
         <div class="dashboard-item">
           <div>Manual Entry</div>
           <div class="icon-cont">
@@ -97,5 +97,5 @@
 </ion-content>
 
 <ion-footer class="dashboard-footer" type="md" *ngIf="dashBoardData">
-  Subscription &nbsp;<span [ngClass]="{'active' : dashBoardData.subscription_status == 'Active', 'in-active': dashBoardData.subscription_status != 'Active'}">{{dashBoardData.subscription_status == 'Active' ? 'Active' : 'Inactive'}}</span>, Until 15-Sept-2024. <ion-button style="margin-left: 10px;" size="small" fill="outline">Pay Now!</ion-button>
+  Subscription &nbsp;<span [ngClass]="{'active' : dashBoardData.subscription_status == 'Active', 'in-active': dashBoardData.subscription_status != 'Active'}">{{dashBoardData.subscription_status == 'Active' ? 'Active' : 'Inactive'}}</span>, Until {{dashBoardData.subscription_end_date | date: 'MMM-d-y'}}. <ion-button style="margin-left: 10px;" size="small" fill="outline" (click)="navigateToPayNow()">Pay Now!</ion-button>
 </ion-footer>

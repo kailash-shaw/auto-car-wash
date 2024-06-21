@@ -14,13 +14,12 @@ export class ManualEntryPage implements OnInit {
   bodyTypeUrl: any = 'get-body-types';
   manualsubmittedForCarInfo: boolean = false;
   manualInformationForm: FormGroup;
-  bodyTypeArr: any[] = [
-    { name: 'Sedan/Hatch', id: 'Sedan/Hatch' },
-    { name: 'SUV', id: 'SUV' },
-    { name: 'Bakkie', id: 'Bakkie' },
-  ];
+  bodyTypeArr: any[] = [];
   showScanedBtype: boolean = false;
   driverSection: boolean = false;
+
+  manualRegnForm: FormGroup;
+  isRegistrationSubmitted:boolean = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -29,17 +28,24 @@ export class ManualEntryPage implements OnInit {
   ) {}
 
   ngOnInit() {
+    this.manualRegnForm = this.formBuilder.group({
+      regn_no: ['', Validators.required]
+    })
+
     this.manualInformationForm = this.formBuilder.group({
       regn_no: ['', Validators.required],
       name: ['', Validators.required],
-      // mobile: ['', [Validators.required, Validators.pattern('[0-9]{10}')]],
-      mobile: ['', [Validators.required]],
+      mobile: ['', [Validators.pattern('[0-9]{10}')]],
       btype: ['', Validators.required],
       email: ['', [Validators.email]],
     });
   }
 
   ionViewDidEnter() {
+
+    this.isRegistrationSubmitted = false;
+    this.manualRegnForm.reset();
+    this.manualInformationForm.reset();
     this.load();
   }
 
@@ -103,21 +109,39 @@ export class ManualEntryPage implements OnInit {
   async getCarData(carData: any) {
     await this.api.authApiPostData(`car/manual-entry`, carData, true).then(
       async (res: any) => {
+
+        this.isRegistrationSubmitted = true;
+
+        console.log(res);
+
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
 
         /***:- update form -:***/
+
         this.manualInformationForm.patchValue({
-          name: this.ownerDetails.co_fname
-            ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}`
-            : '',
-          mobile: this.ownerDetails.co_phone
-            ? `${this.ownerDetails.co_phone}`
-            : '',
+          regn_no: this.carDetails.car_registration_no,
+          btype: this.carDetails.body_type_id,
+          name: this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}` : '',
+          mobile: this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
           email: this.ownerDetails.email ? this.ownerDetails.email : '',
         });
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );
+  }
+
+  regnSubmitted(){
+    if(this.manualRegnForm.valid){
+
+      let formData = this.manualRegnForm.value;
+
+      let carData: any = {
+        car_registration_no: formData.regn_no,
+        body_type_id: null,
+      };
+
+      this.getCarData(carData)
+    }
   }
 }
