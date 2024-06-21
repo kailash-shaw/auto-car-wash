@@ -19,10 +19,10 @@ export class CarSearchPage implements OnInit {
   searchedCarDetails: any[]=[];
 
   statuses: any[] = [
-    { id: 0, name: 'In-Queue' },
+    /* { id: 0, name: 'In-Queue' },
     { id: 1, name: 'Started' },
     { id: 2, name: 'Drying' },
-    { id: 3, name: 'Completed' },
+    { id: 3, name: 'Completed' }, */
   ];
 
   constructor(
@@ -39,7 +39,9 @@ export class CarSearchPage implements OnInit {
   ionViewDidEnter() {
     this.searchResult = false;
     this.searchedCarDetails = [];
+    this.getAllWashStatuses();
     this.load();
+
   }
 
   async load() {
@@ -114,6 +116,19 @@ export class CarSearchPage implements OnInit {
         } else {
           this.searchResult = true;
         }
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  async getAllWashStatuses(){
+
+    let _url = 'carwash-all-status';
+    let data = {}
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        this.statuses = res.washAllStatus;
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );
