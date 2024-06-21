@@ -33,10 +33,10 @@ export class WashTypePage implements OnInit {
     private formBuilder: FormBuilder,
     public api: ApiService
   ) {
-    /* let carInfo: any = this.router.getCurrentNavigation()?.extras;
+    let carInfo: any = this.router.getCurrentNavigation()?.extras;
 
     this.carDetails = carInfo.state.carDetails;
-    this.ownerDetails = carInfo.state.ownerDetails; */
+    this.ownerDetails = carInfo.state.ownerDetails;
   }
 
   ngOnInit() {
@@ -151,5 +151,9 @@ export class WashTypePage implements OnInit {
     this.customServices.push(customServiceItem);
     this.addCustomSerice = false;
     this.customserviceform.reset();
+  }
+
+  removeExtra(indx: any){
+    this.customServices.splice(indx, 1);
   }
 }

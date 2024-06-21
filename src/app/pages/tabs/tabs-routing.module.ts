@@ -11,8 +11,8 @@ const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        redirectTo: 'wash-type',
-        /* redirectTo: 'dashboard', */
+        /* redirectTo: 'wash-type', */
+        redirectTo: 'dashboard',
       },
       {
         path: 'dashboard',

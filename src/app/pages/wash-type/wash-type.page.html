@@ -1,7 +1,7 @@
 <ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
   <ion-toolbar mode="md" class="header-toolbar">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/scan-a-car/manual-entry"></ion-back-button>
+      <ion-back-button defaultHref="/tabs/manual-entry"></ion-back-button>
     </ion-buttons>
     <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Wash Type</ion-title>
   </ion-toolbar>
@@ -42,7 +42,7 @@
 
           <ion-item>
             <ion-label position="stacked" class="form-ion-label">Price*</ion-label>
-            <ion-input type="number" inputMode="numeric" pattern="[0-9]*" required formControlName="price"></ion-input>
+            <ion-input type="number" inputMode="numeric" pattern="^\d*(\.\d{0,2})?$" required formControlName="price"></ion-input>
           </ion-item>
         </ion-list>
 
@@ -54,6 +54,23 @@
         
       </form>
     </ion-card-content>
+  </ion-card>
+  
+  <ion-card *ngIf="customServices.length > 0">
+    <ion-card-header>
+      <ion-card-title style="font-size: 16px; font-weight: bold;">Custom Services</ion-card-title>
+
+      <ion-card-content>
+        <ion-list lines="full">
+          <ion-item *ngFor="let item of customServices; let indx=index">
+            <ion-label>{{item.optional_extra}}</ion-label>
+            <ion-label>{{item.price}}</ion-label>
+            <ion-icon name="close-circle" slot="end" mode="ios" (click)="removeExtra(indx)"></ion-icon>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+
+    </ion-card-header>
   </ion-card>
 
   <div class="search-bar-cont">

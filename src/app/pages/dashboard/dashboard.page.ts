@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
+
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.page.html',
@@ -12,6 +13,7 @@ export class DashboardPage implements OnInit {
   carDetails: any = [];
   userInfo: any;
   url: any = 'cwo/car-search-list';
+  
 
   searchTerm: string = '';
   dashBoardData: any;
@@ -23,13 +25,14 @@ export class DashboardPage implements OnInit {
   ) {}
 
   ngOnInit() {
-    let userData: any = localStorage.getItem('userInfo');
-    this.userInfo = JSON.parse(userData);
+    
 
     
   }
 
   ionViewDidEnter() {
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
     this.menuCtrl.enable(true);
     this.searchTerm = '';
     this.carDetails = [];
