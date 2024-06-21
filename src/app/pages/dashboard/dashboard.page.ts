@@ -95,4 +95,12 @@ export class DashboardPage implements OnInit {
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );
   }
+
+  navigateToPayNow(){
+    console.log(this.userInfo)
+
+    let renewLink = `https://autoclick.karmickdev.com/public/payment/renew?account_no=${this.userInfo.cwo_account_no}`
+
+    window.open(renewLink, '_blank');
+  }
 }
