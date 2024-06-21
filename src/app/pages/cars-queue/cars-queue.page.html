@@ -88,12 +88,16 @@
         </div>
       </div>
 
-      <div style="text-align: right; margin-top: 15px;">
-        <ion-label class="item-label">Has he/she Paid?</ion-label>
-        <div style="display: flex; align-items: center; justify-content: flex-end;">
-          <ion-button [disabled]="car.payment_status_id == 1" (click)="confirmPayment(car.id)">Click/Tap To Confirm</ion-button>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 15px;">
+        <div>
+          <ion-button (click)="cancelWash(car)" [disabled]="disableCancleBtn(car)">Cancel Wash</ion-button>
         </div>
-
+        <div>
+          <ion-label class="item-label">Has he/she Paid?</ion-label>
+          <div style="display: flex; align-items: center; justify-content: flex-end;">
+            <ion-button [disabled]="car.payment_status_id == 1" (click)="confirmPayment(car.id)">Click To Confirm</ion-button>
+          </div>
+        </div>
       </div>
     </div>
 
