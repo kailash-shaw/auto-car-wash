@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
-import { AlertController } from '@ionic/angular';
+import { AlertController, ToastController  } from '@ionic/angular';
 
 @Component({
   selector: 'app-cars-queue',
@@ -28,7 +28,8 @@ export class CarsQueuePage implements OnInit {
     private router: Router,
     private api: ApiService,
     public route: ActivatedRoute,
-    public alertCtrl: AlertController
+    public alertCtrl: AlertController,
+    public toastCtrl: ToastController
   ) {}
 
   ngOnInit() {}
@@ -137,6 +138,7 @@ export class CarsQueuePage implements OnInit {
 
     await this.api.authApiPostData(_url, data, true).then(
       async (res: any) => {
+        this.presentToast(res.message)
         await this.getRevenueList();
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
@@ -149,5 +151,15 @@ export class CarsQueuePage implements OnInit {
     }
 
     return true;
+  }
+
+  async presentToast(msg:any) {
+    const toast = await this.toastCtrl.create({
+      message: msg,
+      duration: 3000,
+      position: 'bottom',
+    });
+
+    await toast.present();
   }
 }
