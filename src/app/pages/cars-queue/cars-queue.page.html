@@ -29,9 +29,9 @@
 
             </ion-button>
           </a>
-          <ion-button fill="clear" shape="round">
+          <!-- <ion-button fill="clear" shape="round">
             <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon>
-          </ion-button>
+          </ion-button> -->
         </div>
       </div>
       <div class="details-item-cont">
@@ -42,12 +42,19 @@
         </div>
       </div>
 
-      <div class="details-item-cont">
+      <div class="details-item-cont" *ngIf="car.date_washed || car.time_washed">
         <div class="details-item">
-          <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
-          <div style="margin-left: 10px; margin-right: 6px;">{{ car.date_washed }} |</div>
-          <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
-          <div style="margin-left: 10px;">{{ car.time_washed }}</div>
+          <ng-container *ngIf="car.date_washed">
+              <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
+            <div style="margin-left: 10px; margin-right: 6px;">{{ car.date_washed }} |</div>
+          </ng-container>
+
+          <ng-container *ngIf="car.time_washed">
+            <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
+            <div style="margin-left: 10px;">{{ car.time_washed }}</div>
+          </ng-container>
+          
+          
         </div>
       </div>
 

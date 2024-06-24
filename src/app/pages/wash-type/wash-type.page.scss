@@ -122,3 +122,8 @@
 .form-ion-label {
   font-size: 18px;
 }
+
+ion-datetime-button::part(native) {
+  background: #0054e9;
+  color: #FFFFFF;
+}
