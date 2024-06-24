@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
+import { AlertController, ToastController  } from '@ionic/angular';
 
 @Component({
   selector: 'app-car-search',
@@ -28,7 +29,9 @@ export class CarSearchPage implements OnInit {
   constructor(
     private router: Router,
     private api: ApiService,
-    public route: ActivatedRoute
+    public route: ActivatedRoute,
+    public alertCtrl: AlertController,
+    public toastCtrl: ToastController
   ) {}
 
   ngOnInit() {
@@ -147,5 +150,59 @@ export class CarSearchPage implements OnInit {
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );
+  }
+
+  async cancelWash(wash: any){
+    const prompt = await this.alertCtrl.create({
+      header: 'Are you sure want to cancel this wash?',
+      buttons: [
+        {
+          text: 'No',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (data) => {},
+        },
+        {
+          text: 'Yes',
+          handler: async (data) => {
+            await this.confirmCanelWash(wash);
+          },
+        },
+      ],
+      backdropDismiss: false,
+    });
+    await prompt.present();
+  }
+
+  async confirmCanelWash(wash: any){
+
+    let _url = 'wash-status/cancel';
+    let data = {wash_id: wash.id}
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        this.presentToast(res.message)
+        await this.getCarDetailList(this.typeName);
+      },
+      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+    );
+  }
+
+  disableCancleBtn(wash:any){
+    if(wash.status_id == 0){
+      return false
+    }
+
+    return true;
+  }
+
+  async presentToast(msg:any) {
+    const toast = await this.toastCtrl.create({
+      message: msg,
+      duration: 3000,
+      position: 'bottom',
+    });
+
+    await toast.present();
   }
 }

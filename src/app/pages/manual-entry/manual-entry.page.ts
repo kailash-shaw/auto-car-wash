@@ -92,12 +92,25 @@ export class ManualEntryPage implements OnInit {
     await this.api.authApiPostData(`add-driver-details`, carData, true).then(
       async (res: any) => {
         if (res.success) {
-          this.router.navigateByUrl('/tabs/wash-type', {
-            state: {
-              carDetails: this.carDetails,
-              ownerDetails: this.ownerDetails,
-            },
-          });
+
+          await this.api.authApiPostData(`car/manual-entry`, carData, true).then(
+            async (res: any) => {
+              /* this.carDetails = await res.car_details;
+              this.ownerDetails = await res.car_owner_details; */
+
+              this.router.navigate(['/tabs/wash-type'], {
+                state: {
+                  carDetails: res.car_details,
+                  ownerDetails: res.car_owner_details,
+                },
+              });
+
+              console.log(res);
+
+            }
+          )
+
+          
         } else {
           alert(res.message);
         }
@@ -121,10 +134,10 @@ export class ManualEntryPage implements OnInit {
 
         this.manualInformationForm.patchValue({
           regn_no: this.carDetails.car_registration_no,
-          btype: this.carDetails.body_type_id,
-          name: this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}` : '',
-          mobile: this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
-          email: this.ownerDetails.email ? this.ownerDetails.email : '',
+          btype: this.carDetails.body_type_id > 0 ? this.carDetails.body_type_id : null,
+          name: (this.ownerDetails && this.ownerDetails.co_fname) ? `${this.ownerDetails.co_fname}` : '',
+          mobile: (this.ownerDetails && this.ownerDetails.co_phone) ? `${this.ownerDetails.co_phone}` : '',
+          email: (this.ownerDetails && this.ownerDetails.email) ? this.ownerDetails.email : '',
         });
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
