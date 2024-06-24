@@ -24,6 +24,15 @@ export class CarsQueuePage implements OnInit {
     {id: 3, name: "Completed"} */
   ];
 
+  alertInputs = [
+    {
+      placeholder: 'Enter 4 digit code',
+      attributes: {
+        maxlength: 4,
+      }
+    }
+  ]
+
   constructor(
     private router: Router,
     private api: ApiService,
@@ -122,19 +131,31 @@ export class CarsQueuePage implements OnInit {
         {
           text: 'Yes',
           handler: async (data) => {
-            await this.confirmCanelWash(wash);
-          },
+
+            if(data[0].length == 4){
+              await this.confirmCanelWash(wash, data[0]);
+            } else {
+              this.presentToast('Please add 4 digit code')
+            }            
+
+          }
         },
       ],
+
+      inputs: this.alertInputs,
       backdropDismiss: false,
     });
     await prompt.present();
   }
 
-  async confirmCanelWash(wash: any){
+  async confirmCanelWash(wash: any, code: any){
 
     let _url = 'wash-status/cancel';
-    let data = {wash_id: wash.id}
+    let data = {
+      wash_id: wash.id,
+      cwo_id: this.userInfo.cwo_id,
+      code : code
+    }
 
     await this.api.authApiPostData(_url, data, true).then(
       async (res: any) => {

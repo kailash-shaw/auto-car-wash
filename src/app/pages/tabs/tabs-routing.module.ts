@@ -107,6 +107,13 @@ const routes: Routes = [
             (m) => m.DriverDetailsPageModule
           ),
       },
+      {
+        path: 'checkout',
+        loadChildren: () =>
+          import('../checkout/checkout.module').then(
+            (m) => m.CheckoutPageModule
+          ),
+      }
     ],
   },
 ];

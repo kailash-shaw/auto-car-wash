@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-checkout',
@@ -7,7 +9,17 @@ import { Component, OnInit } from '@angular/core';
 })
 export class CheckoutPage implements OnInit {
 
-  constructor() { }
+  washDetails: any;
+
+  constructor(
+    private router: Router,
+    public api: ApiService
+  ) { 
+    let carInfo: any = this.router.getCurrentNavigation()?.extras;
+
+    console.log("carInfo", carInfo)
+
+  }
 
   ngOnInit() {
   }

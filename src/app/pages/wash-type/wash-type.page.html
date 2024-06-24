@@ -1,7 +1,7 @@
 <ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
   <ion-toolbar mode="md" class="header-toolbar">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/manual-entry"></ion-back-button>
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
     </ion-buttons>
     <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Wash Type</ion-title>
   </ion-toolbar>
@@ -27,8 +27,13 @@
     </ion-item>
   </ion-card>
 
-  <div style="display: flex; justify-content: flex-end; margin-bottom: 15px;" *ngIf="!addCustomSerice">
-    <ion-button (click)="addCustomSerice=true;">Add Custom Service</ion-button>
+  <div style="display: flex; justify-content: space-between; margin-bottom: 15px;" >
+    <div style="padding-left: 15px; text-align: center;">
+      <ion-label style="font-size: 13px; color: #8e8e8e; margin-bottom: 5px; display: block; margin-bottom: 5px;">Entry Date:</ion-label>
+      <ion-datetime-button datetime="datetime"></ion-datetime-button>
+    </div>
+    
+    <ion-button (click)="addCustomSerice=true;" *ngIf="!addCustomSerice">Add Custom Service</ion-button>
   </div>
 
   <ion-card style="background: #FFFFFF;" *ngIf="addCustomSerice">
@@ -114,9 +119,25 @@
   </ion-list>
 
   <div class="submit-cont">
-    <ion-button expand="block" (click)="confirmWash()">Confirm</ion-button>
+    <ion-button expand="block" (click)="confirmWash()" [disabled]="!washTypeId">Confirm</ion-button>
 
   </div>
 
 
 </ion-content>
+
+<ion-modal [keepContentsMounted]="true">
+  <ng-template>
+    <ion-datetime 
+    id="datetime"
+    presentation="date"
+    [formatOptions]="{
+      date: 'DD/MM/YYYY'
+    }"
+    [ngModel]="entryDate"
+    [showDefaultButtons]="true"
+    (ionChange)="onDateChange($event.detail.value)"
+    [max]="maxDate"
+    ></ion-datetime>
+  </ng-template>
+</ion-modal>

@@ -27,6 +27,9 @@ export class WashTypePage implements OnInit {
 
   customServices: any[] = [];
 
+  entryDate: any;
+  maxDate: any;
+
   constructor(
     public alertController: AlertController,
     private router: Router,
@@ -54,6 +57,9 @@ export class WashTypePage implements OnInit {
 
     // this.userdetails = JSON.parse(localStorage.getItem('carbreeze_user'));
 
+    this.entryDate = new Date().toISOString();
+    this.maxDate = new Date().toISOString();
+
     this.getWashType();
   }
 
@@ -72,20 +78,23 @@ export class WashTypePage implements OnInit {
       car_id: this.carDetails.id,
       wash_type_id: this.washTypeId,
       body_type_id: this.bodyTypeId,
-      entry_date: this.carDetails.entry_date,
+      entry_date: this.entryDate,
       extras: this.customServices
     };
 
     console.log('params', params);
 
-    /* await this.api
+    await this.api
       .authApiPostData('cwo/add-car-wash', params, true)
       .then(async (res: any) => {
         if (res.success == true || res.success == 'true') {
           this.customServices = [];
+          this.washTypeId = null;
+          this.entryDate = new Date().toISOString();
+
           this.router.navigate([`tabs/cars-queue`]);
         }
-      }); */
+      });
   }
 
   async getWashType() {
@@ -155,5 +164,9 @@ export class WashTypePage implements OnInit {
 
   removeExtra(indx: any){
     this.customServices.splice(indx, 1);
+  }
+
+  onDateChange(dateValue:any){
+    this.entryDate = dateValue;
   }
 }
