@@ -82,6 +82,14 @@
         </div>
       </div>
 
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/otp-com.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">OTP:</span> {{ car.otp }}
+          </div>
+        </div>
+      </div>
+
 
       <div style="display: flex; align-items: center; justify-content: flex-end;" *ngIf="car.status_id != 3">
         <div class="change-status-box">

@@ -49,9 +49,9 @@
 
             </ion-button>
           </a>
-          <ion-button fill="clear" shape="round">
+          <!-- <ion-button fill="clear" shape="round">
             <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon>
-          </ion-button>
+          </ion-button> -->
         </div>
       </div>
       <div class="details-item-cont">
@@ -62,12 +62,19 @@
         </div>
       </div>
 
-      <div class="details-item-cont">
+      <div class="details-item-cont" *ngIf="car.date_washed || car.time_washed">
         <div class="details-item">
-          <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
-          <div style="margin-left: 10px; margin-right: 6px;">{{ car.date_washed }} |</div>
-          <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
-          <div style="margin-left: 10px;">{{ car.time_washed }}</div>
+          <ng-container *ngIf="car.date_washed">
+              <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
+            <div style="margin-left: 10px; margin-right: 6px;">{{ car.date_washed }} |</div>
+          </ng-container>
+
+          <ng-container *ngIf="car.time_washed">
+            <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
+            <div style="margin-left: 10px;">{{ car.time_washed }}</div>
+          </ng-container>
+          
+          
         </div>
       </div>
 
@@ -95,6 +102,14 @@
         </div>
       </div>
 
+      <div class="details-item-cont">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/otp-com.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">OTP:</span> {{ car.otp }}
+          </div>
+        </div>
+      </div>
+
 
       <div style="display: flex; align-items: center; justify-content: flex-end;" *ngIf="car.status_id != 3">
         <div class="change-status-box">
@@ -107,10 +122,15 @@
         </div>
       </div>
 
-      <div style="text-align: right; margin-top: 15px;">
-        <ion-label class="item-label">Has he/she Paid?</ion-label>
-        <div style="display: flex; align-items: center; justify-content: flex-end;">
-          <ion-button [disabled]="car.payment_status_id == 1" (click)="confirmPayment(car.id)">Click/Tap To Confirm</ion-button>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 15px;">
+        <div>
+          <ion-button (click)="cancelWash(car)" [disabled]="car.status_id != 0">Cancel Wash</ion-button>
+        </div>
+        <div>
+          <ion-label class="item-label">Has he/she Paid?</ion-label>
+          <div style="display: flex; align-items: center; justify-content: flex-end;">
+            <ion-button [disabled]="car.payment_status_id == 1" (click)="confirmPayment(car.id)">Click/Tap To Confirm</ion-button>
+          </div>
         </div>
       </div>
     </div>
