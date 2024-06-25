@@ -196,7 +196,31 @@ export class ProfileImagePage implements OnInit {
       correctOrientation: true,
     };
 
-    this.camera.getPicture(options).then((imagePath: any) => {
+    /*const options: CameraOptions = {
+      quality: 100,
+      destinationType: this.camera.DestinationType.DATA_URL,
+      encodingType: this.camera.EncodingType.JPEG,
+      sourceType,
+    };*/
+
+    this.camera.getPicture(options).then(async (imagePath: any) => {
+      /*let imageBase64 = 'data:image/jpeg;base64,' + imagePath;
+      // this.imageData.image_path = imageBase64;
+
+      const base64Response = await fetch(`data:image/jpeg;base64,${imagePath}`);
+
+      alert('base64Response');
+      alert(base64Response);
+      const blob = await base64Response.blob();
+      alert('blob');
+      alert(blob);
+
+      this.imageData = {
+        name: '',
+        image_path: imageBase64,
+        filePath: blob,
+      };*/
+
       if (
         this.plt.is('android') &&
         sourceType === this.camera.PictureSourceType.PHOTOLIBRARY
@@ -286,6 +310,7 @@ export class ProfileImagePage implements OnInit {
       await this.formDataOnly(values);
     }
   }
+
   async dataWithFile(values: any) {
     await this.file
       .resolveLocalFilesystemUrl(this.imageData.filePath)
@@ -366,8 +391,11 @@ export class ProfileImagePage implements OnInit {
     if (this.validationsForm.valid) {
       values.user_id = this.userInfo.user_id;
 
-      await this.api.authApiPostData(this.apiUrl, values, true).then(
+      // values.image = this.imageData.image_path;
+
+      await this.api.authApiPostFile(this.apiUrl, values, true).then(
         async (res: any) => {
+          alert(res.message);
           if (res.success) {
             alert('Your profile has been updated successful.');
             await this.getUserDetails();
