@@ -189,22 +189,22 @@ export class ProfileImagePage implements OnInit {
 
   takePicture(sourceType: PictureSourceType) {
     // sourceType : this.camera.PictureSourceType.CAMERA,
-    /*const options: CameraOptions = {
+    const options: CameraOptions = {
       quality: 10,
       sourceType,
       saveToPhotoAlbum: false,
       correctOrientation: true,
-    };*/
+    };
 
-    const options: CameraOptions = {
+    /*const options: CameraOptions = {
       quality: 100,
       destinationType: this.camera.DestinationType.DATA_URL,
       encodingType: this.camera.EncodingType.JPEG,
       sourceType,
-    };
+    };*/
 
     this.camera.getPicture(options).then(async (imagePath: any) => {
-      let imageBase64 = 'data:image/jpeg;base64,' + imagePath;
+      /*let imageBase64 = 'data:image/jpeg;base64,' + imagePath;
       // this.imageData.image_path = imageBase64;
 
       const base64Response = await fetch(`data:image/jpeg;base64,${imagePath}`);
@@ -219,9 +219,9 @@ export class ProfileImagePage implements OnInit {
         name: '',
         image_path: imageBase64,
         filePath: blob,
-      };
+      };*/
 
-      /*if (
+      if (
         this.plt.is('android') &&
         sourceType === this.camera.PictureSourceType.PHOTOLIBRARY
       ) {
@@ -253,7 +253,7 @@ export class ProfileImagePage implements OnInit {
         const d = +new Date(),
           newFileName = d + '.jpg';
         this.copyFileToLocalDir(correctPath, currentName, newFileName);
-      }*/
+      }
     });
   }
 
@@ -304,13 +304,11 @@ export class ProfileImagePage implements OnInit {
   }
 
   async uploadImageData(values: any) {
-    await this.formDataOnly(values);
-
-    /* if (this.imageData.filePath) {
+    if (this.imageData.filePath) {
       await this.dataWithFile(values);
     } else {
       await this.formDataOnly(values);
-    }*/
+    }
   }
 
   async dataWithFile(values: any) {
@@ -393,22 +391,9 @@ export class ProfileImagePage implements OnInit {
     if (this.validationsForm.valid) {
       values.user_id = this.userInfo.user_id;
 
-      alert(this.imageData.image_path);
-      values.image = this.imageData.image_path;
+      // values.image = this.imageData.image_path;
 
-      alert(this.imageData.filePath);
-
-      let imgData1 = new FormData();
-      imgData1.append('image', await this.imageData.filePath, 'images.png');
-      imgData1.append('name', values.name);
-      imgData1.append('user_id', this.userInfo.user_id);
-      imgData1.append('email', values.email);
-      imgData1.append('phone', values.phone);
-      imgData1.append('address', values.address);
-
-      values.image = this.imageData.image_path;
-
-      await this.api.authApiPostFile(this.apiUrl, imgData1, true).then(
+      await this.api.authApiPostFile(this.apiUrl, values, true).then(
         async (res: any) => {
           alert(res.message);
           if (res.success) {
