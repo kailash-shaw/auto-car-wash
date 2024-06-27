@@ -27,7 +27,10 @@ import { FilePath } from '@awesome-cordova-plugins/file-path/ngx';
 
 import { ApiService } from '../../services/api.service';
 import { HelperService } from '../../services/helper.service';
-import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
+//import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
+
+import { IonIntlTelInputValidators } from 'ion-intl-tel-input';
+import { IonIntlTelInputModel } from 'ion-intl-tel-input';
 
 
 @Component({
@@ -65,6 +68,17 @@ export class ProfileImagePage implements OnInit {
   apiUrl: any = 'cwo/user/update';
   validationsForm: FormGroup;
   validationMessages = this.helperService.validationMessageProfileUpdate();
+  
+  formValue: any;
+  form: FormGroup;
+  
+
+  phone: IonIntlTelInputModel = {
+    dialCode: '+92',
+    internationalNumber: '+92 300 1234567',
+    isoCode: 'pk',
+    nationalNumber: '300 1234567'
+  };
 
   constructor(
     private helperService: HelperService,
@@ -84,7 +98,6 @@ export class ProfileImagePage implements OnInit {
     private loadingController: LoadingController,
     private ref: ChangeDetectorRef,
     private filePath: FilePath,
-    private androidPermissions: AndroidPermissions
   ) {}
 
   customPopoverOptions: any = {
@@ -92,6 +105,8 @@ export class ProfileImagePage implements OnInit {
   };
 
   async ngOnInit() {
+
+    this.formValue = {phoneNumber: this.phone};
 
     /* let permissionList = [
       this.androidPermissions.PERMISSION.CAMERA,
@@ -103,17 +118,19 @@ export class ProfileImagePage implements OnInit {
     this.androidPermissions.requestPermissions(permissionList) */
 
     this.validationsForm = this.formBuilder.group({
-      name: new FormControl('', Validators.compose([Validators.required])),
-      phone: new FormControl('', Validators.compose([Validators.required])),
-      address: new FormControl('', Validators.compose([Validators.required])),
-      email: new FormControl(
-        '',
-        Validators.compose([
-          Validators.required,
-          Validators.pattern('^[a-z]+[a-z0-9._]+@[a-z]+.[a-z.]{2,5}$'),
-        ])
-      ),
-      password: new FormControl('', Validators.compose([Validators.required])),
+      name: ['', [Validators.required]],
+      phone: [this.phone, [Validators.required]],
+      email: ['', [
+        Validators.required,
+        Validators.pattern('^[a-z]+[a-z0-9._]+@[a-z]+.[a-z.]{2,5}$')
+      ]],
+      password: ['', [Validators.required]],
+    });
+
+    this.form = new FormGroup({
+      phoneNumber: new FormControl({
+        value: this.formValue.phoneNumber
+      })
     });
 
     this.imageData = {
@@ -122,6 +139,8 @@ export class ProfileImagePage implements OnInit {
       filePath: '',
     };
   }
+
+  get phoneNumber() { return this.form.get('phoneNumber'); }
 
   async ionViewDidEnter() {
     await this.load();
@@ -149,7 +168,6 @@ export class ProfileImagePage implements OnInit {
           name: this.userDetails.name ? this.userDetails.name : '',
           phone: this.userDetails.phone ? this.userDetails.phone : '',
           email: this.userDetails.email ? this.userDetails.email : '',
-          address: this.userDetails.address ? this.userDetails.address : '',
         });
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
@@ -355,7 +373,6 @@ export class ProfileImagePage implements OnInit {
             imgData.append('user_id', this.userInfo.user_id);
             imgData.append('email', values.email);
             imgData.append('phone', values.phone);
-            imgData.append('address', values.address);
           };
 
           reader.readAsArrayBuffer(file);

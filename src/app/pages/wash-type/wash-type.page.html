@@ -52,6 +52,7 @@
         </ion-list>
 
         <div style="display: flex; justify-content: center;">
+          <ion-button (click)="cancelCustomService()" style="margin-right: 19px;">Cancel</ion-button>
           <ion-button [disabled]="!customserviceform.valid" (click)="addCustomService()">Add Custom Service</ion-button>
         </div>
 

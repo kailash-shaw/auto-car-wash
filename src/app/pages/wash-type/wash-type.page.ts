@@ -169,4 +169,8 @@ export class WashTypePage implements OnInit {
   onDateChange(dateValue:any){
     this.entryDate = dateValue;
   }
+
+  cancelCustomService(){
+    this.addCustomSerice = false;
+  }
 }

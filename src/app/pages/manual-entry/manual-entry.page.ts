@@ -20,6 +20,7 @@ export class ManualEntryPage implements OnInit {
 
   manualRegnForm: FormGroup;
   isRegistrationSubmitted:boolean = false;
+  cleaners: any[]=[];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -38,6 +39,9 @@ export class ManualEntryPage implements OnInit {
       mobile: ['', [Validators.pattern('[0-9]{10}')]],
       btype: ['', Validators.required],
       email: ['', [Validators.email]],
+      make: [''],
+      keytag: [''],
+      cleaners: ['', Validators.required]
     });
   }
 
@@ -55,6 +59,7 @@ export class ManualEntryPage implements OnInit {
 
     /***:- Load Jobs Data -:***/
     await this.getBodyTypeList();
+    await this.getCleners();
   }
 
   async getBodyTypeList() {
@@ -156,5 +161,15 @@ export class ManualEntryPage implements OnInit {
 
       this.getCarData(carData)
     }
+  }
+
+  async getCleners(){
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+    };
+    await this.api.authApiPostData(`cleaner/list`, data, true).then(
+      async (res: any) => {
+        this.cleaners = res.cleaners;
+      })
   }
 }

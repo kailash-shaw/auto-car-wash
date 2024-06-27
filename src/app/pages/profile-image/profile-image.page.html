@@ -65,6 +65,14 @@
           <div class="input-field-box">
             <input placeholder="Enter phone" formControlName="phone" />
           </div>
+
+          <!-- <ion-item>
+            <ion-label position="floating">Phone</ion-label>
+            <ion-intl-tel-input 
+              formControlName="phone" >
+            </ion-intl-tel-input>
+          </ion-item> -->
+
           <div class="validation-errors ion-text-left">
             <ng-container *ngFor="let validation of validationMessages.phone">
               <div class="error-message" *ngIf="validationsForm.get('phone').hasError(validation.type) && (validationsForm.get('phone').dirty ||
@@ -75,16 +83,13 @@
           </div>
         </div>
 
-        <div class="input-item-cont">
+        <!-- <div class="input-item-cont">
           <div class="input-item-label">Address</div>
-          <!-- <div class="input-field-box" style="margin-bottom: 10px;">
-            <input placeholder="Enter Address" formControlName="address" />
-          </div> -->
+          
 
           <div class="input-field-box">
             <textarea class="input-field-box2" style="margin-bottom: 10px;" formControlName="address" cols="10" rows="3"
               placeholder="Enter address, city, state, zip etc."></textarea>
-            <!-- <input placeholder="Enter city, state, zip etc."  /> -->
           </div>
 
         </div>
@@ -95,15 +100,36 @@
               <label> {{ validation.message }}</label>
             </div>
           </ng-container>
-        </div>
+        </div> -->
 
 
       </div>
+
+      <!-- <form>
+        <ion-item>
+          <ion-label position="stacked">Tel Input</ion-label>
+          <ion-intl-tel-input 
+            id="phone-number" 
+            name="phone-number" 
+            [(ngModel)]="phoneNumber" 
+            #phoneNumberControl="ngModel" >
+          </ion-intl-tel-input>
+        </ion-item>
+      </form> -->
 
 
       <ion-button type="submit" expand="block" [disabled]="!validationsForm.valid">Submit</ion-button>
     </form>
   </div>
+
+  <!-- <form [formGroup]="form" >
+    <ion-item>
+      <ion-label position="floating">Tel Input</ion-label>
+      <ion-intl-tel-input 
+        formControlName="phoneNumber" >
+      </ion-intl-tel-input>
+    </ion-item>
+  </form> -->
 
 
 </ion-content>
