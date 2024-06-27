@@ -27,6 +27,8 @@ import { FilePath } from '@awesome-cordova-plugins/file-path/ngx';
 
 import { ApiService } from '../../services/api.service';
 import { HelperService } from '../../services/helper.service';
+import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
+
 
 @Component({
   selector: 'app-profile-image',
@@ -81,7 +83,8 @@ export class ProfileImagePage implements OnInit {
     private plt: Platform,
     private loadingController: LoadingController,
     private ref: ChangeDetectorRef,
-    private filePath: FilePath
+    private filePath: FilePath,
+    private androidPermissions: AndroidPermissions
   ) {}
 
   customPopoverOptions: any = {
@@ -89,6 +92,16 @@ export class ProfileImagePage implements OnInit {
   };
 
   async ngOnInit() {
+
+    /* let permissionList = [
+      this.androidPermissions.PERMISSION.CAMERA,
+      this.androidPermissions.PERMISSION.READ_MEDIA_IMAGES,
+      this.androidPermissions.PERMISSION.WRITE_EXTERNAL_STORAGE,
+      this.androidPermissions.PERMISSION.READ_EXTERNAL_STORAGE
+    ]
+
+    this.androidPermissions.requestPermissions(permissionList) */
+
     this.validationsForm = this.formBuilder.group({
       name: new FormControl('', Validators.compose([Validators.required])),
       phone: new FormControl('', Validators.compose([Validators.required])),
@@ -225,7 +238,21 @@ export class ProfileImagePage implements OnInit {
         this.plt.is('android') &&
         sourceType === this.camera.PictureSourceType.PHOTOLIBRARY
       ) {
-        imagePath = 'file://' + imagePath;
+
+        const filePath = this.file.dataDirectory + name;
+        const resPath = this.pathForImage(imagePath);
+
+        const newEntry = {
+          image_path: resPath,
+          filePath: imagePath,
+        };
+
+        this.imageData = newEntry;
+
+        alert(imagePath);
+
+
+        /* imagePath = 'file://' + imagePath;
 
         this.filePath.resolveNativePath(imagePath).then(
           (filePath) => {
@@ -246,7 +273,7 @@ export class ProfileImagePage implements OnInit {
             let errs = JSON.stringify(err);
             alert(errs);
           }
-        );
+        ); */
       } else {
         const currentName = imagePath.substr(imagePath.lastIndexOf('/') + 1);
         const correctPath = imagePath.substr(0, imagePath.lastIndexOf('/') + 1);

@@ -14,6 +14,9 @@ import { FilePath } from '@awesome-cordova-plugins/file-path/ngx';
 import { File } from '@awesome-cordova-plugins/file/ngx';
 import { WebView } from '@awesome-cordova-plugins/ionic-webview/ngx';
 import { SharedModule } from './shared/shared.module';
+
+import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
+
 @NgModule({
   declarations: [AppComponent],
   imports: [
@@ -22,11 +25,12 @@ import { SharedModule } from './shared/shared.module';
     AppRoutingModule,
     HttpClientModule,
     SharedModule,
+    
   ],
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     Camera,
-
+    AndroidPermissions,
     File,
     FilePath,
     WebView,
