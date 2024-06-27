@@ -7,11 +7,18 @@
   </ion-toolbar>
 </ion-header>
 
+
+
+
 <ion-content [fullscreen]="true" style="--background: #f2f2f2">
+
+
+
   <ion-card style="background: #FFFFFF;">
     <ion-card-header>
       <ion-card-title style="font-size: 16px; font-weight: bold;">Enter Details</ion-card-title>
     </ion-card-header>
+
 
     <ion-card-content>
 
@@ -28,18 +35,19 @@
             <ion-button size="small" type="submit" [disabled]="!manualRegnForm.valid">Submit</ion-button>
           </div>
         </form>
-  
-       
+
+
       </ng-container>
 
-      
-      <ng-container *ngIf="isRegistrationSubmitted">      
+
+      <ng-container *ngIf="isRegistrationSubmitted">
         <form [formGroup]="manualInformationForm" novalidate
           (ngSubmit)="mannualUpdateCarInfo(manualInformationForm.value)">
           <ion-list lines="full">
             <ion-item>
               <ion-label position="stacked">Car Registration No.*</ion-label>
-              <ion-input type="text" required formControlName="regn_no" style="text-transform: uppercase;" readonly></ion-input>
+              <ion-input type="text" required formControlName="regn_no" style="text-transform: uppercase;"
+                readonly></ion-input>
             </ion-item>
 
             <div class="error-msg"
@@ -84,7 +92,7 @@
               <div class="error-msg"
                 *ngIf="manualInformationForm.controls['mobile'].hasError('pattern') && manualsubmittedForCarInfo">
                 Please enter a 10 digit valid phone number.</div>
-              
+
 
               <ion-item>
                 <ion-label position="stacked">Email</ion-label>
@@ -98,12 +106,35 @@
 
           </ion-list>
 
+
+
+
+
           <div class="submit-cont">
             <ion-button size="small" type="submit" [disabled]="!manualInformationForm.valid">Submit</ion-button>
             <!-- <ion-button *ngIf="driverSection" size="small" (click)="addDriverInfo()">Submit</ion-button> -->
           </div>
 
+
+          <div class="app-logo-cont">
+            <div class="app-logo">
+              <img *ngIf="imageData.image_path" src="{{ imageData.image_path }}" alt="{{ imageData.image_path }}" />
+              <img *ngIf="!imageData.image_path" src="../../../assets/app-images/profile-pic.png" alt="" />
+            </div>
+            <div class="camera-btn">
+              <ion-button shape="round" (click)="selectImage()">
+                <ion-icon slot="icon-only" src="../../../assets/app-icons/camera-icon.svg"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+
+
         </form>
+
+
+
+
+
       </ng-container>
     </ion-card-content>
 
