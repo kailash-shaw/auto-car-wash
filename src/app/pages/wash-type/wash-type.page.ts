@@ -30,6 +30,8 @@ export class WashTypePage implements OnInit {
   entryDate: any;
   maxDate: any;
 
+  cleaners: any;
+
   constructor(
     public alertController: AlertController,
     private router: Router,
@@ -40,6 +42,7 @@ export class WashTypePage implements OnInit {
 
     this.carDetails = carInfo.state.carDetails;
     this.ownerDetails = carInfo.state.ownerDetails;
+    this.cleaners = carInfo.state.cleaners;
   }
 
   ngOnInit() {
@@ -76,15 +79,21 @@ export class WashTypePage implements OnInit {
   async confirmWash() {
     let params: any = {
       car_id: this.carDetails.id,
-      wash_type_id: this.washTypeId,
+      wash_type : JSON.stringify(this.washTypeArr.find((item: any) => item.id == this.washTypeId)),
       body_type_id: this.bodyTypeId,
       entry_date: this.entryDate,
-      extras: this.customServices
+      extras: JSON.stringify(this.customServices),
+      carDetails: JSON.stringify(this.carDetails),
+      ownerDetails: JSON.stringify(this.ownerDetails),
+      cleaners: JSON.stringify(this.cleaners)
     };
 
     console.log('params', params);
 
-    await this.api
+
+    this.router.navigate([`tabs/checkout`], {queryParams: params});
+
+    /* await this.api
       .authApiPostData('cwo/add-car-wash', params, true)
       .then(async (res: any) => {
         if (res.success == true || res.success == 'true') {
@@ -94,7 +103,7 @@ export class WashTypePage implements OnInit {
 
           this.router.navigate([`tabs/cars-queue`]);
         }
-      });
+      }); */
   }
 
   async getWashType() {

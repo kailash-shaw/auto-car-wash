@@ -107,6 +107,7 @@ export class ManualEntryPage implements OnInit {
                 state: {
                   carDetails: res.car_details,
                   ownerDetails: res.car_owner_details,
+                  cleaners: this.manualInformationForm.value.cleaners
                 },
               });
 

@@ -44,7 +44,7 @@
 
             <ion-item>
               <ion-label style="font-size: 12px;">Body Type*</ion-label>
-              <ion-select interface="popover" style="font-size: 12px;" formControlName="btype">
+              <ion-select interface="popover" formControlName="btype">
                 <ion-select-option [value]="item.id" *ngFor="let item of bodyTypeArr">{{item.name}}</ion-select-option>
               </ion-select>
             </ion-item>
@@ -88,7 +88,7 @@
             <ion-item>
               <ion-label position="stacked">Cleaners</ion-label>
               <ion-select interface="popover" formControlName="cleaners" [multiple]="true">
-                <ion-select-option [value]="item.id" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
+                <ion-select-option [value]="item" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
               </ion-select>
             </ion-item>
 
