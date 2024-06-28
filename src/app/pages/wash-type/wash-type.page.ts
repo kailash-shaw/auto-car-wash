@@ -93,17 +93,7 @@ export class WashTypePage implements OnInit {
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});
 
-    /* await this.api
-      .authApiPostData('cwo/add-car-wash', params, true)
-      .then(async (res: any) => {
-        if (res.success == true || res.success == 'true') {
-          this.customServices = [];
-          this.washTypeId = null;
-          this.entryDate = new Date().toISOString();
-
-          this.router.navigate([`tabs/cars-queue`]);
-        }
-      }); */
+    
   }
 
   async getWashType() {
