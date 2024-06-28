@@ -16,7 +16,6 @@ import { WebView } from '@awesome-cordova-plugins/ionic-webview/ngx';
 import { SharedModule } from './shared/shared.module';
 
 // import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
-import { IonIntlTelInputModule } from 'ion-intl-tel-input';
 
 import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 
@@ -36,7 +35,6 @@ import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions
     File,
     FilePath,
     WebView,
-    IonIntlTelInputModule,
   ],
   bootstrap: [AppComponent],
 })
