@@ -102,5 +102,24 @@
     </form>
   </div>
 
+  <div style="margin-top: 50px;" class="profile-info">
+
+    <ion-label>Phone Number:</ion-label>
+    <input type="text" pattern="[A-Za-z]{3}" />
+
+   <!--  
+    <ion-input type="tel" [(ngModel)]="profile.tel" (ionInput)="parsePhoneNumberrr()">
+      <div slot="label">
+        <ion-select [(ngModel)]="countryCode" interface="popover"
+        [interfaceOptions]="{cssClass: 'country-codes'}">
+          <ion-select-option *ngFor="let phoneNumber of phoneNumbers" [value]="phoneNumber.country">
+            {{phoneNumber.text}}
+          </ion-select-option>
+        </ion-select>
+      </div>
+    </ion-input> -->
+
+  </div>
+
 
 </ion-content>

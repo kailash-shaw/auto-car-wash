@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
@@ -36,16 +36,30 @@ export class WashTypePage implements OnInit {
     public alertController: AlertController,
     private router: Router,
     private formBuilder: FormBuilder,
-    public api: ApiService
+    public api: ApiService,
+    private route: ActivatedRoute
   ) {
     let carInfo: any = this.router.getCurrentNavigation()?.extras;
 
-    this.carDetails = carInfo.state.carDetails;
+    /* this.carDetails = carInfo.state.carDetails;
     this.ownerDetails = carInfo.state.ownerDetails;
-    this.cleaners = carInfo.state.cleaners;
+    this.cleaners = carInfo.state.cleaners; */
+
+    
   }
 
   ngOnInit() {
+
+    this.route.queryParams.subscribe(resp => {
+
+      let carInfo = JSON.parse(JSON.stringify(resp));
+      this.carDetails = JSON.parse(carInfo['carDetails'])
+      this.ownerDetails = JSON.parse(carInfo['ownerDetails']);
+      this.cleaners = JSON.parse(carInfo['cleaners']);
+
+      this.washTypeId = null;
+      this.bodyTypeId = null;
+    })
 
     this.customserviceform = this.formBuilder.group({
       name: ['', Validators.required],
@@ -66,7 +80,10 @@ export class WashTypePage implements OnInit {
     this.getWashType();
   }
 
-  ngAfterViewInit() {}
+  ngAfterViewInit() {
+    this.washTypeId = null;
+    this.bodyTypeId = null;
+  }
 
   searchWash(evt: any) {
     let searchItem: any = evt.target.value;
@@ -93,17 +110,7 @@ export class WashTypePage implements OnInit {
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});
 
-    /* await this.api
-      .authApiPostData('cwo/add-car-wash', params, true)
-      .then(async (res: any) => {
-        if (res.success == true || res.success == 'true') {
-          this.customServices = [];
-          this.washTypeId = null;
-          this.entryDate = new Date().toISOString();
-
-          this.router.navigate([`tabs/cars-queue`]);
-        }
-      }); */
+    
   }
 
   async getWashType() {
@@ -112,13 +119,14 @@ export class WashTypePage implements OnInit {
       .authApiPostData('cwo/wash-category', params, true)
       .then(async (res: any) => {
         if (res.success == true || res.success == 'true') {
+
           this.washTypeArr = res.washCategories;
           this.washTypeArr.map((item) => {
             if (item.body_types) {
-              item.body_types.map((bodyItem: any) => {
-                bodyItem.selected = false;
-              });
+              item.bodyTypes = item.body_types.filter((washcategory: any) => washcategory.body_type_id == this.carDetails.body_type_id);
             }
+
+            item.selected = false;
           });
 
           this.searchedArr = this.washTypeArr;
@@ -128,39 +136,19 @@ export class WashTypePage implements OnInit {
       });
   }
 
-  select_A_Wash(
-    indx: any,
-    bodyIndex: any = 1,
-    washTypeId: any,
-    bodyTypeId: any
-  ) {
+  select_A_Wash(washItem:any) {
+
+    console.log("washItem", washItem);
+
+    this.searchedArr.map(washItem => {
+      washItem.selected = false;
+    })
+
+    washItem.selected = true;
     
-    this.washTypeId = washTypeId;
-    this.bodyTypeId = bodyTypeId;
+    this.washTypeId = washItem.id;
+    this.bodyTypeId = washItem.bodyTypes[0].body_type_id;
 
-    this.searchedArr.map((item, itemIndex) => {
-      if (indx != itemIndex) {
-        // item.selected = false;
-
-        item.body_types.map((bodyItem: any, bodyIndx: any) => {
-          if (bodyIndex != bodyIndx) {
-            bodyItem.selected = false;
-          }
-        });
-      }
-    });
-
-    this.searchedArr.map((item, itemIndex) => {
-      if (indx == itemIndex) {
-        item.body_types.map((bodyItem: any, bodyIndx: any) => {
-          if (bodyIndex == bodyIndx) {
-            bodyItem.selected = true;
-          } else {
-            bodyItem.selected = false;
-          }
-        });
-      }
-    });
   }
 
   addCustomService(){

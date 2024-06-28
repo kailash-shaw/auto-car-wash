@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
+import { AlertController, ToastController  } from '@ionic/angular';
 
 @Component({
   selector: 'app-checkout',
@@ -14,7 +15,8 @@ export class CheckoutPage implements OnInit {
   constructor(
     private router: Router,
     public api: ApiService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    public toastCtrl: ToastController
   ) { 
     /* let carInfo: any = this.router.getCurrentNavigation()?.extras;
     this.washDetails = carInfo.queryParams;
@@ -24,7 +26,6 @@ export class CheckoutPage implements OnInit {
 
   ngOnInit() {
     this.route.queryParams.subscribe(resp => {
-      console.log("query params: ", resp);
 
       this.washDetails = JSON.parse(JSON.stringify(resp))
 
@@ -33,8 +34,6 @@ export class CheckoutPage implements OnInit {
       this.washDetails.ownerDetails = JSON.parse(resp['ownerDetails']);
       this.washDetails.wash_type = JSON.parse(resp['wash_type']);
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
-
-      console.log("washDetails: ", this.washDetails);
 
     })
   }
@@ -58,8 +57,41 @@ export class CheckoutPage implements OnInit {
 
   }
 
-  checkout(){
+  async checkout(){
 
+    let params = {
+      car_id: this.washDetails.car_id,
+      wash_type_id: this.washDetails.wash_type.id,
+      body_type_id: this.washDetails.carDetails.body_type_id,
+      entry_date: this.washDetails.entry_date,
+      extras: this.washDetails.extras,
+      cleaners: this.washDetails.cleaners
+    }
+
+    await this.api
+      .authApiPostData('cwo/add-car-wash', params, true)
+      .then(async (res: any) => {
+        if (res.success == true || res.success == 'true') {
+          this.presentToast('Successfully added to queue');
+          this.router.navigate([`tabs/cars-queue`]);
+        }
+      },
+      (err: any) => {
+        alert('Error:' + JSON.stringify(err));
+        this.presentToast('Error while storing file.');
+      });
   }
+
+  async presentToast(msg:any) {
+    const toast = await this.toastCtrl.create({
+      message: msg,
+      duration: 3000,
+      position: 'bottom',
+    });
+
+    await toast.present();
+  }
+
+  
 
 }

@@ -152,13 +152,15 @@ export class ManualEntryPage implements OnInit {
               /* this.carDetails = await res.car_details;
               this.ownerDetails = await res.car_owner_details; */
 
-              this.router.navigate(['/tabs/wash-type'], {
-                state: {
-                  carDetails: res.car_details,
-                  ownerDetails: res.car_owner_details,
-                  cleaners: this.manualInformationForm.value.cleaners,
-                },
-              });
+              let params = {
+                carDetails: JSON.stringify(res.car_details),
+                ownerDetails: JSON.stringify(res.car_owner_details),
+                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners)
+              }
+
+              {queryParams: params}
+
+              this.router.navigate(['/tabs/wash-type'], {queryParams: params});
 
               console.log(res);
             });

@@ -7,7 +7,6 @@ import { IonicModule } from '@ionic/angular';
 import { ProfileImagePageRoutingModule } from './profile-image-routing.module';
 
 import { ProfileImagePage } from './profile-image.page';
-import { IonIntlTelInputModule } from 'ion-intl-tel-input';
 
 @NgModule({
   imports: [
@@ -21,7 +20,6 @@ import { IonIntlTelInputModule } from 'ion-intl-tel-input';
   declarations: [ProfileImagePage],
 
   providers: [
-    IonIntlTelInputModule
   ]
 })
 export class ProfileImagePageModule {}
