@@ -16,6 +16,9 @@ import { WebView } from '@awesome-cordova-plugins/ionic-webview/ngx';
 import { SharedModule } from './shared/shared.module';
 
 // import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
+import { IonIntlTelInputModule } from 'ion-intl-tel-input';
+
+import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 
 @NgModule({
   declarations: [AppComponent],
@@ -25,15 +28,15 @@ import { SharedModule } from './shared/shared.module';
     AppRoutingModule,
     HttpClientModule,
     SharedModule,
-
   ],
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     Camera,
-    // AndroidPermissions,
+    AndroidPermissions,
     File,
     FilePath,
     WebView,
+    IonIntlTelInputModule,
   ],
   bootstrap: [AppComponent],
 })

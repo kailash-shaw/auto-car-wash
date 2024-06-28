@@ -1,8 +1,8 @@
 <ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
   <ion-toolbar mode="md" class="header-toolbar">
-    <!-- <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
-    </ion-buttons> -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/wash-type"></ion-back-button>
+    </ion-buttons>
     <ion-title mode="md" style="font-size: 18px;">Checkout</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -29,45 +29,93 @@
       </ion-avatar>
 
       <ion-label>
-        <div class="item-elem item-title">{{washDetails?.co_fname}} {{washDetails?.co_lname}}</div>
+        <div class="item-elem item-title">{{washDetails?.ownerDetails?.co_fname}} {{washDetails?.ownerDetails?.co_lname}}</div>
         <div class="item-elem">
           <div class="item-elem-label">Registration Number:</div>
-          <div>{{washDetails?.car_registration_no}}</div>
+          <div>{{washDetails?.carDetails?.car_registration_no}}</div>
         </div>
 
       </ion-label>
     </ion-item>
   </ion-card>
-	
-	<!-- <ion-card mode="md" style="background: #FFFFFF;">
-			<ion-list>
+
+	<ion-card mode="md" style="background: #FFFFFF;">
+		<ion-card-header>
+			<ion-card-title style="font-size: 16px; font-weight: bold;">Driver Details</ion-card-title>
+		</ion-card-header>
+		<ion-card-content style="background: #ffffff">
+			<ion-item lines="full">
+				Name: {{washDetails.ownerDetails.co_fname}}
+			</ion-item>
+			<ion-item lines="full" *ngIf="washDetails.ownerDetails.co_phone">
+				Phone: {{washDetails.ownerDetails.co_phone}}
+			</ion-item>
+		</ion-card-content>
+	</ion-card>
+
+	<ion-card mode="md" style="background: #FFFFFF;">
+		<ion-card-header>
+			<ion-card-title style="font-size: 16px; font-weight: bold;">Assigned Cleaner</ion-card-title>
+		</ion-card-header>
+		<ion-card-content style="background: #ffffff">
+			<ng-container *ngFor="let item of washDetails.cleaners">
 				<ion-item lines="full">
-					<ion-label class="service-label service-header">Wash Type</ion-label>
-					<ion-label class="service-label service-price service-header">Price</ion-label>
+					{{item.name}}
 				</ion-item>
 				
-				<ion-item [lines]="indx == checkoutParam.washes.length-1 ? 'full':'none'" *ngFor="let item of checkoutParam.washes; let indx=index;">
-					<ion-label class="service-label">{{item.washname}}</ion-label>
-					<ion-label class="service-label service-price">R{{item.price}}</ion-label>
+			</ng-container>
+			
+		</ion-card-content>
+	</ion-card>
+	
+	<ion-card mode="md" style="background: #FFFFFF;">
+		<ion-list>
+			<ion-item lines="full">
+				<ion-label class="service-label service-header">Wash Type</ion-label>
+				<ion-label class="service-label service-price service-header">Price</ion-label>
+			</ion-item>
+			
+			<ion-item >
+				<ion-label class="service-label">{{washDetails.wash_type.wash_name}}</ion-label>
+				<ion-label class="service-label service-price">R{{getWashPrice()}}</ion-label>
+			</ion-item>
+
+			<ion-item lines="full">
+				<ion-label class="service-label service-header">Add On</ion-label>
+				<ion-label class="service-label service-price service-header">Price</ion-label>
+			</ion-item>
+
+			<ng-container *ngFor="let extra of washDetails.extras">
+				<ion-item >
+					<ion-label class="service-label">{{extra.optional_extra}}</ion-label>
+					<ion-label class="service-label service-price">R{{extra.price}}</ion-label>
 				</ion-item>
-				
-				<ion-item lines="full" *ngIf="freewash">
-					<ion-icon slot="start" name="gift" style="font-size: 16px; margin-right: 10px;"></ion-icon>
-					<ion-label style="font-size: 13px;">Applied free service</ion-label>
-					<ion-label class="service-label service-price" style="font-size: 13px !important;">(–) R{{minValue}}</ion-label>
-				</ion-item>
-				
-				<ion-item lines="none">
-					<ion-label class="service-label service-header">Total</ion-label>
-					<ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{getTotalItem()}}</ion-label>
-				</ion-item>
-			</ion-list>
+			</ng-container>
+
+			<ion-item lines="none">
+				<ion-label class="service-label service-header">Total</ion-label>
+				<ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{getTotalItem()}}</ion-label>
+			</ion-item>
+
+			
+			
+			<!-- <ion-item lines="full">
+				<ion-icon slot="start" name="gift" style="font-size: 16px; margin-right: 10px;"></ion-icon>
+				<ion-label style="font-size: 13px;">Applied free service</ion-label>
+				<ion-label class="service-label service-price" style="font-size: 13px !important;">(–) R{{minValue}}</ion-label>
+			</ion-item>
+			
+			<ion-item lines="none">
+				<ion-label class="service-label service-header">Total</ion-label>
+				<ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{getTotalItem()}}</ion-label>
+			</ion-item> -->
+		</ion-list>
 			
 			<div style="margin-top: 25px; margin-bottom: 25px; padding: 0 40px;">
 			
 				<ion-button expand="block" (click)="checkout()">Confirm</ion-button>
 			</div>
 						
-	</ion-card> -->
+	</ion-card>
 	
 </ion-content>

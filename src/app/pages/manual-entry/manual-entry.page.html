@@ -50,59 +50,61 @@
                 readonly></ion-input>
             </ion-item>
 
-            <div class="error-msg"
-              *ngIf="manualInformationForm.controls['regn_no'].hasError('required') && ( manualInformationForm.controls['regn_no'].dirty || manualInformationForm.controls['regn_no'].touched || (!manualInformationForm.controls['regn_no'].valid && manualsubmittedForCarInfo))">
-              Please enter Car Registration No.</div>
-
             <ion-item>
               <ion-label style="font-size: 12px;">Body Type*</ion-label>
-              <ion-select interface="popover" style="font-size: 12px;" formControlName="btype">
+              <ion-select interface="popover" formControlName="btype">
                 <ion-select-option [value]="item.id" *ngFor="let item of bodyTypeArr">{{item.name}}</ion-select-option>
               </ion-select>
             </ion-item>
 
+            <ion-item>
+              <ion-label position="stacked">Make/Mode</ion-label>
+              <ion-input type="text" formControlName="make"></ion-input>
+            </ion-item>
 
-            <div>
+            <ion-item>
+              <ion-label position="stacked">Driver/Owner Name*</ion-label>
+              <ion-input type="text" required formControlName="name"></ion-input>
+            </ion-item>
 
-              <!-- <ion-item>
-                <ion-label position="stacked">Body Type*</ion-label>
-                <ion-input type="text" required readonly formControlName="btype"></ion-input>
-              </ion-item>
+            <div class="error-msg"
+              *ngIf="manualInformationForm.controls['name'].hasError('required') && ( manualInformationForm.controls['name'].dirty || manualInformationForm.controls['name'].touched || (!manualInformationForm.controls['name'].valid && manualsubmittedForCarInfo))">
+              Please enter Driver/Owner name</div>
 
+            <ion-item>
+              <ion-label position="stacked">Cell Number</ion-label>
+              <ion-input type="tel" maxlength="10" formControlName="mobile"></ion-input>
+            </ion-item>
 
-
-              <div class="error-msg"
-                *ngIf="manualInformationForm.controls['btype'].hasError('required') && ( manualInformationForm.controls['btype'].dirty || manualInformationForm.controls['btype'].touched || (!manualInformationForm.controls['btype'].valid && manualsubmittedForCarInfo))">
-                Please select car body type</div> -->
-
-              <ion-item>
-                <ion-label position="stacked">Driver/Owner Name*</ion-label>
-                <ion-input type="text" required formControlName="name"></ion-input>
-              </ion-item>
-
-              <div class="error-msg"
-                *ngIf="manualInformationForm.controls['name'].hasError('required') && ( manualInformationForm.controls['name'].dirty || manualInformationForm.controls['name'].touched || (!manualInformationForm.controls['name'].valid && manualsubmittedForCarInfo))">
-                Please enter Driver/Owner name</div>
-
-              <ion-item>
-                <ion-label position="stacked">Cell Number</ion-label>
-                <ion-input type="tel" maxlength="10" formControlName="mobile"></ion-input>
-              </ion-item>
-
-              <div class="error-msg"
-                *ngIf="manualInformationForm.controls['mobile'].hasError('pattern') && manualsubmittedForCarInfo">
-                Please enter a 10 digit valid phone number.</div>
+            <div class="error-msg"
+              *ngIf="manualInformationForm.controls['mobile'].hasError('pattern') && manualsubmittedForCarInfo">
+              Please enter a 10 digit valid phone number.</div>
 
 
-              <ion-item>
-                <ion-label position="stacked">Email</ion-label>
-                <ion-input type="text" formControlName="email"></ion-input>
-              </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Email</ion-label>
+              <ion-input type="text" formControlName="email"></ion-input>
+            </ion-item>
 
-              <div class="error-msg" *ngIf="manualInformationForm.controls['email'].errors">Please enter a valid email.
-              </div>
+            <div class="error-msg" *ngIf="manualInformationForm.controls['email'].errors && manualsubmittedForCarInfo">
+              Please enter a valid email.</div>
 
-            </div>
+            <ion-item>
+              <ion-label position="stacked">Keytag</ion-label>
+              <ion-input type="text" formControlName="keytag"></ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Cleaners</ion-label>
+              <ion-select interface="popover" formControlName="cleaners" [multiple]="true">
+                <ion-select-option [value]="item.id" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <div class="error-msg"
+              *ngIf="manualInformationForm.controls['cleaners'].errors && manualsubmittedForCarInfo">Please select
+              cleaner.</div>
+
 
           </ion-list>
 
