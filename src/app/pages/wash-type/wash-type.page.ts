@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController } from '@ionic/angular';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
@@ -36,18 +36,30 @@ export class WashTypePage implements OnInit {
     public alertController: AlertController,
     private router: Router,
     private formBuilder: FormBuilder,
-    public api: ApiService
+    public api: ApiService,
+    private route: ActivatedRoute
   ) {
     let carInfo: any = this.router.getCurrentNavigation()?.extras;
 
-    this.carDetails = carInfo.state.carDetails;
+    /* this.carDetails = carInfo.state.carDetails;
     this.ownerDetails = carInfo.state.ownerDetails;
-    this.cleaners = carInfo.state.cleaners;
+    this.cleaners = carInfo.state.cleaners; */
 
-    console.log("carInfo ", carInfo);
+    
   }
 
   ngOnInit() {
+
+    this.route.queryParams.subscribe(resp => {
+
+      let carInfo = JSON.parse(JSON.stringify(resp));
+      this.carDetails = JSON.parse(carInfo['carDetails'])
+      this.ownerDetails = JSON.parse(carInfo['ownerDetails']);
+      this.cleaners = JSON.parse(carInfo['cleaners']);
+
+      this.washTypeId = null;
+      this.bodyTypeId = null;
+    })
 
     this.customserviceform = this.formBuilder.group({
       name: ['', Validators.required],
@@ -68,7 +80,10 @@ export class WashTypePage implements OnInit {
     this.getWashType();
   }
 
-  ngAfterViewInit() {}
+  ngAfterViewInit() {
+    this.washTypeId = null;
+    this.bodyTypeId = null;
+  }
 
   searchWash(evt: any) {
     let searchItem: any = evt.target.value;
