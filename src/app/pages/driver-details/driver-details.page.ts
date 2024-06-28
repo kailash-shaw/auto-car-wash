@@ -56,6 +56,7 @@ export class DriverDetailsPage implements OnInit {
   async load() {
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
+    await this.getCleners();
   }
 
   async addCarOwner(carData: any) {
@@ -106,5 +107,16 @@ export class DriverDetailsPage implements OnInit {
 
   back() {
     this.navCtrl.back();
+  }
+
+  async getCleners() {
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+    };
+    await this.api
+      .authApiPostData(`cleaner/list`, data, true)
+      .then(async (res: any) => {
+        this.cleaners = res.cleaners;
+      });
   }
 }
