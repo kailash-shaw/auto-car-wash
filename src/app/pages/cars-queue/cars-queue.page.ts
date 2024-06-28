@@ -61,9 +61,13 @@ export class CarsQueuePage implements OnInit {
       cwo_id: this.userInfo.cwo_id,
     };
     await this.api.authApiPostData(`${this.url}`, data, true).then(
-      async (res: any) => {
-        this.carDetails = await res.carsInQueueList;
-        this.carsInQueueCount = await res.carsInQueueCount;
+      async (resp: any) => {
+
+        let res = JSON.parse(JSON.stringify(resp));
+        res.carsInQueueList = resp.carsInQueueList.filter((item: any) => item.status_id == 0);
+
+        this.carDetails = res.carsInQueueList;
+        this.carsInQueueCount = res.carsInQueueList.length;
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );

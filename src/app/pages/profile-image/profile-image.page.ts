@@ -249,9 +249,6 @@ export class ProfileImagePage implements OnInit {
 
         this.imageData = newEntry;
 
-        alert(imagePath);
-
-
         /* imagePath = 'file://' + imagePath;
 
         this.filePath.resolveNativePath(imagePath).then(

@@ -52,10 +52,9 @@
         </ion-list>
 
         <div style="display: flex; justify-content: center;">
+          <ion-button (click)="cancelCustomService()" style="margin-right: 19px;">Cancel</ion-button>
           <ion-button [disabled]="!customserviceform.valid" (click)="addCustomService()">Add Custom Service</ion-button>
         </div>
-
-        
         
       </form>
     </ion-card-content>
@@ -117,14 +116,17 @@
     </ion-item>
 
   </ion-list>
-
-  <div class="submit-cont">
-    <ion-button expand="block" (click)="confirmWash()" [disabled]="!washTypeId">Confirm</ion-button>
-
-  </div>
-
-
+  
 </ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div class="submit-cont">
+      <ion-button expand="block" (click)="confirmWash()" [disabled]="!washTypeId">Confirm</ion-button>
+  
+    </div>
+  </ion-toolbar>
+</ion-footer>
 
 <ion-modal [keepContentsMounted]="true">
   <ng-template>
