@@ -50,15 +50,20 @@ export class WashTypePage implements OnInit {
 
   ngOnInit() {
 
+    this.customerDetails = [];
+
+    let userData: any = localStorage.getItem('userInfo');
+    this.userdetails = JSON.parse(userData);
+
     this.route.queryParams.subscribe(resp => {
 
       let carInfo = JSON.parse(JSON.stringify(resp));
       this.carDetails = JSON.parse(carInfo['carDetails'])
       this.ownerDetails = JSON.parse(carInfo['ownerDetails']);
-      this.cleaners = JSON.parse(carInfo['cleaners']);
-
-      this.washTypeId = null;
-      this.bodyTypeId = null;
+      this.cleaners = JSON.parse(carInfo['cleaners']);    
+      
+      console.log("carDetails: ", this.carDetails)
+      this.getWashType();
     })
 
     this.customserviceform = this.formBuilder.group({
@@ -67,17 +72,14 @@ export class WashTypePage implements OnInit {
     });
 
 
-    this.customerDetails = [];
-
-    let userData: any = localStorage.getItem('userInfo');
-    this.userdetails = JSON.parse(userData);
+    
 
     // this.userdetails = JSON.parse(localStorage.getItem('carbreeze_user'));
 
     this.entryDate = new Date().toISOString();
     this.maxDate = new Date().toISOString();
 
-    this.getWashType();
+    
   }
 
   ngAfterViewInit() {

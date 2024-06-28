@@ -102,8 +102,12 @@
             </ion-item>
 
             <div class="error-msg"
-              *ngIf="manualInformationForm.controls['mobile'].hasError('pattern') && manualsubmittedForCarInfo">
-              Please enter a 10 digit valid phone number.</div>
+            *ngIf="manualInformationForm.controls['mobile'].hasError('required') && ( manualInformationForm.controls['mobile'].dirty || manualInformationForm.controls['mobile'].touched || (!manualInformationForm.controls['mobile'].valid && manualsubmittedForCarInfo))">
+            Please enter your phone number.</div>
+          <div class="error-msg"
+            *ngIf="manualInformationForm.controls['mobile'].invalid && manualInformationForm.controls['mobile'].value!='' && (manualInformationForm.controls['mobile'].dirty)">
+            Please enter valid 10 digit phone number.
+          </div>
 
 
             <ion-item>
@@ -111,7 +115,7 @@
               <ion-input type="text" formControlName="email"></ion-input>
             </ion-item>
 
-            <div class="error-msg" *ngIf="manualInformationForm.controls['email'].errors && manualsubmittedForCarInfo">
+            <div class="error-msg" *ngIf="manualInformationForm.controls['email'].errors">
               Please enter a valid email.</div>
 
             <ion-item>
