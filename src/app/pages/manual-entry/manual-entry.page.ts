@@ -133,6 +133,8 @@ export class ManualEntryPage implements OnInit {
       carData.name = data.name;
       carData.phone = data.mobile;
       carData.email = data.email;
+      carData.make = data.make;
+      carData.keytag = data.keytag;
 
       this.addCarOwner(carData);
     } else {
@@ -202,6 +204,14 @@ export class ManualEntryPage implements OnInit {
             this.ownerDetails && this.ownerDetails.email
               ? this.ownerDetails.email
               : '',
+          make:
+            this.ownerDetails && this.ownerDetails.make
+              ? this.ownerDetails.make
+              : '',
+          keytag:
+            this.ownerDetails && this.ownerDetails.keytag
+              ? this.ownerDetails.keytag
+              : '',
         });
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
@@ -258,20 +268,12 @@ export class ManualEntryPage implements OnInit {
   }
 
   takePicture(sourceType: PictureSourceType) {
-    // sourceType : this.camera.PictureSourceType.CAMERA,
     const options: CameraOptions = {
       quality: 10,
       sourceType,
       saveToPhotoAlbum: false,
       correctOrientation: true,
     };
-
-    /*const options: CameraOptions = {
-      quality: 100,
-      destinationType: this.camera.DestinationType.DATA_URL,
-      encodingType: this.camera.EncodingType.JPEG,
-      sourceType,
-    };*/
 
     this.camera.getPicture(options).then(async (imagePath: any) => {
       if (
