@@ -22,6 +22,7 @@ export class DriverDetailsPage implements OnInit {
 
   manualsubmittedForCarInfo: boolean = false;
   manualInformationForm: FormGroup;
+  cleaners: any[] = [];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -35,6 +36,7 @@ export class DriverDetailsPage implements OnInit {
       name: ['', Validators.required],
       phone: ['', [Validators.pattern('[0-9]{10}')]],
       email: ['', [Validators.email]],
+      cleaners: ['', Validators.required],
     });
 
     this.carInfo = this.router.getCurrentNavigation()?.extras;
@@ -70,6 +72,7 @@ export class DriverDetailsPage implements OnInit {
             state: {
               carDetails: this.carDetails,
               ownerDetails: this.ownerDetails,
+              cleaners: this.manualInformationForm.value.cleaners,
             },
           });
           return;
