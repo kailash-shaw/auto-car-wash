@@ -53,6 +53,20 @@
 
 
 
+          <ion-item>
+            <ion-label position="stacked">Cleaners</ion-label>
+            <ion-select interface="popover" formControlName="cleaners" [multiple]="true">
+              <ion-select-option [value]="item.id" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <div class="error-msg" *ngIf="manualInformationForm.controls['cleaners'].errors && manualsubmittedForCarInfo">
+            Please
+            select
+            cleaner.</div>
+
+
+
         </ion-list>
 
         <div class="submit-cont">

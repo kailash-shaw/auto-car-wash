@@ -22,6 +22,7 @@ export class DriverDetailsPage implements OnInit {
 
   manualsubmittedForCarInfo: boolean = false;
   manualInformationForm: FormGroup;
+  cleaners: any[] = [];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -35,6 +36,7 @@ export class DriverDetailsPage implements OnInit {
       name: ['', Validators.required],
       phone: ['', [Validators.pattern('[0-9]{10}')]],
       email: ['', [Validators.email]],
+      cleaners: ['', Validators.required],
     });
 
     this.carInfo = this.router.getCurrentNavigation()?.extras;
@@ -54,6 +56,7 @@ export class DriverDetailsPage implements OnInit {
   async load() {
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
+    await this.getCleners();
   }
 
   async addCarOwner(carData: any) {
@@ -70,6 +73,7 @@ export class DriverDetailsPage implements OnInit {
             state: {
               carDetails: this.carDetails,
               ownerDetails: this.ownerDetails,
+              cleaners: this.manualInformationForm.value.cleaners,
             },
           });
           return;
@@ -103,5 +107,16 @@ export class DriverDetailsPage implements OnInit {
 
   back() {
     this.navCtrl.back();
+  }
+
+  async getCleners() {
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+    };
+    await this.api
+      .authApiPostData(`cleaner/list`, data, true)
+      .then(async (res: any) => {
+        this.cleaners = res.cleaners;
+      });
   }
 }
