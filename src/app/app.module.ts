@@ -15,6 +15,7 @@ import { File } from '@awesome-cordova-plugins/file/ngx';
 import { WebView } from '@awesome-cordova-plugins/ionic-webview/ngx';
 import { SharedModule } from './shared/shared.module';
 
+// import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 import { IonIntlTelInputModule } from 'ion-intl-tel-input';
 
 import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
@@ -27,7 +28,6 @@ import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions
     AppRoutingModule,
     HttpClientModule,
     SharedModule,
-    
   ],
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
@@ -36,7 +36,7 @@ import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions
     File,
     FilePath,
     WebView,
-    IonIntlTelInputModule
+    IonIntlTelInputModule,
   ],
   bootstrap: [AppComponent],
 })

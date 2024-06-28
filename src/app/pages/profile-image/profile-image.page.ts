@@ -27,8 +27,7 @@ import { FilePath } from '@awesome-cordova-plugins/file-path/ngx';
 
 import { ApiService } from '../../services/api.service';
 import { HelperService } from '../../services/helper.service';
-import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
-
+// import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 
 @Component({
   selector: 'app-profile-image',
@@ -83,16 +82,15 @@ export class ProfileImagePage implements OnInit {
     private plt: Platform,
     private loadingController: LoadingController,
     private ref: ChangeDetectorRef,
-    private filePath: FilePath,
-    private androidPermissions: AndroidPermissions
-  ) {}
+    private filePath: FilePath
+  ) // private androidPermissions: AndroidPermissions
+  {}
 
   customPopoverOptions: any = {
     cssClass: 'popoverCss',
   };
 
   async ngOnInit() {
-
     /* let permissionList = [
       this.androidPermissions.PERMISSION.CAMERA,
       this.androidPermissions.PERMISSION.READ_MEDIA_IMAGES,
@@ -238,7 +236,6 @@ export class ProfileImagePage implements OnInit {
         this.plt.is('android') &&
         sourceType === this.camera.PictureSourceType.PHOTOLIBRARY
       ) {
-
         const filePath = this.file.dataDirectory + name;
         const resPath = this.pathForImage(imagePath);
 
@@ -248,6 +245,8 @@ export class ProfileImagePage implements OnInit {
         };
 
         this.imageData = newEntry;
+
+        alert(imagePath);
 
         /* imagePath = 'file://' + imagePath;
 
