@@ -16,8 +16,6 @@ import {
 import { HttpClient } from '@angular/common/http';
 import { Router, ActivatedRoute } from '@angular/router';
 
-import { isValidPhoneNumber, parsePhoneNumber} from 'libphonenumber-js';
-
 import {
   Camera,
   CameraOptions,
@@ -30,22 +28,6 @@ import { FilePath } from '@awesome-cordova-plugins/file-path/ngx';
 import { ApiService } from '../../services/api.service';
 import { HelperService } from '../../services/helper.service';
 // import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
-
-import { phoneNumbers } from '../phone-numbers/phone-numbers';
-
-export interface Profile {
-  firstName?: string;
-  lastName?: string;
-  org?: string;
-  orgTitle?: string;
-  addressLine1?: string;
-  addressLine2?: string;
-  city?: string;
-  zipCode?: string;
-  stateProvince?: string;
-  country?: string;
-  tel?: string;
-};
 
 @Component({
   selector: 'app-profile-image',
@@ -83,10 +65,6 @@ export class ProfileImagePage implements OnInit {
   validationsForm: FormGroup;
   validationMessages = this.helperService.validationMessageProfileUpdate();
 
-  profile: Profile = {};
-  countryCode:any = "";
-  phoneNumbers: any[] = phoneNumbers;
-
   constructor(
     private helperService: HelperService,
     private formBuilder: FormBuilder,
@@ -122,19 +100,9 @@ export class ProfileImagePage implements OnInit {
 
     this.androidPermissions.requestPermissions(permissionList) */
 
-    /* this.http.get('assets/data/intl.json').subscribe(resp => {
-      
-      let _phoneNumbers = JSON.parse(JSON.stringify(resp));
-      this.phoneNumbers = _phoneNumbers.codes;
-
-      console.log(this.phoneNumbers);
-    }) */
-
-    const pattern = /[0-9]/;
-
     this.validationsForm = this.formBuilder.group({
       name: new FormControl('', Validators.compose([Validators.required])),
-      phone: new FormControl('', Validators.compose([Validators.pattern(/^-?(0|[1-9]\d*)?$/)])),
+      phone: new FormControl('', Validators.compose([Validators.required])),
       address: new FormControl('', Validators.compose([Validators.required])),
       email: new FormControl(
         '',
@@ -521,18 +489,5 @@ export class ProfileImagePage implements OnInit {
         this.markFormGroupTouched(control);
       }
     });
-  }
-
-  parsePhoneNumberrr() {
-
-    console.log("inpur change")
-
-    this.countryCode = "";
-    if (this.profile.tel && isValidPhoneNumber(this.profile.tel)) {
-      const phoneNumber = parsePhoneNumber(this.profile.tel)
-      if (phoneNumber?.country) {
-        this.countryCode = phoneNumber.country;
-      }
-    }
   }
 }

@@ -26,18 +26,20 @@
 
 
     <ion-card style="background: #FFFFFF;" *ngIf="viewScanSection">
+      <!-- <ion-card style="background: #FFFFFF;"> -->
       <ion-card-header>
         <ion-card-title style="font-size: 16px; font-weight: bold;">{{ urlTypeName=='scan'?'Scanned':''
           }} Car Details</ion-card-title>
       </ion-card-header>
 
       <ion-card-content>
-        <form [formGroup]="carInformationForm" novalidate (ngSubmit)="updateCarInfo(carInformationForm.value)">
+        <form [formGroup]="carInformationForm" novalidate (ngSubmit)="startUpload(carInformationForm.value)">
           <ion-list lines="full">
             <ion-item>
               <ion-label position="stacked">Registration No</ion-label>
               <ion-input (keyup)="onKeySearch($event)" type="text"
-                [formControl]="carInformationForm.controls['regn_no']" formControlName="regn_no" style="text-transform: uppercase;"></ion-input>
+                [formControl]="carInformationForm.controls['regn_no']" formControlName="regn_no"
+                style="text-transform: uppercase;"></ion-input>
             </ion-item>
 
             <div class="error-msg"
@@ -45,6 +47,31 @@
               Please enter registration number.</div>
 
 
+
+            <ion-item>
+              <ion-label style="font-size: 12px;">Body Type*</ion-label>
+              <ion-select interface="popover" style="font-size: 12px;" formControlName="btype">
+                <ion-select-option [value]="item.id" *ngFor="let item of bodyTypeArr">{{item.name}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <div class="error-msg"
+              *ngIf="carInformationForm.controls['btype'].hasError('required') && ( carInformationForm.controls['btype'].dirty || carInformationForm.controls['btype'].touched || (!carInformationForm.controls['btype'].valid && manualsubmittedForCarInfo))">
+              Please select car body type</div>
+
+            <ion-item>
+              <ion-label position="stacked">Select Image</ion-label>
+              <div class="app-logo-cont">
+                <div class="app-logo">
+                  <img *ngIf="imageData.image_path" src="{{ imageData.image_path }}" alt="{{ imageData.image_path }}" />
+                  <img *ngIf="!imageData.image_path" src="../../../assets/app-images/profile-pic.png" alt="" />
+                </div>
+                <div class="camera-btn">
+                  <ion-button shape="round" (click)="selectImage()">
+                    <ion-icon slot="icon-only" src="../../../assets/app-icons/camera-icon.svg"></ion-icon>
+                  </ion-button>
+                </div>
+              </div>
+            </ion-item>
 
             <ion-item>
               <ion-label position="stacked">Control No</ion-label>
@@ -56,21 +83,14 @@
 
 
             <ion-item>
-              <ion-label style="font-size: 12px;">Body Type*</ion-label>
-              <ion-select interface="popover" style="font-size: 12px;" formControlName="btype">
-                <ion-select-option [value]="item.id" *ngFor="let item of bodyTypeArr">{{item.name}}</ion-select-option>
-              </ion-select>
-            </ion-item>
-
-            <div class="error-msg"
-              *ngIf="carInformationForm.controls['btype'].hasError('required') && ( carInformationForm.controls['btype'].dirty || carInformationForm.controls['btype'].touched || (!carInformationForm.controls['btype'].valid && manualsubmittedForCarInfo))">
-              Please select car body type</div>
-
-
-            <ion-item>
               <ion-label position="stacked">Make</ion-label>
               <ion-input type="text" [formControl]="carInformationForm.controls['make']"
                 formControlName="make"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="stacked">Key Tag</ion-label>
+              <ion-input type="text" [formControl]="carInformationForm.controls['keytag']"
+                formControlName="keytag"></ion-input>
             </ion-item>
 
             <ion-item>

@@ -33,10 +33,7 @@
             ],
             "styles": [
               "src/global.scss",
-              "src/theme/variables.scss",
-              {
-                "input": "node_modules/flag-icons/sass/flag-icon.scss"
-              }
+              "src/theme/variables.scss"
             ],
             "scripts": []
           },
@@ -119,10 +116,7 @@
             ],
             "styles": [
               "src/global.scss",
-              "src/theme/variables.scss",
-              {
-                "input": "node_modules/flag-icons/sass/flag-icon.scss"
-              }
+              "src/theme/variables.scss"
             ],
             "scripts": []
           },
