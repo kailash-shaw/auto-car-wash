@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
+import { AlertController, ToastController  } from '@ionic/angular';
 
 @Component({
   selector: 'app-checkout',
@@ -15,6 +16,7 @@ export class CheckoutPage implements OnInit {
     private router: Router,
     public api: ApiService,
     private route: ActivatedRoute,
+    public toastCtrl: ToastController
   ) { 
     /* let carInfo: any = this.router.getCurrentNavigation()?.extras;
     this.washDetails = carInfo.queryParams;
@@ -72,9 +74,26 @@ export class CheckoutPage implements OnInit {
       .authApiPostData('cwo/add-car-wash', params, true)
       .then(async (res: any) => {
         if (res.success == true || res.success == 'true') {
+          this.presentToast('Successfully added to queue');
           this.router.navigate([`tabs/cars-queue`]);
         }
+      },
+      (err: any) => {
+        alert('Error:' + JSON.stringify(err));
+        this.presentToast('Error while storing file.');
       });
   }
+
+  async presentToast(msg:any) {
+    const toast = await this.toastCtrl.create({
+      message: msg,
+      duration: 3000,
+      position: 'bottom',
+    });
+
+    await toast.present();
+  }
+
+  
 
 }

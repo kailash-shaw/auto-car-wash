@@ -97,20 +97,14 @@
             <ion-item>
               <ion-label position="stacked">Cleaners</ion-label>
               <ion-select interface="popover" formControlName="cleaners" [multiple]="true">
-                <ion-select-option [value]="item.id" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
+                <ion-select-option [value]="item" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
               </ion-select>
             </ion-item>
 
             <div class="error-msg"
               *ngIf="manualInformationForm.controls['cleaners'].errors && manualsubmittedForCarInfo">Please select
               cleaner.</div>
-
-
           </ion-list>
-
-
-
-
 
           <div class="submit-cont">
             <ion-button size="small" type="submit" [disabled]="!manualInformationForm.valid">Submit</ion-button>
@@ -118,7 +112,7 @@
           </div>
 
 
-          <div class="app-logo-cont">
+          <!-- <div class="app-logo-cont">
             <div class="app-logo">
               <img *ngIf="imageData.image_path" src="{{ imageData.image_path }}" alt="{{ imageData.image_path }}" />
               <img *ngIf="!imageData.image_path" src="../../../assets/app-images/profile-pic.png" alt="" />
@@ -128,7 +122,7 @@
                 <ion-icon slot="icon-only" src="../../../assets/app-icons/camera-icon.svg"></ion-icon>
               </ion-button>
             </div>
-          </div>
+          </div> -->
 
 
         </form>

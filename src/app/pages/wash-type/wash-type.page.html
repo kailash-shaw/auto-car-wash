@@ -83,33 +83,28 @@
   </div>
 
   <ion-list>
-    <ion-item *ngFor="let item of searchedArr; let indx=index">
-      <ion-avatar slot="start" class="list-avatar-style">
-        <ion-icon name="water" style="font-size: 18px;"></ion-icon>
-      </ion-avatar>
 
-      <ion-label class="list-item-label">
-        <div class="item-elem wash-name">{{item.wash_name}}</div>
+    <ng-container *ngFor="let item of searchedArr; let indx=index">
+      <ion-item style="display: flex; align-items: flex-start;" [ngClass]="{'selectedwashtype': item.selected}">
+        <ion-avatar slot="start" class="list-avatar-style">
+          <ion-icon name="water" style="font-size: 18px;"></ion-icon>
+        </ion-avatar>
 
+        <ion-label class="list-item-label" (click)="select_A_Wash(item)">
+          <div class="item-elem wash-name">{{item.wash_name}}</div>
+          <ion-item *ngFor="let body of item.bodyTypes;" lines="none" style="--background: transparent">
+            <div class="item-elem"><span class="item-elem-label">Price:</span> R{{body.price}} </div>
+          </ion-item>
 
-        <ion-item *ngFor="let body of item.body_types;  index as bodyIndex" lines="none"
-          (click)="select_A_Wash(indx,bodyIndex,item.id,body.body_type_id)"
-          [ngClass]="{'dividerline': true, 'selectedwashtype': item.selected}">
+        </ion-label>
 
-          <div class="item-elem"><span class="item-elem-label">Price:</span> {{body.price}} </div>
-          <!-- <div class="item-elem"><span class="item-elem-label">Duration :</span> {{body.duration}} </div> -->
+        <ion-icon name="checkmark-circle" slot="end" mode="ios" *ngIf="item.selected"></ion-icon>
+        <ion-icon name="radio-button-off" slot="end" mode="ios" *ngIf="!item.selected"></ion-icon>
 
-          <ion-icon name="checkmark-circle" slot="end" mode="ios" *ngIf="body.selected"></ion-icon>
-          <ion-icon name="radio-button-off" slot="end" mode="ios" *ngIf="!body.selected"></ion-icon>
-        </ion-item>
+      </ion-item>
+    </ng-container>
 
-        <!-- <div class="item-elem queu-details">Queue Details</div>
-				<div class="item-elem"><span class="item-elem-label">Estimated Start Time:</span> 04:00PM </div>
-				<div class="item-elem"><span class="item-elem-label">Will be start within:</span> 10mins </div> -->
-
-      </ion-label>
-
-    </ion-item>
+    
 
     <ion-item lines="none" *ngIf="searchedArr.length==0">
       <ion-label class="list-item-label">No such wash found!</ion-label>
