@@ -46,7 +46,7 @@ export class ManualEntryPage implements OnInit {
   manualRegnForm: FormGroup;
   isRegistrationSubmitted: boolean = false;
 
-  fileUploadUrl: any = 'cwo/user/update';
+  fileUploadUrl: any = 'car/update-car-image';
   images = [];
   fullData: any;
   imageData: any;
@@ -92,6 +92,12 @@ export class ManualEntryPage implements OnInit {
     this.manualRegnForm.reset();
     this.manualInformationForm.reset();
     this.load();
+
+    this.imageData = {
+      name: '',
+      image_path: '',
+      filePath: '',
+    };
   }
 
   async load() {
@@ -127,6 +133,8 @@ export class ManualEntryPage implements OnInit {
       carData.name = data.name;
       carData.phone = data.mobile;
       carData.email = data.email;
+      carData.make = data.make;
+      carData.keytag = data.keytag;
 
       this.addCarOwner(carData);
     } else {
@@ -172,6 +180,10 @@ export class ManualEntryPage implements OnInit {
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
 
+        if (this.carDetails.image) {
+          this.imageData.image_path = this.carDetails.image;
+        }
+
         /***:- update form -:***/
 
         this.manualInformationForm.patchValue({
@@ -191,6 +203,14 @@ export class ManualEntryPage implements OnInit {
           email:
             this.ownerDetails && this.ownerDetails.email
               ? this.ownerDetails.email
+              : '',
+          make:
+            this.ownerDetails && this.ownerDetails.make
+              ? this.ownerDetails.make
+              : '',
+          keytag:
+            this.ownerDetails && this.ownerDetails.keytag
+              ? this.ownerDetails.keytag
               : '',
         });
       },
@@ -248,7 +268,6 @@ export class ManualEntryPage implements OnInit {
   }
 
   takePicture(sourceType: PictureSourceType) {
-    // sourceType : this.camera.PictureSourceType.CAMERA,
     const options: CameraOptions = {
       quality: 10,
       sourceType,
@@ -256,31 +275,7 @@ export class ManualEntryPage implements OnInit {
       correctOrientation: true,
     };
 
-    /*const options: CameraOptions = {
-      quality: 100,
-      destinationType: this.camera.DestinationType.DATA_URL,
-      encodingType: this.camera.EncodingType.JPEG,
-      sourceType,
-    };*/
-
     this.camera.getPicture(options).then(async (imagePath: any) => {
-      /*let imageBase64 = 'data:image/jpeg;base64,' + imagePath;
-      // this.imageData.image_path = imageBase64;
-
-      const base64Response = await fetch(`data:image/jpeg;base64,${imagePath}`);
-
-      alert('base64Response');
-      alert(base64Response);
-      const blob = await base64Response.blob();
-      alert('blob');
-      alert(blob);
-
-      this.imageData = {
-        name: '',
-        image_path: imageBase64,
-        filePath: blob,
-      };*/
-
       if (
         this.plt.is('android') &&
         sourceType === this.camera.PictureSourceType.PHOTOLIBRARY
@@ -294,31 +289,6 @@ export class ManualEntryPage implements OnInit {
         };
 
         this.imageData = newEntry;
-
-        alert(imagePath);
-
-        /* imagePath = 'file://' + imagePath;
-
-        this.filePath.resolveNativePath(imagePath).then(
-          (filePath) => {
-            const correctPath = filePath.substr(
-              0,
-              filePath.lastIndexOf('/') + 1
-            );
-            const currentName = imagePath.substring(
-              imagePath.lastIndexOf('/') + 1,
-              imagePath.lastIndexOf('?')
-            );
-            const d = +new Date(),
-              newFileName = d + '.jpg';
-            this.copyFileToLocalDir(correctPath, currentName, newFileName);
-          },
-          (err) => {
-            console.log('err', err);
-            let errs = JSON.stringify(err);
-            alert(errs);
-          }
-        ); */
       } else {
         const currentName = imagePath.substr(imagePath.lastIndexOf('/') + 1);
         const correctPath = imagePath.substr(0, imagePath.lastIndexOf('/') + 1);
@@ -326,6 +296,9 @@ export class ManualEntryPage implements OnInit {
           newFileName = d + '.jpg';
         this.copyFileToLocalDir(correctPath, currentName, newFileName);
       }
+
+      /***:- upload the image data -:***/
+      await this.startUpload(this.carDetails);
     });
   }
   pathForImage(img: any) {
@@ -371,22 +344,24 @@ export class ManualEntryPage implements OnInit {
   }
 
   /***:- post api data -:***/
-  async startUpload(values: any) {
-    const loading = await this.loadingCtrl.create();
-    await loading.present();
+  async startUpload(values: any): Promise<any> {
+    if (this.carDetails.id) {
+      const loading = await this.loadingCtrl.create();
+      await loading.present();
 
-    return new Promise(async (resolve, reject) => {
-      await this.uploadImageData(values);
-      await loading.dismiss();
-      return resolve(true);
-    });
+      return new Promise(async (resolve, reject) => {
+        await this.uploadImageData(values);
+        await loading.dismiss();
+        return resolve(true);
+      });
+    }
   }
 
   async uploadImageData(values: any) {
     if (this.imageData.filePath) {
       await this.dataWithFile(values);
     } else {
-      await this.formDataOnly(values);
+      //await this.formDataOnly(values);
     }
   }
 
@@ -403,11 +378,7 @@ export class ManualEntryPage implements OnInit {
             });
 
             imgData.append('image', imgBlob, file.name);
-            imgData.append('name', values.name);
-            imgData.append('user_id', this.userInfo.user_id);
-            imgData.append('email', values.email);
-            imgData.append('phone', values.phone);
-            imgData.append('address', values.address);
+            imgData.append('id', values.id);
           };
 
           reader.readAsArrayBuffer(file);
@@ -419,7 +390,7 @@ export class ManualEntryPage implements OnInit {
               async (res: any) => {
                 loading.dismiss();
                 if (res.success) {
-                  alert('Your profile has been updated successful.');
+                  //alert('Your profile has been updated successful.');
                   // await this.getUserDetails();
                   return;
                 } else {

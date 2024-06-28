@@ -53,8 +53,23 @@
             <ion-item>
               <ion-label style="font-size: 12px;">Body Type*</ion-label>
               <ion-select interface="popover" formControlName="btype">
-                <ion-select-option [value]="item.id" *ngFor="let item of bodyTypeArr">{{item.name}}</ion-select-option>
+                <ion-select-option [value]="item" *ngFor="let item of bodyTypeArr">{{item.name}}</ion-select-option>
               </ion-select>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Select Image</ion-label>
+              <div class="app-logo-cont">
+                <div class="app-logo">
+                  <img *ngIf="imageData.image_path" src="{{ imageData.image_path }}" alt="{{ imageData.image_path }}" />
+                  <img *ngIf="!imageData.image_path" src="../../../assets/app-images/profile-pic.png" alt="" />
+                </div>
+                <div class="camera-btn">
+                  <ion-button shape="round" (click)="selectImage()">
+                    <ion-icon slot="icon-only" src="../../../assets/app-icons/camera-icon.svg"></ion-icon>
+                  </ion-button>
+                </div>
+              </div>
             </ion-item>
 
             <ion-item>
@@ -105,7 +120,6 @@
               *ngIf="manualInformationForm.controls['cleaners'].errors && manualsubmittedForCarInfo">Please select
               cleaner.</div>
 
-
           </ion-list>
 
 
@@ -118,17 +132,7 @@
           </div>
 
 
-          <div class="app-logo-cont">
-            <div class="app-logo">
-              <img *ngIf="imageData.image_path" src="{{ imageData.image_path }}" alt="{{ imageData.image_path }}" />
-              <img *ngIf="!imageData.image_path" src="../../../assets/app-images/profile-pic.png" alt="" />
-            </div>
-            <div class="camera-btn">
-              <ion-button shape="round" (click)="selectImage()">
-                <ion-icon slot="icon-only" src="../../../assets/app-icons/camera-icon.svg"></ion-icon>
-              </ion-button>
-            </div>
-          </div>
+
 
 
         </form>
