@@ -149,7 +149,7 @@ export class ScanACarPage implements OnInit {
           licence_expiry: barcodeDataSTArray[14],
         });
 
-        await this.bodyTypeArr.filter(async (item) => {
+        /* await this.bodyTypeArr.filter(async (item) => {
           if (item.name == barcodeDataSTArray[8]) {
             alert(`${item.name} -  ${barcodeDataSTArray[8]}`);
 
@@ -157,7 +157,14 @@ export class ScanACarPage implements OnInit {
               btype: item.id,
             });
           }
-        });
+        }); */
+
+        let _btype = this.bodyTypeArr.find((item: any) => item.name == barcodeDataSTArray[8])
+        if(_btype){
+          this.carInformationForm.patchValue({
+              btype: _btype.id,
+            })
+        }
 
         if (barcodeData.cancelled) {
           this.viewScanSection = false;
@@ -496,6 +503,7 @@ export class ScanACarPage implements OnInit {
               car_registration_no: car_registration_no,
               car_id: car_id,
               type: this.urlTypeName,
+              body_type_id: values.btype
             },
           });
         })

@@ -78,7 +78,7 @@ export class ManualEntryPage implements OnInit {
     this.manualInformationForm = this.formBuilder.group({
       regn_no: ['', Validators.required],
       name: ['', Validators.required],
-      mobile: ['', [Validators.pattern('[0-9]{10}')]],
+      mobile: ['', [Validators.pattern('[0-9]')]],
       btype: ['', Validators.required],
       email: ['', [Validators.email]],
       make: [''],
@@ -152,17 +152,17 @@ export class ManualEntryPage implements OnInit {
               /* this.carDetails = await res.car_details;
               this.ownerDetails = await res.car_owner_details; */
 
+              let _carDetails: any = res.car_details;
+              _carDetails.body_type_id = this.manualInformationForm.value.btype;
+
               let params = {
-                carDetails: JSON.stringify(res.car_details),
+                carDetails: JSON.stringify(_carDetails),
                 ownerDetails: JSON.stringify(res.car_owner_details),
                 cleaners: JSON.stringify(this.manualInformationForm.value.cleaners)
               }
 
-              {queryParams: params}
-
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
 
-              console.log(res);
             });
         } else {
           alert(res.message);

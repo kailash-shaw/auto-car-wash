@@ -30,9 +30,23 @@
       <ion-card-header>
         <ion-card-title style="font-size: 16px; font-weight: bold;">{{ urlTypeName=='scan'?'Scanned':''
           }} Car Details</ion-card-title>
+
+          <div class="camera-btn" style="display: flex; justify-content: flex-end;">
+            <ion-button shape="round" (click)="selectImage()">
+              <ion-icon slot="icon-only" src="../../../assets/app-icons/camera-icon.svg"></ion-icon>
+            </ion-button>
+          </div>
       </ion-card-header>
 
       <ion-card-content>
+
+        <div class="app-logo-cont" *ngIf="imageData.image_path">
+          <div class="app-logo">
+            <img  src="{{ imageData.image_path }}" alt="{{ imageData.image_path }}" />
+          </div>
+          
+        </div>
+
         <form [formGroup]="carInformationForm" novalidate (ngSubmit)="startUpload(carInformationForm.value)">
           <ion-list lines="full">
             <ion-item>
@@ -58,7 +72,7 @@
               *ngIf="carInformationForm.controls['btype'].hasError('required') && ( carInformationForm.controls['btype'].dirty || carInformationForm.controls['btype'].touched || (!carInformationForm.controls['btype'].valid && manualsubmittedForCarInfo))">
               Please select car body type</div>
 
-            <ion-item>
+            <!-- <ion-item>
               <ion-label position="stacked">Select Image</ion-label>
               <div class="app-logo-cont">
                 <div class="app-logo">
@@ -71,7 +85,7 @@
                   </ion-button>
                 </div>
               </div>
-            </ion-item>
+            </ion-item> -->
 
             <ion-item>
               <ion-label position="stacked">Control No</ion-label>

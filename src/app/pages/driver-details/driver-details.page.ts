@@ -23,6 +23,7 @@ export class DriverDetailsPage implements OnInit {
   manualsubmittedForCarInfo: boolean = false;
   manualInformationForm: FormGroup;
   cleaners: any[] = [];
+  body_type_id: any;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -34,7 +35,7 @@ export class DriverDetailsPage implements OnInit {
   ngOnInit() {
     this.manualInformationForm = this.formBuilder.group({
       name: ['', Validators.required],
-      phone: ['', [Validators.pattern('[0-9]{10}')]],
+      phone: ['', [Validators.pattern('[0-9]')]],
       email: ['', [Validators.email]],
       cleaners: ['', Validators.required],
     });
@@ -43,6 +44,7 @@ export class DriverDetailsPage implements OnInit {
     this.car_registration_no = this.carInfo.state.car_registration_no;
     this.car_id = this.carInfo.state.car_id;
     this.type = this.carInfo.state.type;
+    this.body_type_id = this.carInfo.state.body_type_id
   }
 
   async ionViewDidEnter() {
@@ -68,15 +70,10 @@ export class DriverDetailsPage implements OnInit {
           //alert('Driver/Owner saved successfully.');
           await this.getCarData({
             car_registration_no: this.car_registration_no,
-          });
-          this.router.navigateByUrl('/tabs/wash-type', {
-            state: {
-              carDetails: this.carDetails,
-              ownerDetails: this.ownerDetails,
-              cleaners: this.manualInformationForm.value.cleaners,
-            },
-          });
+          }, true);
+          
           return;
+
         } else {
           alert(res.message);
         }
@@ -85,7 +82,7 @@ export class DriverDetailsPage implements OnInit {
     );
   }
 
-  async getCarData(carData: any) {
+  async getCarData(carData: any, isRedirect?:boolean) {
     await this.api.authApiPostData(`car/manual-entry`, carData, true).then(
       async (res: any) => {
         this.carDetails = await res.car_details;
@@ -100,6 +97,21 @@ export class DriverDetailsPage implements OnInit {
             : '',
           email: this.ownerDetails.email ? this.ownerDetails.email : '',
         });
+
+        if(isRedirect){
+          let _carDetails: any = res.car_details;
+              _carDetails.body_type_id = this.body_type_id;
+
+              console.log(_carDetails)
+
+              let params = {
+                carDetails: JSON.stringify(_carDetails),
+                ownerDetails: JSON.stringify(res.car_owner_details),
+                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners)
+              }
+
+              this.router.navigate(['/tabs/wash-type'], {queryParams: params});
+        }
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );

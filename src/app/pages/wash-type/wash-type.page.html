@@ -85,12 +85,12 @@
   <ion-list>
 
     <ng-container *ngFor="let item of searchedArr; let indx=index">
-      <ion-item style="display: flex; align-items: flex-start;" [ngClass]="{'selectedwashtype': item.selected}">
+      <ion-item style="display: flex; align-items: flex-start;" [ngClass]="{'selectedwashtype': item.selected}" (click)="select_A_Wash(item)">
         <ion-avatar slot="start" class="list-avatar-style">
           <ion-icon name="water" style="font-size: 18px;"></ion-icon>
         </ion-avatar>
 
-        <ion-label class="list-item-label" (click)="select_A_Wash(item)">
+        <ion-label class="list-item-label" >
           <div class="item-elem wash-name">{{item.wash_name}}</div>
           <ion-item *ngFor="let body of item.bodyTypes;" lines="none" style="--background: transparent">
             <div class="item-elem"><span class="item-elem-label">Price:</span> R{{body.price}} </div>

@@ -30,7 +30,7 @@
             Please enter Driver/Owner name</div>
 
           <ion-item>
-            <ion-label position="stacked">Cell Number*</ion-label>
+            <ion-label position="stacked">Cell Number <br>(Enter ISD code followed by phonenumber)</ion-label>
             <ion-input type="tel" required formControlName="phone"></ion-input>
           </ion-item>
 
@@ -56,7 +56,7 @@
           <ion-item>
             <ion-label position="stacked">Cleaners</ion-label>
             <ion-select interface="popover" formControlName="cleaners" [multiple]="true">
-              <ion-select-option [value]="item.id" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
+              <ion-select-option [value]="item" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
             </ion-select>
           </ion-item>
 
