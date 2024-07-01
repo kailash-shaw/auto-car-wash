@@ -35,7 +35,7 @@ export class DriverDetailsPage implements OnInit {
   ngOnInit() {
     this.manualInformationForm = this.formBuilder.group({
       name: ['', Validators.required],
-      phone: ['', [Validators.pattern('[0-9]{10}')]],
+      phone: ['', [Validators.pattern('[0-9]')]],
       email: ['', [Validators.email]],
       cleaners: ['', Validators.required],
     });

@@ -78,7 +78,7 @@ export class ManualEntryPage implements OnInit {
     this.manualInformationForm = this.formBuilder.group({
       regn_no: ['', Validators.required],
       name: ['', Validators.required],
-      mobile: ['', [Validators.pattern('[0-9]{10}')]],
+      mobile: ['', [Validators.pattern('[0-9]')]],
       btype: ['', Validators.required],
       email: ['', [Validators.email]],
       make: [''],
