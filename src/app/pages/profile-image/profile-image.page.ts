@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, Renderer2, ChangeDetectorRef, ViewChild } from '@angular/core';
 import {
   ActionSheetController,
   Platform,
@@ -28,6 +28,9 @@ import { FilePath } from '@awesome-cordova-plugins/file-path/ngx';
 import { ApiService } from '../../services/api.service';
 import { HelperService } from '../../services/helper.service';
 // import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
+
+import { phoneNumbers } from '../phone-numbers/phone-numbers';
+import { IonSelect } from '@ionic/angular';
 
 @Component({
   selector: 'app-profile-image',
@@ -64,6 +67,10 @@ export class ProfileImagePage implements OnInit {
   apiUrl: any = 'cwo/user/update';
   validationsForm: FormGroup;
   validationMessages = this.helperService.validationMessageProfileUpdate();
+
+  isdCodeItem: any;
+  phoneNumbers = phoneNumbers;
+  @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
 
   constructor(
     private helperService: HelperService,
@@ -112,6 +119,7 @@ export class ProfileImagePage implements OnInit {
         ])
       ),
       password: new FormControl('', Validators.compose([Validators.required])),
+      isdcode:[+27]
     });
 
     this.imageData = {
@@ -489,5 +497,18 @@ export class ProfileImagePage implements OnInit {
         this.markFormGroupTouched(control);
       }
     });
+  }
+
+  onISDCodeChange(evt:any){
+    console.log(evt.detail.value);
+
+    this.validationsForm.patchValue({
+      isdcode: evt.detail.value
+    })
+
+  }
+
+  openisdCodeSelect(){
+    this.isdcodes.open();
   }
 }
