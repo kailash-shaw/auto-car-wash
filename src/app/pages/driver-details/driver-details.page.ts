@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { NavController } from '@ionic/angular';
 
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
+import { phoneNumbers } from '../phone-numbers/phone-numbers';
+import { IonSelect } from '@ionic/angular';
 
 @Component({
   selector: 'app-driver-details',
@@ -24,6 +26,10 @@ export class DriverDetailsPage implements OnInit {
   manualInformationForm: FormGroup;
   cleaners: any[] = [];
   body_type_id: any;
+  isdCodeItem: any;
+
+  phoneNumbers = phoneNumbers;
+  @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -35,9 +41,10 @@ export class DriverDetailsPage implements OnInit {
   ngOnInit() {
     this.manualInformationForm = this.formBuilder.group({
       name: ['', Validators.required],
-      phone: ['', [Validators.pattern('[0-9]')]],
+      phone: [''],
       email: ['', [Validators.email]],
-      cleaners: ['', Validators.required],
+      cleaners: [''],
+      isdcode: ['']
     });
 
     this.carInfo = this.router.getCurrentNavigation()?.extras;
@@ -63,6 +70,7 @@ export class DriverDetailsPage implements OnInit {
 
   async addCarOwner(carData: any) {
     carData.car_id = this.car_id;
+    carData.isd_code = carData.isdcode;
 
     await this.api.authApiPostData(`add-driver-details`, carData, true).then(
       async (res: any) => {
@@ -89,13 +97,12 @@ export class DriverDetailsPage implements OnInit {
         this.ownerDetails = await res.car_owner_details;
 
         this.manualInformationForm.patchValue({
-          name: this.ownerDetails.co_fname
-            ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}`
-            : '',
-          phone: this.ownerDetails.co_phone
-            ? `${this.ownerDetails.co_phone}`
-            : '',
+          name: this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}` : '',
+          phone: this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
           email: this.ownerDetails.email ? this.ownerDetails.email : '',
+          isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
+
+
         });
 
         if(isRedirect){
@@ -130,5 +137,18 @@ export class DriverDetailsPage implements OnInit {
       .then(async (res: any) => {
         this.cleaners = res.cleaners;
       });
+  }
+
+  onISDCodeChange(evt:any){
+    console.log(evt.detail.value);
+
+    this.manualInformationForm.patchValue({
+      isdcode: evt.detail.value
+    })
+
+  }
+
+  openisdCodeSelect(){
+    this.isdcodes.open();
   }
 }

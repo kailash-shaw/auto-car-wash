@@ -1,7 +1,9 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
+import { phoneNumbers } from '../phone-numbers/phone-numbers';
+import { IonSelect } from '@ionic/angular';
 
 import {
   ActionSheetController,
@@ -54,6 +56,10 @@ export class ManualEntryPage implements OnInit {
   service: any;
   userDetails: any = [];
   cleaners: any[] = [];
+  isdCodeItem: any;
+
+  phoneNumbers = phoneNumbers;
+  @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -78,12 +84,13 @@ export class ManualEntryPage implements OnInit {
     this.manualInformationForm = this.formBuilder.group({
       regn_no: ['', Validators.required],
       name: ['', Validators.required],
-      mobile: ['', [Validators.pattern('[0-9]')]],
+      mobile: [''],
       btype: ['', Validators.required],
       email: ['', [Validators.email]],
       make: [''],
       keytag: [''],
-      cleaners: ['', Validators.required],
+      cleaners: [''],
+      isdcode: ['']
     });
   }
 
@@ -91,6 +98,7 @@ export class ManualEntryPage implements OnInit {
     this.isRegistrationSubmitted = false;
     this.manualRegnForm.reset();
     this.manualInformationForm.reset();
+
     this.load();
 
     this.imageData = {
@@ -122,19 +130,24 @@ export class ManualEntryPage implements OnInit {
   }
 
   async mannualUpdateCarInfo(data: any) {
+
+    let regn_no = data.regn_no;
+
     let carData: any = {
-      car_registration_no: data.regn_no,
+      car_registration_no: regn_no.toUpperCase(),
       body_type_id: data.btype,
     };
-    console.log('this.ownerDetails', this.ownerDetails);
+
+    let make = data.make;
 
     if (this.carDetails) {
       carData.car_id = this.carDetails.id;
       carData.name = data.name;
       carData.phone = data.mobile;
       carData.email = data.email;
-      carData.make = data.make;
+      carData.make = make.toUpperCase();
       carData.keytag = data.keytag;
+      carData.isd_code = data.isdcode;
 
       this.addCarOwner(carData);
     } else {
@@ -182,39 +195,26 @@ export class ManualEntryPage implements OnInit {
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
 
-        if (this.carDetails.image) {
+        /* if (this.carDetails.image) {
           this.imageData.image_path = this.carDetails.image;
-        }
+        } */
 
         /***:- update form -:***/
 
         this.manualInformationForm.patchValue({
           regn_no: this.carDetails.car_registration_no,
-          btype:
-            this.carDetails.body_type_id > 0
-              ? this.carDetails.body_type_id
-              : null,
-          name:
-            this.ownerDetails && this.ownerDetails.co_fname
-              ? `${this.ownerDetails.co_fname}`
-              : '',
-          mobile:
-            this.ownerDetails && this.ownerDetails.co_phone
-              ? `${this.ownerDetails.co_phone}`
-              : '',
-          email:
-            this.ownerDetails && this.ownerDetails.email
-              ? this.ownerDetails.email
-              : '',
-          make:
-            this.ownerDetails && this.ownerDetails.make
-              ? this.ownerDetails.make
-              : '',
-          keytag:
-            this.ownerDetails && this.ownerDetails.keytag
-              ? this.ownerDetails.keytag
-              : '',
+          btype: this.carDetails.body_type_id > 0 ? this.carDetails.body_type_id : null,
+          name: this.ownerDetails && this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname}` : '',
+          mobile: this.ownerDetails && this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
+          email: this.ownerDetails && this.ownerDetails.email ? this.ownerDetails.email : '',
+          make: this.ownerDetails && this.ownerDetails.make ? this.ownerDetails.make : '',
+          keytag: this.ownerDetails && this.ownerDetails.keytag ? this.ownerDetails.keytag : '',
+          isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
+
         });
+
+    
+        this.isdCodeItem = this.manualInformationForm.value.isdcode;
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );
@@ -224,8 +224,10 @@ export class ManualEntryPage implements OnInit {
     if (this.manualRegnForm.valid) {
       let formData = this.manualRegnForm.value;
 
+      let regn_no = formData.regn_no;
+
       let carData: any = {
-        car_registration_no: formData.regn_no,
+        car_registration_no: regn_no.toUpperCase(),
         body_type_id: null,
       };
 
@@ -487,4 +489,18 @@ export class ManualEntryPage implements OnInit {
         this.cleaners = res.cleaners;
       });
   }
+
+  onISDCodeChange(evt:any){
+    console.log(evt.detail.value);
+
+    this.manualInformationForm.patchValue({
+      isdcode: evt.detail.value
+    })
+
+  }
+
+  openisdCodeSelect(){
+    this.isdcodes.open();
+  }
+  
 }
