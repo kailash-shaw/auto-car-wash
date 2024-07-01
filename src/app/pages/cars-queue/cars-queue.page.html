@@ -37,7 +37,7 @@
       <div class="details-item-cont">
         <div class="details-item">
           <ion-icon slot="icon-only" src="../../../assets/app-icons/registration-icon.svg"></ion-icon>
-          <div style="margin-left: 10px;"><span style="font-weight: bold;">Registration Number:</span> {{
+          <div style="margin-left: 10px; text-transform: uppercase;"><span style="font-weight: bold; text-transform: capitalize;">Registration Number:</span> {{
             car.car_registration_no }}</div>
         </div>
       </div>
@@ -89,7 +89,7 @@
         </div>
       </div>
 
-      <div class="details-item-cont">
+      <div class="details-item-cont" *ngIf="getAssignedCleaners(car)">
         <div class="details-item">
           <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
           <div style="margin-left: 10px;">
