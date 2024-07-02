@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
-import { AlertController, ToastController  } from '@ionic/angular';
+import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
 
 @Component({
   selector: 'app-car-search',
@@ -18,6 +18,7 @@ export class CarSearchPage implements OnInit {
   searchResult: boolean = false;
   carsInQueueCount: any = 0;
   searchedCarDetails: any[]=[];
+  isByCash:boolean = true;
 
   statuses: any[] = [
     /* { id: 0, name: 'In-Queue' },
@@ -25,6 +26,8 @@ export class CarSearchPage implements OnInit {
     { id: 2, name: 'Drying' },
     { id: 3, name: 'Completed' }, */
   ];
+
+  @ViewChild('taptoconfirm', { static: false }) taptoconfirm: IonSelect;
 
   constructor(
     private router: Router,
@@ -69,9 +72,34 @@ export class CarSearchPage implements OnInit {
     );
   }
 
-  onChangeStatus(carItem: any) {
+  async onChangeStatus(carItem: any) {
     console.log(carItem);
-    this.changeStatus(carItem);
+
+    setTimeout(() => {
+      carItem.status_id = 0;
+    });
+
+    if(carItem.payment_status_id == 0){
+      
+      const prompt = await this.alertCtrl.create({
+        header: 'Please confirm payment to update status.',
+        buttons: [
+          {
+            text: 'OK',
+            role: 'cancel',
+            cssClass: 'secondary',
+            handler: (data) => {
+              carItem.status_id = 0;
+            },
+          }
+          
+        ],
+        backdropDismiss: false,
+      });
+      await prompt.present();
+    } else {
+      this.changeStatus(carItem);
+    }
   }
 
   async changeStatus(carItem: any) {
@@ -124,6 +152,10 @@ export class CarSearchPage implements OnInit {
     );
   }
 
+  openConfirmPaymentOption(){
+    this.taptoconfirm.open();
+  }
+
   async getAllWashStatuses(){
 
     let _url = 'carwash-all-status';
@@ -141,7 +173,8 @@ export class CarSearchPage implements OnInit {
     let _url = 'payment-status/change';
     let data = {
       'wash_id': washId,
-      'payment_status': 1
+      'payment_status': 1,
+      'payment_mode': this.isByCash ? 'cash ' : 'card'
     }
 
     await this.api.authApiPostData(_url, data, true).then(
@@ -204,5 +237,36 @@ export class CarSearchPage implements OnInit {
     });
 
     await toast.present();
+  }
+
+  getCustomService(washItem: any){
+
+    if(washItem.extras.length > 0){
+
+      let serviceName: any = "";
+
+      washItem.extras.map((item: any, indx: number) => {
+        serviceName += `${item.optional_extra}${indx == washItem.extras.length-1 ? '' : ', '}`
+      })
+
+      return serviceName;
+    }
+
+    return null;
+  }
+
+  getAssignedCleaners(washItem: any){
+    if(washItem.cleaners.length > 0){
+
+      let cleanerName: any = "";
+
+      washItem.cleaners.map((item: any, indx: number) => {
+        cleanerName += `${item.name}${indx == washItem.cleaners.length-1 ? '' : ', '}`
+      })
+
+      return cleanerName;
+    }
+
+    return null;
   }
 }

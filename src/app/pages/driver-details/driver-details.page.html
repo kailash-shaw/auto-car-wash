@@ -29,18 +29,26 @@
             *ngIf="manualInformationForm.controls['name'].hasError('required') && ( manualInformationForm.controls['name'].dirty || manualInformationForm.controls['name'].touched || (!manualInformationForm.controls['name'].valid && manualsubmittedForCarInfo))">
             Please enter Driver/Owner name</div>
 
-          <ion-item>
-            <ion-label position="stacked">Cell Number <br>(Enter ISD code followed by phonenumber)</ion-label>
-            <ion-input type="tel" required formControlName="phone"></ion-input>
-          </ion-item>
+            <ion-item>
+              <ion-row style="height: 70px;">
+                
+                <ion-col size="4" style="position: relative;">
+                  <ion-label position="stacked">ISD codes</ion-label>
+                  <ion-input formControlName="isdcode" readonly (click)="openisdCodeSelect()"></ion-input>
+                  <ion-icon name="caret-down-outline" class="isdcode-arrow"></ion-icon>
+                </ion-col>
+                <ion-col size="1"></ion-col>
+                <ion-col size="6">
+                  <ion-label position="stacked">Cell phone No.</ion-label>
+                  <ion-input type="number" formControlName="phone"></ion-input>
+                </ion-col>
+              </ion-row>
 
-          <div class="error-msg"
-            *ngIf="manualInformationForm.controls['phone'].hasError('required') && ( manualInformationForm.controls['phone'].dirty || manualInformationForm.controls['phone'].touched || (!manualInformationForm.controls['phone'].valid && manualsubmittedForCarInfo))">
-            Please enter your phone number.</div>
-          <div class="error-msg"
-            *ngIf="manualInformationForm.controls['phone'].invalid && manualInformationForm.controls['phone'].value!='' && (manualInformationForm.controls['phone'].dirty)">
-            Please enter valid 10 digit phone number.
-          </div>
+              <ion-select  label="ISD codes" label-placement="stacked" interface="popover" [(ngModel)]="isdCodeItem" [ngModelOptions]="{standalone: true}" (ionChange)="onISDCodeChange($event)" style="display: none;" #isdcodes>
+                <ion-select-option [value]="item.code" *ngFor="let item of phoneNumbers">{{item.text}} {{item.code}}</ion-select-option>
+              </ion-select>
+              
+            </ion-item>
 
           <ion-item>
             <ion-label position="stacked">Email</ion-label>
@@ -55,16 +63,10 @@
 
           <ion-item>
             <ion-label position="stacked">Cleaners</ion-label>
-            <ion-select interface="popover" formControlName="cleaners" [multiple]="true">
+            <ion-select label="Assigned Cleaner" label-placement="stacked" interface="popover" formControlName="cleaners" [multiple]="true">
               <ion-select-option [value]="item" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
             </ion-select>
           </ion-item>
-
-          <div class="error-msg" *ngIf="manualInformationForm.controls['cleaners'].errors && manualsubmittedForCarInfo">
-            Please
-            select
-            cleaner.</div>
-
 
 
         </ion-list>

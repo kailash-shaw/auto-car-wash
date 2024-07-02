@@ -86,6 +86,13 @@
         </div>
       </div>
 
+      <div class="details-item-cont" *ngIf="getCustomService(car)">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Custom Service:</span> {{ getCustomService(car) }}</div>
+        </div>
+      </div>
+
       <div class="details-item-cont">
         <div class="details-item">
           <ion-icon slot="icon-only" src="../../../assets/app-icons/payment-status-icon.svg"></ion-icon>
@@ -104,6 +111,16 @@
 
       <div class="details-item-cont">
         <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;">
+            <div style="font-weight: bold;">Assigned Cleaners:</div>
+            <div style="margin-top: 5px;">{{ getAssignedCleaners(car) }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-item-cont">
+        <div class="details-item">
           <ion-icon slot="icon-only" src="../../../assets/app-icons/otp-com.svg"></ion-icon>
           <div style="margin-left: 10px;"><span style="font-weight: bold;">OTP:</span> {{ car.otp }}
           </div>
@@ -111,13 +128,14 @@
       </div>
 
 
-      <div style="display: flex; align-items: center; justify-content: flex-end;" *ngIf="car.status_id != 3">
+      <div style="display: flex; align-items: center; justify-content: flex-end;">
         <div class="change-status-box">
           <ion-select label="Change Status " label-placement="floating" interface="popover" [(ngModel)]="car.status_id"
             (ionChange)="onChangeStatus(car)">
             <ng-container *ngFor="let stasusItem of statuses;">
-              <ion-select-option [value]="stasusItem.id" [disabled]="car.payment_status_id == 0">{{stasusItem.name}}</ion-select-option>
+              <ion-select-option [value]="stasusItem.id" [disabled]="stasusItem.id == 0">{{stasusItem.name}}</ion-select-option>
             </ng-container>
+
           </ion-select>
         </div>
       </div>
@@ -129,10 +147,15 @@
         <div>
           <ion-label class="item-label">Has he/she Paid?</ion-label>
           <div style="display: flex; align-items: center; justify-content: flex-end;">
-            <ion-button [disabled]="car.payment_status_id == 1" (click)="confirmPayment(car.id)">Click/Tap To Confirm</ion-button>
+            <ion-button [disabled]="car.payment_status_id == 1" (click)="openConfirmPaymentOption()">Click To Confirm</ion-button>
           </div>
         </div>
       </div>
+
+      <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="isByCash" (ionChange)="confirmPayment(car.id)">
+        <ion-select-option [value]="true" >By Cash</ion-select-option>
+        <ion-select-option [value]="false" >By Card</ion-select-option>
+      </ion-select>
     </div>
 
 
