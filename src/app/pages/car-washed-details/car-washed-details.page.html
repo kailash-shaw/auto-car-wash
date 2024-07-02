@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
     </ion-buttons>
-    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Manual Entry</ion-title>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Washed Details</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -17,22 +17,22 @@
     <div class="details-box" *ngFor="let car of carDetails; let i = index">
       <div class="box-title">
         <div>{{ car.co_fname }} {{ car.co_lname }}</div>
-        <div class="icon-cont">
-          <a href="tel:{{ car.co_phone }}">
+        <div class="icon-cont" *ngIf="getCall(car)">
+          <a href="tel:{{ getCall(car) }}">
             <ion-button fill="clear" shape="round">
               <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon>
 
             </ion-button>
           </a>
-          <ion-button fill="clear" shape="round">
+          <!-- <ion-button fill="clear" shape="round">
             <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon>
-          </ion-button>
+          </ion-button> -->
         </div>
       </div>
       <div class="details-item-cont">
         <div class="details-item">
           <ion-icon slot="icon-only" src="../../../assets/app-icons/registration-icon.svg"></ion-icon>
-          <div style="margin-left: 10px;"><span style="font-weight: bold;">Registration Number:</span> {{
+          <div style="margin-left: 10px; text-transform: uppercase;"><span style="font-weight: bold; text-transform: capitalize;">Registration Number:</span> {{
             car.car_registration_no }}</div>
         </div>
       </div>
@@ -54,11 +54,43 @@
         </div>
       </div>
 
+      <div style="margin-top: 10px; margin-bottom: 15px">
+        <ion-list style="background: transparent;">
+          <ion-item lines="full" style="--background: transparent;">
+            <ion-label class="service-label service-header">Wash Type</ion-label>
+            <ion-label class="service-label service-price service-header">Price</ion-label>
+          </ion-item>
+          
+          <ion-item style="--background: transparent;">
+            <ion-label class="service-label">{{car.wash_name}}</ion-label>
+            <ion-label class="service-label service-price">R{{car.wash_amount}}</ion-label>
+          </ion-item>
+    
+          <ion-item lines="full" *ngIf="car.extras.length > 0" style="--background: transparent;">
+            <ion-label class="service-label service-header">Add On</ion-label>
+            <ion-label class="service-label service-price service-header">Price</ion-label>
+          </ion-item>
+    
+          <ng-container *ngFor="let extra of car.extras">
+            <ion-item style="--background: transparent;">
+              <ion-label class="service-label">{{extra.optional_extra}}</ion-label>
+              <ion-label class="service-label service-price">R{{extra.price}}</ion-label>
+            </ion-item>
+          </ng-container>
+    
+          <ion-item lines="none">
+            <ion-label class="service-label service-header">Total</ion-label>
+            <ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{car.total_amount}}</ion-label>
+          </ion-item>
+    
+        </ion-list>
+      </div>
+
       <div class="details-item-cont">
         <div class="details-item">
           <ion-icon slot="icon-only" src="../../../assets/app-icons/payment-status-icon.svg"></ion-icon>
           <div style="margin-left: 10px;"><span style="font-weight: bold;">Payment Status:</span> {{
-            car.payment_status }}</div>
+            car.payment_status }} <span *ngIf="car.payment_mode" style="text-transform: capitalize;">| {{car.payment_mode}}</span></div>
         </div>
       </div>
 
@@ -67,6 +99,17 @@
           <ion-icon slot="icon-only" src="../../../assets/app-icons/wash-status-icon.svg"></ion-icon>
           <div style="margin-left: 10px;"><span style="font-weight: bold;">Status:</span> {{ car.status }}
           </div>
+        </div>
+      </div>
+
+      <div class="details-item-cont" *ngIf="getAssignedCleaners(car)">
+        <div class="details-item">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;">
+            <div style="font-weight: bold;">Assigned Cleaners:</div>
+            <div style="margin-top: 5px;">{{ getAssignedCleaners(car) }}</div>
+          </div>
+          
         </div>
       </div>
     </div>
