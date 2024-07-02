@@ -62,7 +62,6 @@
 
 
           <ion-item>
-            <ion-label position="stacked">Cleaners</ion-label>
             <ion-select label="Assigned Cleaner" label-placement="stacked" interface="popover" formControlName="cleaners" [multiple]="true">
               <ion-select-option [value]="item" *ngFor="let item of cleaners">{{item.name}}</ion-select-option>
             </ion-select>

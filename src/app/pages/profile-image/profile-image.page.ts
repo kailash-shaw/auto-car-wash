@@ -371,7 +371,6 @@ export class ProfileImagePage implements OnInit {
                   await this.getUserDetails();
                   return;
                 } else {
-                  alert(JSON.stringify(res));
                   this.presentToast('File upload failed.');
                   this.loginErr.errStatus = true;
                   this.loginErr.msg = res.message;
@@ -423,7 +422,6 @@ export class ProfileImagePage implements OnInit {
 
       await this.api.authApiPostFile(this.apiUrl, values, true).then(
         async (res: any) => {
-          alert(res.message);
           if (res.success) {
             alert('Your profile has been updated successful.');
             await this.getUserDetails();

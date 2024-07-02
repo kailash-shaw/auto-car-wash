@@ -37,6 +37,8 @@ export class DashboardPage implements OnInit {
     this.carDetails = [];
     this.searchResult = false;
 
+    console.log(this.userInfo);
+
     this.getPermissions();
   }
 

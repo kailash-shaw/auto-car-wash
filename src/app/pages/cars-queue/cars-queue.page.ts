@@ -260,4 +260,11 @@ export class CarsQueuePage implements OnInit {
 
     return null;
   }
+
+  getCall(washItem: any){
+    if(washItem.isd_code && washItem.co_phone){
+      return `${washItem.isd_code}${washItem.co_phone}`
+    }
+    return null
+  }
 }
