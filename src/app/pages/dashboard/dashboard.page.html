@@ -1,7 +1,10 @@
 <ion-content [fullscreen]="true">
   <div class="dashboard-content">
     <div class="dashboard-heading">
-      <img src="../../../assets/app-icons/dashboard-header-logo.png" />
+      <div class="cwo-logo">
+        <img [src]="this.userInfo?.cwo_logo" />
+      </div>
+      
 
       <div style="position: relative;">
         <ion-searchbar [(ngModel)]="searchTerm" mode="md" show-clear-button="focus" class="search-bar"

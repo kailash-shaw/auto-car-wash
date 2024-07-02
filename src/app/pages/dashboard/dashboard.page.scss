@@ -2,6 +2,16 @@
   padding: 10px 0;
   box-sizing: border-box;
 
+  .cwo-logo {
+    height: 50px;
+    width: 100%;
+
+    img {
+      height: inherit;
+      object-fit: contain;
+    }
+  }
+
   .dashboard-heading {
     background: #1c9cea;
     border-radius: 10px;

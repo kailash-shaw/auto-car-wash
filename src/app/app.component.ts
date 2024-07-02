@@ -22,5 +22,14 @@ export class AppComponent {
     { title: 'Terms & Conditions', url: '', icon: 'trash' },
     { title: 'Logout', url: '', icon: 'trash' },
   ];
-  constructor(private router: Router) {}
+
+  userInfo: any;
+
+  constructor(private router: Router) {
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
+
+    console.log("userInfo ", this.userInfo);
+  }
+
 }

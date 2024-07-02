@@ -14,7 +14,6 @@ export class DashboardPage implements OnInit {
   userInfo: any;
   url: any = 'cwo/car-search-list';
   
-
   searchTerm: string = '';
   dashBoardData: any;
 
