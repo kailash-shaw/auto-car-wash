@@ -3,8 +3,9 @@
   box-sizing: border-box;
 
   .cwo-logo {
-    height: 50px;
+    height: 35px;
     width: 100%;
+    margin-bottom: 10px;
 
     img {
       height: inherit;
@@ -16,7 +17,7 @@
     background: #1c9cea;
     border-radius: 10px;
     box-sizing: border-box;
-    padding: 10px;
+    padding: 0 10px 10px 10px;
   }
 
   .dashboard-banner {

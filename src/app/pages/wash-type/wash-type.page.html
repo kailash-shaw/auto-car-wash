@@ -10,7 +10,7 @@
 
 
 <ion-content style="--background: #f2f2f2">
-  <ion-card mode="ios">
+  <ion-card mode="ios" style="margin-bottom: 35px;">
     <ion-item>
       <ion-avatar slot="start" class="avatar-style">
         <ion-icon name="water" style="font-size: 32px;"></ion-icon>
@@ -27,13 +27,16 @@
     </ion-item>
   </ion-card>
 
-  <div style="display: flex; justify-content: space-between; margin-bottom: 15px;" >
-    <div style="padding-left: 15px; text-align: center;">
-      <ion-label style="font-size: 13px; color: #8e8e8e; margin-bottom: 5px; display: block; margin-bottom: 5px;">Entry Date:</ion-label>
-      <ion-datetime-button datetime="datetime"></ion-datetime-button>
+  <div style="display: flex; justify-content: space-between; margin-bottom: 15px;" *ngIf="!addCustomSerice">
+    <div style="padding-left: 15px; text-align: center; position: relative;">
+      <div style="position: absolute; left: 10px; top: -18px;">
+        <ion-label style="font-size: 13px; color: #8e8e8e; margin-bottom: 5px; display: block; margin-bottom: 5px;">Entry Date:</ion-label>
+        <ion-datetime-button datetime="datetime"></ion-datetime-button>
+      </div>
+      
     </div>
     
-    <ion-button (click)="addCustomSerice=true;" *ngIf="!addCustomSerice">Add Custom Service</ion-button>
+    <ion-button (click)="addCustomSerice=true;" >Add Custom Service</ion-button>
   </div>
 
   <ion-card style="background: #FFFFFF;" *ngIf="addCustomSerice">

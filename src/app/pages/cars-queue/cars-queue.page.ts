@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewChildren, QueryList } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
@@ -35,7 +35,9 @@ export class CarsQueuePage implements OnInit {
     }
   ]
 
-  @ViewChild('taptoconfirm', { static: false }) taptoconfirm: IonSelect;
+  /* @ViewChild('taptoconfirm', { static: false }) taptoconfirm: IonSelect; */
+
+  @ViewChildren('taptoconfirm') taptoconfirm: QueryList<IonSelect>;
 
   constructor(
     private router: Router,
@@ -218,8 +220,14 @@ export class CarsQueuePage implements OnInit {
     await toast.present();
   }
 
-  openConfirmPaymentOption(){
-    this.taptoconfirm.open();
+  openConfirmPaymentOption(indx: any){
+    setTimeout(() => {
+      this.taptoconfirm.forEach((element, index) => {
+        if(index == indx){
+          element.open()
+        }
+      });
+    }, 500)
   }
 
   getCustomService(washItem: any){

@@ -109,15 +109,9 @@ export class ProfileImagePage implements OnInit {
 
     this.validationsForm = this.formBuilder.group({
       name: new FormControl('', Validators.compose([Validators.required])),
-      phone: new FormControl('', Validators.compose([Validators.required])),
+      phone: new FormControl('', ),
       address: new FormControl('', Validators.compose([Validators.required])),
-      email: new FormControl(
-        '',
-        Validators.compose([
-          Validators.required,
-          Validators.pattern('^[a-z]+[a-z0-9._]+@[a-z]+.[a-z.]{2,5}$'),
-        ])
-      ),
+      email: new FormControl('', [Validators.email]),
       password: new FormControl('', Validators.compose([Validators.required])),
       isdcode:[+27]
     });
@@ -156,7 +150,10 @@ export class ProfileImagePage implements OnInit {
           phone: this.userDetails.phone ? this.userDetails.phone : '',
           email: this.userDetails.email ? this.userDetails.email : '',
           address: this.userDetails.address ? this.userDetails.address : '',
+          isdcode: this.userDetails.isd_code ? this.userDetails.isd_code : '+27'
         });
+
+        this.isdCodeItem = this.userDetails.isd_code;
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );
@@ -253,8 +250,6 @@ export class ProfileImagePage implements OnInit {
         };
 
         this.imageData = newEntry;
-
-        alert(imagePath);
 
         /* imagePath = 'file://' + imagePath;
 
@@ -360,6 +355,7 @@ export class ProfileImagePage implements OnInit {
             imgData.append('email', values.email);
             imgData.append('phone', values.phone);
             imgData.append('address', values.address);
+            imgData.append('isd_code', values.isdcode);
           };
 
           reader.readAsArrayBuffer(file);
@@ -421,6 +417,7 @@ export class ProfileImagePage implements OnInit {
   async formDataOnly(values: any) {
     if (this.validationsForm.valid) {
       values.user_id = this.userInfo.user_id;
+      values.isd_code = this.validationsForm.value.isdcode;
 
       // values.image = this.imageData.image_path;
 
