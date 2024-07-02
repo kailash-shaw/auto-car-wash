@@ -40,6 +40,34 @@ export class RevenueGeneratedPage implements OnInit {
       async (res: any) => {
         this.revenueData = await res;
         console.log('this.revenueData', this.revenueData);
+
+        let todayRevenueInCard = this.revenueData.todayRevenueInCard;
+        todayRevenueInCard = todayRevenueInCard.replace('R', '');
+
+        let todayRevenueInCash = this.revenueData.todayRevenueInCash;
+        todayRevenueInCash = todayRevenueInCash.replace('R', '');
+
+        this.revenueData.totalTodayRevenueInCash = Number(todayRevenueInCash) + Number(todayRevenueInCash);
+
+        let monthToDateRevenueInCard = this.revenueData.monthToDateRevenueInCard;
+        monthToDateRevenueInCard = monthToDateRevenueInCard.replace('R', '');
+
+        let monthToDateRevenueInCash = this.revenueData.monthToDateRevenueInCash;
+        monthToDateRevenueInCash = monthToDateRevenueInCash.replace('R', '');
+
+        this.revenueData.totalMonthToDateRevenueInCard = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard);
+
+        let yearToDateRevenueInCard = this.revenueData.yearToDateRevenueInCard;
+        yearToDateRevenueInCard = yearToDateRevenueInCard.replace('R', '');
+
+        let yearToDateRevenueInCash = this.revenueData.yearToDateRevenueInCash
+        yearToDateRevenueInCash = yearToDateRevenueInCash.replace('R', '');
+
+        this.revenueData.yearToDateRevenueInCard = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash);
+        
+
+        console.log(monthToDateRevenueInCard)
+        
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );

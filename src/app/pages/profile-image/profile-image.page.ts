@@ -108,9 +108,9 @@ export class ProfileImagePage implements OnInit {
     this.androidPermissions.requestPermissions(permissionList) */
 
     this.validationsForm = this.formBuilder.group({
-      name: new FormControl('', Validators.compose([Validators.required])),
+      name: new FormControl('', [Validators.required]),
       phone: new FormControl('', ),
-      address: new FormControl('', Validators.compose([Validators.required])),
+      address: new FormControl(''),
       email: new FormControl('', [Validators.email]),
       password: new FormControl('', Validators.compose([Validators.required])),
       isdcode:[+27]

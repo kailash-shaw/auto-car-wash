@@ -194,7 +194,6 @@ export class ScanACarPage implements OnInit {
             control_no: this.carDetails.control_no,
             btype: this.carDetails.body_type_id,
             make: this.carDetails.make,
-            keytag: this.carDetails.keytag,
             engine_num: this.carDetails.engine_no,
             vin: this.carDetails.vin,
             licence_expiry: this.carDetails.license_expiry_date,

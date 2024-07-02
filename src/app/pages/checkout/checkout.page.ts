@@ -35,6 +35,8 @@ export class CheckoutPage implements OnInit {
       this.washDetails.wash_type = JSON.parse(resp['wash_type']);
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
 
+      console.log("ownerDetails: ", this.washDetails.ownerDetails)
+
     })
   }
 

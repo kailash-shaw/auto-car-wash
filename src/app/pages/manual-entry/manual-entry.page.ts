@@ -208,7 +208,6 @@ export class ManualEntryPage implements OnInit {
           mobile: this.ownerDetails && this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
           email: this.ownerDetails && this.ownerDetails.email ? this.ownerDetails.email : '',
           make: this.ownerDetails && this.ownerDetails.make ? this.ownerDetails.make : '',
-          keytag: this.ownerDetails && this.ownerDetails.keytag ? this.ownerDetails.keytag : '',
           isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
 
         });
