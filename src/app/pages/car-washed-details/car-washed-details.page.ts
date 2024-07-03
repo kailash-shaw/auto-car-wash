@@ -49,4 +49,26 @@ export class CarWashedDetailsPage implements OnInit {
         (err) => alert('ngOnInit:=>' + JSON.stringify(err))
       );
   }
+
+  getCall(washItem: any){
+    if(washItem.isd_code && washItem.co_phone){
+      return `${washItem.isd_code}${washItem.co_phone}`
+    }
+    return null
+  }
+
+  getAssignedCleaners(washItem: any){
+    if(washItem.cleaners && washItem.cleaners.length > 0){
+
+      let cleanerName: any = "";
+
+      washItem.cleaners.map((item: any, indx: number) => {
+        cleanerName += `${item.name}${indx == washItem.cleaners.length-1 ? '' : ', '}`
+      })
+
+      return cleanerName;
+    }
+
+    return null;
+  }
 }

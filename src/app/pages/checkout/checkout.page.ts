@@ -35,6 +35,8 @@ export class CheckoutPage implements OnInit {
       this.washDetails.wash_type = JSON.parse(resp['wash_type']);
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
 
+      console.log("ownerDetails: ", this.washDetails.ownerDetails)
+
     })
   }
 
@@ -59,17 +61,33 @@ export class CheckoutPage implements OnInit {
 
   async checkout(){
 
-    let params = {
+    let extras: any[]  = [];
+    if(this.washDetails.extras && this.washDetails.extras.length > 0){
+      this.washDetails.extras.map((item: any) => {
+        extras.push(item);
+      })
+    }
+    
+    let cleaners: any[] = [];
+    if(this.washDetails.cleaners && this.washDetails.cleaners.length > 0){
+      this.washDetails.cleaners.map((item: any) => {
+        cleaners.push({cleaner_id: item.id, description: ""});
+      })
+    }
+
+    let addwashparams: any = {
       car_id: this.washDetails.car_id,
       wash_type_id: this.washDetails.wash_type.id,
       body_type_id: this.washDetails.carDetails.body_type_id,
       entry_date: this.washDetails.entry_date,
-      extras: this.washDetails.extras,
-      cleaners: this.washDetails.cleaners
+      extras: JSON.stringify(extras),
+      cleaners: JSON.stringify(cleaners)
     }
 
+    console.log("params ", addwashparams)
+
     await this.api
-      .authApiPostData('cwo/add-car-wash', params, true)
+      .authApiPostData('cwo/add-car-wash', addwashparams, true)
       .then(async (res: any) => {
         if (res.success == true || res.success == 'true') {
           this.presentToast('Successfully added to queue');

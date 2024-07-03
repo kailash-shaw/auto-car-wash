@@ -1,9 +1,10 @@
 <ion-content [fullscreen]="true">
   <div class="dashboard-content">
+    <div class="cwo-logo">
+      <img [src]="this.userInfo?.cwo_logo" />
+    </div>
     <div class="dashboard-heading">
-      <img src="../../../assets/app-icons/dashboard-header-logo.png" />
-
-      <div style="position: relative;">
+            <div style="position: relative;">
         <ion-searchbar [(ngModel)]="searchTerm" mode="md" show-clear-button="focus" class="search-bar"
         (ionInput)="filterItems($event)" spellcheck="true" debounce="500"></ion-searchbar>
 
@@ -96,6 +97,10 @@
   </div>
 </ion-content>
 
-<ion-footer class="dashboard-footer" type="md" *ngIf="dashBoardData">
-  Subscription &nbsp;<span [ngClass]="{'active' : dashBoardData.subscription_status == 'Active', 'in-active': dashBoardData.subscription_status != 'Active'}">{{dashBoardData.subscription_status == 'Active' ? 'Active' : 'Inactive'}}</span>, Until {{dashBoardData.subscription_end_date | date: 'MMM-d-y'}}. <ion-button style="margin-left: 10px;" size="small" fill="outline" (click)="navigateToPayNow()">Pay Now!</ion-button>
+<ion-footer type="md" *ngIf="dashBoardData" style="padding: 10px; margin-bottom: 5px;">
+  <div style="font-size: 14px;">{{this.userInfo.cwo_account_no}}</div>
+  <div class="dashboard-footer">
+    <div>Subscription &nbsp;<span [ngClass]="{'active' : dashBoardData.subscription_status == 'Active', 'in-active': dashBoardData.subscription_status != 'Active'}">{{dashBoardData.subscription_status == 'Active' ? 'Active' : 'Inactive'}}</span>, Until {{dashBoardData.subscription_end_date | date: 'MMM-d-y'}}. <ion-button style="margin-top: -5px; margin-left: 10px;" size="small" fill="outline" (click)="navigateToPayNow()">Pay Now!</ion-button></div>
+  </div>
+  
 </ion-footer>

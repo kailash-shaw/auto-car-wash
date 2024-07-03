@@ -22,8 +22,8 @@
     <div class="details-box" *ngFor="let car of carDetails; let i = index">
       <div class="box-title">
         <div>{{ car.co_fname }} {{ car.co_lname }}</div>
-        <div class="icon-cont">
-          <a href="tel:{{ car.co_phone }}">
+        <div class="icon-cont" *ngIf="getCall(car)">
+          <a href="tel:{{ getCall(car) }}">
             <ion-button fill="clear" shape="round">
               <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon>
 
@@ -66,11 +66,43 @@
         </div>
       </div>
 
-      <div class="details-item-cont" *ngIf="getCustomService(car)">
+      <!-- <div class="details-item-cont" *ngIf="getCustomService(car)">
         <div class="details-item">
           <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
           <div style="margin-left: 10px;"><span style="font-weight: bold;">Custom Service:</span> {{ getCustomService(car) }}</div>
         </div>
+      </div> -->
+
+      <div style="margin-top: 10px; margin-bottom: 15px">
+        <ion-list style="background: transparent;">
+          <ion-item lines="full" style="--background: transparent;">
+            <ion-label class="service-label service-header">Wash Type</ion-label>
+            <ion-label class="service-label service-price service-header">Price</ion-label>
+          </ion-item>
+          
+          <ion-item style="--background: transparent;">
+            <ion-label class="service-label">{{car.wash_name}}</ion-label>
+            <ion-label class="service-label service-price">R{{car.wash_amount}}</ion-label>
+          </ion-item>
+    
+          <ion-item lines="full" *ngIf="car.extras.length > 0" style="--background: transparent;">
+            <ion-label class="service-label service-header">Add On</ion-label>
+            <ion-label class="service-label service-price service-header">Price</ion-label>
+          </ion-item>
+    
+          <ng-container *ngFor="let extra of car.extras">
+            <ion-item style="--background: transparent;">
+              <ion-label class="service-label">{{extra.optional_extra}}</ion-label>
+              <ion-label class="service-label service-price">R{{extra.price}}</ion-label>
+            </ion-item>
+          </ng-container>
+    
+          <ion-item lines="none">
+            <ion-label class="service-label service-header">Total</ion-label>
+            <ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{car.total_amount}}</ion-label>
+          </ion-item>
+    
+        </ion-list>
       </div>
 
       <div class="details-item-cont">
@@ -126,9 +158,9 @@
           <ion-button (click)="cancelWash(car)" [disabled]="car.status_id != 0">Cancel Wash</ion-button>
         </div>
         <div>
-          <ion-label class="item-label">Has he/she Paid?</ion-label>
+          <ion-label class="item-label-info">Has he/she Paid?</ion-label>
           <div style="display: flex; align-items: center; justify-content: flex-end;">
-            <ion-button [disabled]="car.payment_status_id == 1" (click)="openConfirmPaymentOption()">Click To Confirm</ion-button>
+            <ion-button [disabled]="car.payment_status_id == 1" (click)="openConfirmPaymentOption(i)">Click To Confirm</ion-button>
           </div>
         </div>
       </div>

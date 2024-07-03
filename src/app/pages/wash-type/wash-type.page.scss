@@ -125,5 +125,7 @@
 
 ion-datetime-button::part(native) {
   background: #0054e9;
-  color: #FFFFFF;
+    color: #FFFFFF;
+    height: 36px;
+    border-radius: 4px;
 }

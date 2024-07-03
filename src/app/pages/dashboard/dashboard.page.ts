@@ -14,7 +14,6 @@ export class DashboardPage implements OnInit {
   userInfo: any;
   url: any = 'cwo/car-search-list';
   
-
   searchTerm: string = '';
   dashBoardData: any;
 
@@ -37,6 +36,8 @@ export class DashboardPage implements OnInit {
     this.searchTerm = '';
     this.carDetails = [];
     this.searchResult = false;
+
+    console.log(this.userInfo);
 
     this.getPermissions();
   }

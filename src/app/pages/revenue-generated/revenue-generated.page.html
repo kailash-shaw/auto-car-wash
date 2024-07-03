@@ -36,6 +36,12 @@
           <div>Card: {{ (revenueData.todayRevenueInCard)?revenueData.todayRevenueInCard:0 }}</div>
         </div>
       </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div style="font-weight: bold;">Total: R{{(revenueData.totalMonthToDateRevenueInCard) ? revenueData.totalMonthToDateRevenueInCard : 0}}</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -63,6 +69,12 @@
           <div>Card: {{ (revenueData.monthToDateRevenueInCard)?revenueData.monthToDateRevenueInCard:0 }}</div>
         </div>
       </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div style="font-weight: bold;">Total: R{{(revenueData.totalMonthToDateRevenueInCard) ? revenueData.totalMonthToDateRevenueInCard : 0}}</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -88,6 +100,12 @@
             <img src="../../../assets/app-icons/credit-card-icon.svg" />
           </div>
           <div>Card: {{ (revenueData.yearToDateRevenueInCard)?revenueData.yearToDateRevenueInCard:0 }}</div>
+        </div>
+      </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div style="font-weight: bold;">Total: R{{(revenueData.yearToDateRevenueInCard) ? revenueData.yearToDateRevenueInCard : 0}}</div>
         </div>
       </div>
     </div>
