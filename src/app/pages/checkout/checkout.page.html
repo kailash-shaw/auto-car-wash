@@ -45,10 +45,10 @@
 		</ion-card-header>
 		<ion-card-content style="background: #ffffff">
 			<ion-item lines="full">
-				Name: {{washDetails.ownerDetails.co_fname}}
+				Name: {{washDetails?.driverName}}
 			</ion-item>
 			<ion-item lines="full" *ngIf="washDetails.ownerDetails.co_phone">
-				Phone: +{{washDetails.ownerDetails.isd_code}}{{washDetails.ownerDetails.co_phone}}
+				Phone: {{washDetails?.isd_code}}{{washDetails?.phone}}
 			</ion-item>
 		</ion-card-content>
 	</ion-card>

@@ -81,7 +81,10 @@ export class CheckoutPage implements OnInit {
       body_type_id: this.washDetails.carDetails.body_type_id,
       entry_date: this.washDetails.entry_date,
       extras: JSON.stringify(extras),
-      cleaners: JSON.stringify(cleaners)
+      cleaners: JSON.stringify(cleaners),
+      driver_name: this.washDetails.driverName,
+      driver_isd_code: this.washDetails.isd_code,
+      driver_phone: this.washDetails.phone
     }
 
     console.log("params ", addwashparams)

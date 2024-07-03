@@ -2,7 +2,7 @@
   <div class="app-logo-cont">
     <div class="app-logo">
       <img *ngIf="imageData.image_path" src="{{ imageData.image_path }}" alt="{{ imageData.image_path }}" />
-      <img *ngIf="!imageData.image_path" src="../../../assets/app-images/profile-pic.png" alt="" />
+      <img *ngIf="!imageData.image_path" [src]="userInfo?.cwo_logo" alt="" />
     </div>
     <div class="camera-btn">
       <ion-button shape="round" (click)="selectImage()">

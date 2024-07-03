@@ -171,7 +171,10 @@ export class ManualEntryPage implements OnInit {
               let params = {
                 carDetails: JSON.stringify(_carDetails),
                 ownerDetails: JSON.stringify(res.car_owner_details),
-                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners)
+                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners),
+                driverName: carData.name,
+                isd_code: carData.isd_code,
+                phone: carData.phone
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
