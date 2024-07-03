@@ -96,14 +96,6 @@ export class DriverDetailsPage implements OnInit {
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
 
-        this.manualInformationForm.patchValue({
-          name: this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}` : '',
-          phone: this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
-          email: this.ownerDetails.email ? this.ownerDetails.email : '',
-          isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
-
-
-        });
 
         if(isRedirect){
           let _carDetails: any = res.car_details;
@@ -114,10 +106,20 @@ export class DriverDetailsPage implements OnInit {
               let params = {
                 carDetails: JSON.stringify(_carDetails),
                 ownerDetails: JSON.stringify(res.car_owner_details),
-                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners)
+                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners),
+                driverName: this.manualInformationForm.value.name,
+                isd_code: this.manualInformationForm.value.isdcode,
+                phone: this.manualInformationForm.value.phone
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
+        } else {
+          this.manualInformationForm.patchValue({
+            name: this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}` : '',
+            phone: this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
+            email: this.ownerDetails.email ? this.ownerDetails.email : '',
+            isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
+          });
         }
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
