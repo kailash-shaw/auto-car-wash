@@ -277,4 +277,9 @@ export class CarSearchPage implements OnInit {
       });
     }, 500)
   }
+
+  printWash(washItem: any){
+    let printPageLink = `https://autoclick.karmickdev.com/wash-details/print?wash_id=${washItem.id}`
+    window.open(printPageLink, '_blank');
+  }
 }

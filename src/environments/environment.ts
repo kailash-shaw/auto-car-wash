@@ -5,6 +5,7 @@
 export const environment = {
   production: false,
   url: 'https://autoclick.karmickdev.com/public/api/',
+  /* url: 'https://autoclickpartnersapp.com/api/', */
 };
 
 /*

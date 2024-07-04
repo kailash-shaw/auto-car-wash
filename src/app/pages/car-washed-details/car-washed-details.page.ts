@@ -71,4 +71,9 @@ export class CarWashedDetailsPage implements OnInit {
 
     return null;
   }
+
+  printWash(washItem: any){
+    let printPageLink = `https://autoclick.karmickdev.com/wash-details/print?wash_id=${washItem.id}`
+    window.open(printPageLink, '_blank');
+  }
 }
