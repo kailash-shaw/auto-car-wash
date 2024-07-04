@@ -47,7 +47,7 @@ export class RevenueGeneratedPage implements OnInit {
         let todayRevenueInCash = this.revenueData.todayRevenueInCash;
         todayRevenueInCash = todayRevenueInCash.replace('R', '');
 
-        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCash);
+        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard);
 
         let monthToDateRevenueInCard = this.revenueData.monthToDateRevenueInCard;
         monthToDateRevenueInCard = monthToDateRevenueInCard.replace('R', '');
