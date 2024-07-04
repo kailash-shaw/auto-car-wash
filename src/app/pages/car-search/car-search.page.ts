@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild, ViewChildren, QueryList } from '@angular/
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-car-search',
@@ -29,6 +30,7 @@ export class CarSearchPage implements OnInit {
 
   //@ViewChild('taptoconfirm', { static: false }) taptoconfirm: IonSelect;
   @ViewChildren('taptoconfirm') taptoconfirm: QueryList<IonSelect>;
+  private BASE_URL = environment.printurl;
 
   constructor(
     private router: Router,
@@ -279,7 +281,7 @@ export class CarSearchPage implements OnInit {
   }
 
   printWash(washItem: any){
-    let printPageLink = `https://autoclick.karmickdev.com/wash-details/print?wash_id=${washItem.id}`
+    let printPageLink = `${this.BASE_URL}${washItem.id}`;
     window.open(printPageLink, '_blank');
   }
 }

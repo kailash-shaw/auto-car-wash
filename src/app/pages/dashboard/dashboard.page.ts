@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-dashboard',
@@ -16,6 +17,8 @@ export class DashboardPage implements OnInit {
   
   searchTerm: string = '';
   dashBoardData: any;
+
+  private BASE_URL = environment.paymenturl;
 
   constructor(
     private router: Router,
@@ -103,7 +106,7 @@ export class DashboardPage implements OnInit {
   navigateToPayNow(){
     console.log(this.userInfo)
 
-    let renewLink = `https://autoclick.karmickdev.com/public/payment/renew?account_no=${this.userInfo.cwo_account_no}`
+    let renewLink = `${this.BASE_URL}${this.userInfo.cwo_account_no}`
 
     window.open(renewLink, '_blank');
   }
