@@ -12,6 +12,9 @@ export const environment = {
 
   /* printurl: 'https://autoclick.karmickdev.com/wash-details/print?wash_id=', */
   printurl: 'https://autoclickpartnersapp.com/wash-details/print?wash_id=',
+
+  /* signupUrl: 'https://autoclick.karmickdev.com/public/payment' */
+  signupUrl: 'https://autoclickpartnersapp.com/payment'
 };
 
 /*
