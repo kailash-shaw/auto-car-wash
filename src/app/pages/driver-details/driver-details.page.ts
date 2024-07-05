@@ -31,6 +31,8 @@ export class DriverDetailsPage implements OnInit {
   phoneNumbers = phoneNumbers;
   @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
 
+  is_free_wash:boolean = false;
+
   constructor(
     private formBuilder: FormBuilder,
     private api: ApiService,
@@ -76,6 +78,9 @@ export class DriverDetailsPage implements OnInit {
       async (res: any) => {
         if (res.success) {
           //alert('Driver/Owner saved successfully.');
+
+          this.is_free_wash = res.is_free_wash;
+
           await this.getCarData({
             car_registration_no: this.car_registration_no,
           }, true);
@@ -109,7 +114,8 @@ export class DriverDetailsPage implements OnInit {
                 cleaners: JSON.stringify(this.manualInformationForm.value.cleaners),
                 driverName: this.manualInformationForm.value.name,
                 isd_code: this.manualInformationForm.value.isdcode,
-                phone: this.manualInformationForm.value.phone
+                phone: this.manualInformationForm.value.phone,
+                is_free_wash: this.is_free_wash
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
