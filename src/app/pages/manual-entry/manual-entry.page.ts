@@ -176,7 +176,7 @@ export class ManualEntryPage implements OnInit {
                 driverName: carData.name,
                 isd_code: carData.isd_code,
                 phone: carData.phone,
-                is_free_wash: true //resp.is_free_wash
+                is_free_wash: resp.is_free_wash
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
