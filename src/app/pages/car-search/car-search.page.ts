@@ -83,41 +83,101 @@ export class CarSearchPage implements OnInit {
     });
 
     if(carItem.payment_status_id == 0){
+      if(carItem.is_free_wash){
+        if(carItem.extras.length > 0){
+          const prompt = await this.alertCtrl.create({
+            header: 'Please confirm payment to update status.',
+            buttons: [
+              {
+                text: 'OK',
+                role: 'cancel',
+                cssClass: 'secondary',
+                handler: (data) => {
+                  carItem.status_id = 0;
+                },
+              }
+              
+            ],
+            backdropDismiss: false,
+          });
+          await prompt.present();
+        } else {
+          this.changeStatus(carItem);
+        }
+        
+      } else {
+        const prompt = await this.alertCtrl.create({
+          header: 'Please confirm payment to update status.',
+          buttons: [
+            {
+              text: 'OK',
+              role: 'cancel',
+              cssClass: 'secondary',
+              handler: (data) => {
+                carItem.status_id = 0;
+              },
+            }
+            
+          ],
+          backdropDismiss: false,
+        });
+        await prompt.present();
+      }
       
-      const prompt = await this.alertCtrl.create({
-        header: 'Please confirm payment to update status.',
-        buttons: [
-          {
-            text: 'OK',
-            role: 'cancel',
-            cssClass: 'secondary',
-            handler: (data) => {
-              carItem.status_id = 0;
-            },
-          }
-          
-        ],
-        backdropDismiss: false,
-      });
-      await prompt.present();
+      
     } else {
       this.changeStatus(carItem);
     }
   }
 
-  async changeStatus(carItem: any) {
-    let _url = 'wash-status/change';
-    let data = {
-      wash_id: carItem.id,
-      status: carItem.status_id,
-    };
+  async changeStatus(carItem: any){
 
-    await this.api.authApiPostData(_url, data, true).then(
-      async (res: any) => {
-        this.load();
-      },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
-    );
+    if(carItem.is_free_wash && carItem.extras.length == 0){
+
+      let _url = 'payment-status/change';
+      let data = {
+        'wash_id': carItem.id,
+        'payment_status': 1,
+        'payment_mode': 'cash '
+      }
+
+      await this.api.authApiPostData(_url, data, true).then(
+        async (res: any) => {
+
+          let _url = 'wash-status/change';
+          let data = {
+            wash_id: carItem.id,
+            status: 3,
+          }
+
+          await this.api.authApiPostData(_url, data, true).then(
+            async (res: any) => {
+              this.load();
+            },
+            (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+          );
+          
+        },
+        (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      );
+
+
+    } else {
+      let _url = 'wash-status/change';
+      let data = {
+        wash_id: carItem.id,
+        status: carItem.status_id,
+      }
+
+      await this.api.authApiPostData(_url, data, true).then(
+        async (res: any) => {
+          this.load();
+        },
+        (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      );
+    }
+
+    
   }
 
   async getItems(value: any) {
@@ -283,5 +343,19 @@ export class CarSearchPage implements OnInit {
   printWash(washItem: any){
     let printPageLink = `${this.BASE_URL}${washItem.id}`;
     window.open(printPageLink, '_blank');
+  }
+
+  disabledPayment(car: any){
+    if(car.payment_status_id == 1){
+      return true;
+    } else if(car.is_free_wash){
+      if(car.extras.length > 0){
+        return false;
+      }
+
+      return true;
+    }
+
+    return false
   }
 }
