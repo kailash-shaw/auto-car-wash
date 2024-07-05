@@ -8,12 +8,7 @@
         </div>
 
         <ion-list id="inbox-list">
-          <!-- <ion-menu-toggle auto-hide="false" *ngFor="let p of appPages; let i = index">
-            <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
-              <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
-              <ion-label>{{ p.title }}</ion-label>
-            </ion-item>
-          </ion-menu-toggle> -->
+          
 
 
           <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
@@ -23,61 +18,116 @@
             </ion-item>
           </ion-menu-toggle>
 
-          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/scan-a-car/scan']">
-            <ion-item class="menu-item" lines="none" detail="false">
-              <ion-icon slot="start" src="../assets/menu-icons/scan-a-car-icon.svg"></ion-icon>
-              <ion-label style="font-size: 13px;">Scan a Car</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
+          <ng-container *ngIf="hasSubscription">
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/scan-a-car/scan']" *ngIf="has_SCAN_A_CAR">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/scan-a-car-icon.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Scan a Car</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/manual-entry']" *ngIf="has_MANUAL_ENTRY">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/manual-entry-icon.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Manual Entry</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/car-search']" *ngIf="has_CARS_IN_QUEUE">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/search-for-a-car.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Search for a car/Status Update</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/revenue-generated']" *ngIf="has_REVENUE_GENERATED">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Revenue Generated</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/contact-support.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Contact Support</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/reviews-icon.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Reviews</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/terms-conditions.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Terms & Conditions</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+          </ng-container>
 
-          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/manual-entry']">
-            <ion-item class="menu-item" lines="none" detail="false">
-              <ion-icon slot="start" src="../assets/menu-icons/manual-entry-icon.svg"></ion-icon>
-              <ion-label style="font-size: 13px;">Manual Entry</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/car-search']">
-            <ion-item class="menu-item" lines="none" detail="false">
-              <ion-icon slot="start" src="../assets/menu-icons/search-for-a-car.svg"></ion-icon>
-              <ion-label style="font-size: 13px;">Search for a car/Status Update</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-
-          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/revenue-generated']">
-            <ion-item class="menu-item" lines="none" detail="false">
-              <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
-              <ion-label style="font-size: 13px;">Revenue Generated</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
-            <ion-item class="menu-item" lines="none" detail="false">
-              <ion-icon slot="start" src="../assets/menu-icons/contact-support.svg"></ion-icon>
-              <ion-label style="font-size: 13px;">Contact Support</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
-            <ion-item class="menu-item" lines="none" detail="false">
-              <ion-icon slot="start" src="../assets/menu-icons/reviews-icon.svg"></ion-icon>
-              <ion-label style="font-size: 13px;">Reviews</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/dashboard']">
-            <ion-item class="menu-item" lines="none" detail="false">
-              <ion-icon slot="start" src="../assets/menu-icons/terms-conditions.svg"></ion-icon>
-              <ion-label style="font-size: 13px;">Terms & Conditions</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
+          <ng-container *ngIf="!hasSubscription">
+            <ion-menu-toggle auto-hide="false" *ngIf="has_SCAN_A_CAR">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/scan-a-car-icon.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Scan a Car</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false" *ngIf="has_MANUAL_ENTRY">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/manual-entry-icon.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Manual Entry</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false" *ngIf="has_CARS_IN_QUEUE">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/search-for-a-car.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Search for a car/Status Update</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false" *ngIf="has_REVENUE_GENERATED">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Revenue Generated</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/contact-support.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Contact Support</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/reviews-icon.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Reviews</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            <ion-menu-toggle auto-hide="false">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/terms-conditions.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Terms & Conditions</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+  
+            
+          </ng-container>
 
           <ion-menu-toggle auto-hide="false" appLogOut>
-            <ion-item class="menu-item" lines="none" detail="false">
-              <ion-icon slot="start" src="../assets/menu-icons/logout.svg"></ion-icon>
-              <ion-label style="font-size: 13px;">Logout</ion-label>
-            </ion-item>
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/logout.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Logout</ion-label>
+              </ion-item>
           </ion-menu-toggle>
 
         </ion-list>

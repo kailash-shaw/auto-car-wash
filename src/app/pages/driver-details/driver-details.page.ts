@@ -47,11 +47,11 @@ export class DriverDetailsPage implements OnInit {
       isdcode: ['']
     });
 
-    this.carInfo = this.router.getCurrentNavigation()?.extras;
+    /* this.carInfo = this.router.getCurrentNavigation()?.extras;
     this.car_registration_no = this.carInfo.state.car_registration_no;
     this.car_id = this.carInfo.state.car_id;
     this.type = this.carInfo.state.type;
-    this.body_type_id = this.carInfo.state.body_type_id
+    this.body_type_id = this.carInfo.state.body_type_id */
   }
 
   async ionViewDidEnter() {
@@ -121,6 +121,8 @@ export class DriverDetailsPage implements OnInit {
             isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
           });
         }
+
+        this.isdCodeItem = this.manualInformationForm.value.isdcode;
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );

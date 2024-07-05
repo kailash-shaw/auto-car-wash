@@ -12,7 +12,7 @@
 
     </ion-tab-button>
 
-    <ion-tab-button tab="profile-image" class="tab-btn">
+    <ion-tab-button tab="profile-image" class="tab-btn" [disabled]="!isSubscriptionActive">
       <ng-container *ngIf="currentTab == 'profile-image'">
         <ion-icon src="../../../assets/app-icons/profile-icon-selected.svg"></ion-icon>
       </ng-container>
