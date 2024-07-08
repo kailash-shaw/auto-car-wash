@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
+import { environment } from '../../../environments/environment';
+import { EventService } from 'src/app/services/event.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -16,11 +18,21 @@ export class DashboardPage implements OnInit {
   
   searchTerm: string = '';
   dashBoardData: any;
+  userPermissions: any[]=[];
+
+  private BASE_URL = environment.paymenturl;
+
+  has_SCAN_A_CAR:boolean = false;
+  has_MANUAL_ENTRY:boolean = false;
+  has_CARS_IN_QUEUE:boolean = false;
+  has_NUM_CAR_WASHED:boolean = false;
+  has_REVENUE_GENERATED:boolean = false;
 
   constructor(
     private router: Router,
     private menuCtrl: MenuController,
-    private api: ApiService
+    private api: ApiService,
+    private eventService: EventService
   ) {}
 
   ngOnInit() {
@@ -38,6 +50,10 @@ export class DashboardPage implements OnInit {
     this.searchResult = false;
 
     console.log(this.userInfo);
+
+    //this.appComponent.userInfo = this.userInfo;
+    //this.appComponent.appPages[1].hasPermission = false;
+    
 
     this.getPermissions();
   }
@@ -93,7 +109,35 @@ export class DashboardPage implements OnInit {
 
         this.dashBoardData = res;
 
-        console.log(res);
+        let userPermissions = res.userPermissions;
+        if(userPermissions.length > 0){
+          let SCAN_A_CAR = userPermissions.find((permission: any) => permission.short_key == 'scan_a_car');
+          let MANUAL_ENTRY = userPermissions.find((permission: any) => permission.short_key == 'manual_entry');
+          let CARS_IN_QUEUE = userPermissions.find((permission: any) => permission.short_key == 'cars_in_the_queue');
+          let NUM_CAR_WASHED = userPermissions.find((permission: any) => permission.short_key == 'number_of_cars_washed');
+          let REVENUE_GENERATED = userPermissions.find((permission: any) => permission.short_key == 'revenue_generated');
+          
+          this.has_SCAN_A_CAR = SCAN_A_CAR ? SCAN_A_CAR.status : true;
+          this.has_MANUAL_ENTRY = MANUAL_ENTRY ? MANUAL_ENTRY.status  : true;
+          this.has_CARS_IN_QUEUE = CARS_IN_QUEUE ? CARS_IN_QUEUE.status  : true;
+          this.has_NUM_CAR_WASHED = NUM_CAR_WASHED ? NUM_CAR_WASHED.status  : true;
+          this.has_REVENUE_GENERATED = REVENUE_GENERATED ? REVENUE_GENERATED.status  : true;
+
+        } else {
+
+          this.has_SCAN_A_CAR = true;
+          this.has_MANUAL_ENTRY = true;
+          this.has_CARS_IN_QUEUE = true;
+          this.has_CARS_IN_QUEUE = true;
+          this.has_NUM_CAR_WASHED = true;
+          this.has_REVENUE_GENERATED = true;
+
+        }
+
+        this.eventService.publishData({
+          userPermissions: userPermissions,
+          isActive: res.subscription_status == 'Active' ? true : false
+        });
        
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
@@ -101,10 +145,7 @@ export class DashboardPage implements OnInit {
   }
 
   navigateToPayNow(){
-    console.log(this.userInfo)
-
-    let renewLink = `https://autoclick.karmickdev.com/public/payment/renew?account_no=${this.userInfo.cwo_account_no}`
-
+    let renewLink = `${this.BASE_URL}${this.userInfo.cwo_account_no}`
     window.open(renewLink, '_blank');
   }
 }

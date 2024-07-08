@@ -1,0 +1,14 @@
+<ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
+  <ion-toolbar mode="md" class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Terms and Conditions</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card mode="ios" style="background: #ffffff;">
+    <div [innerHtml]="termsData" style="padding: 0 10px; box-sizing: border-box;"></div>
+  </ion-card>
+</ion-content>

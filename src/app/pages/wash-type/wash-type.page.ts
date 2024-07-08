@@ -31,6 +31,11 @@ export class WashTypePage implements OnInit {
   maxDate: any;
 
   cleaners: any;
+  driverName: any;
+  isd_code: any;
+  phone: any;
+  is_free_wash:boolean = false;
+  driver_email: any;
 
   constructor(
     public alertController: AlertController,
@@ -60,7 +65,12 @@ export class WashTypePage implements OnInit {
       let carInfo = JSON.parse(JSON.stringify(resp));
       this.carDetails = JSON.parse(carInfo['carDetails'])
       this.ownerDetails = JSON.parse(carInfo['ownerDetails']);
-      this.cleaners = JSON.parse(carInfo['cleaners']);    
+      this.cleaners = JSON.parse(carInfo['cleaners']);   
+      this.driverName =  carInfo['driverName'],
+      this.isd_code = carInfo['isd_code'],
+      this.phone = carInfo['phone'],
+      this.is_free_wash = carInfo['is_free_wash'],
+      this.driver_email = carInfo['driver_email']
       
       console.log("carDetails: ", this.carDetails)
       this.getWashType();
@@ -82,9 +92,16 @@ export class WashTypePage implements OnInit {
     
   }
 
-  ngAfterViewInit() {
+  ionViewDidEnter(){
     this.washTypeId = null;
     this.bodyTypeId = null;
+    this.customServices = [];
+    this.addCustomSerice = false;
+    this.entryDate = new Date().toISOString();
+    this.maxDate = new Date().toISOString();
+    this.searchedArr.map(washItem => {
+      washItem.selected = false;
+    })
   }
 
   searchWash(evt: any) {
@@ -104,11 +121,13 @@ export class WashTypePage implements OnInit {
       extras: JSON.stringify(this.customServices),
       carDetails: JSON.stringify(this.carDetails),
       ownerDetails: JSON.stringify(this.ownerDetails),
-      cleaners: JSON.stringify(this.cleaners)
+      cleaners: JSON.stringify(this.cleaners),
+      driverName: this.driverName,
+      isd_code: this.isd_code,
+      phone: this.phone,
+      is_free_wash: this.is_free_wash,
+      driver_email: this.driver_email
     };
-
-    console.log('params', params);
-
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});
 

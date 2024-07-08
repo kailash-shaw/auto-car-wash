@@ -47,7 +47,7 @@ export class RevenueGeneratedPage implements OnInit {
         let todayRevenueInCash = this.revenueData.todayRevenueInCash;
         todayRevenueInCash = todayRevenueInCash.replace('R', '');
 
-        this.revenueData.totalTodayRevenueInCash = Number(todayRevenueInCash) + Number(todayRevenueInCash);
+        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard);
 
         let monthToDateRevenueInCard = this.revenueData.monthToDateRevenueInCard;
         monthToDateRevenueInCard = monthToDateRevenueInCard.replace('R', '');
@@ -55,7 +55,7 @@ export class RevenueGeneratedPage implements OnInit {
         let monthToDateRevenueInCash = this.revenueData.monthToDateRevenueInCash;
         monthToDateRevenueInCash = monthToDateRevenueInCash.replace('R', '');
 
-        this.revenueData.totalMonthToDateRevenueInCard = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard);
+        this.revenueData.totalMonthToDateRevenue = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard);
 
         let yearToDateRevenueInCard = this.revenueData.yearToDateRevenueInCard;
         yearToDateRevenueInCard = yearToDateRevenueInCard.replace('R', '');
@@ -63,11 +63,8 @@ export class RevenueGeneratedPage implements OnInit {
         let yearToDateRevenueInCash = this.revenueData.yearToDateRevenueInCash
         yearToDateRevenueInCash = yearToDateRevenueInCash.replace('R', '');
 
-        this.revenueData.yearToDateRevenueInCard = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash);
-        
-
-        console.log(monthToDateRevenueInCard)
-        
+        this.revenueData.totalYearToDateRevenue = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash);
+                
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );

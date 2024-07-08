@@ -45,10 +45,13 @@
 		</ion-card-header>
 		<ion-card-content style="background: #ffffff">
 			<ion-item lines="full">
-				Name: {{washDetails.ownerDetails.co_fname}}
+				Name: {{washDetails?.driverName}}
 			</ion-item>
-			<ion-item lines="full" *ngIf="washDetails.ownerDetails.co_phone">
-				Phone: +{{washDetails.ownerDetails.isd_code}}{{washDetails.ownerDetails.co_phone}}
+			<ion-item lines="full" *ngIf="washDetails.phone">
+				Phone: {{washDetails?.isd_code}}{{washDetails?.phone}}
+			</ion-item>
+			<ion-item lines="full" *ngIf="washDetails.driver_email">
+				Email: {{washDetails.driver_email}}
 			</ion-item>
 		</ion-card-content>
 	</ion-card>
@@ -77,7 +80,8 @@
 			
 			<ion-item >
 				<ion-label class="service-label">{{washDetails.wash_type.wash_name}}</ion-label>
-				<ion-label class="service-label service-price">R{{getWashPrice()}}</ion-label>
+				<ion-label class="service-label service-price" *ngIf="!washDetails.is_free_wash">R{{getWashPrice()}}</ion-label>
+				<ion-label class="service-label service-price" *ngIf="washDetails.is_free_wash">Free Wash</ion-label>
 			</ion-item>
 
 			<ion-item lines="full" *ngIf="washDetails.extras.length > 0">

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuController } from '@ionic/angular';
+import { EventService } from 'src/app/services/event.service';
 
 @Component({
   selector: 'app-tabs',
@@ -9,12 +10,15 @@ import { MenuController } from '@ionic/angular';
 export class TabsPage implements OnInit {
 
   currentTab: any = 'dashboard';
+  isSubscriptionActive:boolean = false;;
 
   constructor(
-    private menuCtrl: MenuController
+    private menuCtrl: MenuController,
+    private eventService: EventService
   ) { }
 
   ngOnInit() {
+    this.initTab();
   }
 
   openMenu(){
@@ -23,6 +27,12 @@ export class TabsPage implements OnInit {
 
   setCurrentTab(ev: any){
     this.currentTab = ev.tab
+  }
+
+  initTab(){
+    this.eventService.getObservable().subscribe((data: any) => {
+      this.isSubscriptionActive = data.isActive;
+    })
   }
 
 }

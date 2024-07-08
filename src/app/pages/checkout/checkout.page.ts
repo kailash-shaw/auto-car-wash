@@ -27,15 +27,16 @@ export class CheckoutPage implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe(resp => {
 
-      this.washDetails = JSON.parse(JSON.stringify(resp))
+      this.washDetails = JSON.parse(JSON.stringify(resp));
 
       this.washDetails.carDetails = JSON.parse(resp['carDetails']);
       this.washDetails.extras = JSON.parse(resp['extras']);
       this.washDetails.ownerDetails = JSON.parse(resp['ownerDetails']);
       this.washDetails.wash_type = JSON.parse(resp['wash_type']);
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
+      this.washDetails.is_free_wash = JSON.parse(resp['is_free_wash']);
 
-      console.log("ownerDetails: ", this.washDetails.ownerDetails)
+      console.log("ownerDetails: ", this.washDetails)
 
     })
   }
@@ -55,7 +56,13 @@ export class CheckoutPage implements OnInit {
       addOnPrice += Number(item.price);
     })
 
-    return washTypePrice + addOnPrice
+    if(this.washDetails.is_free_wash){
+      return addOnPrice;
+    } else {
+      return washTypePrice + addOnPrice;
+    }
+
+    
 
   }
 
@@ -81,7 +88,12 @@ export class CheckoutPage implements OnInit {
       body_type_id: this.washDetails.carDetails.body_type_id,
       entry_date: this.washDetails.entry_date,
       extras: JSON.stringify(extras),
-      cleaners: JSON.stringify(cleaners)
+      cleaners: JSON.stringify(cleaners),
+      driver_name: this.washDetails.driverName,
+      driver_isd_code: this.washDetails.isd_code,
+      driver_phone: this.washDetails.phone,
+      is_free_wash: this.washDetails.is_free_wash,
+      driver_email: this.washDetails.driver_email
     }
 
     console.log("params ", addwashparams)

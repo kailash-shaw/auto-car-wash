@@ -1,106 +1,121 @@
 <ion-content [fullscreen]="true">
-  <div class="dashboard-content">
+  <div class="dashboard-content" >
     <div class="cwo-logo">
-      <img [src]="this.userInfo?.cwo_logo" />
+      <img [src]="userInfo?.cwo_logo" />
     </div>
+
     <div class="dashboard-heading">
-            <div style="position: relative;">
-        <ion-searchbar [(ngModel)]="searchTerm" mode="md" show-clear-button="focus" class="search-bar"
-        (ionInput)="filterItems($event)" spellcheck="true" debounce="500"></ion-searchbar>
+      <div style="position: relative;">
+      <ion-searchbar [(ngModel)]="searchTerm" mode="md" show-clear-button="focus" class="search-bar"
+      (ionInput)="filterItems($event)" spellcheck="true" debounce="500" [disabled]="dashBoardData && dashBoardData.subscription_status != 'Active'"></ion-searchbar>
 
-        <div class="search-result-cont">
-          <ion-list *ngIf="carDetails.length>0" class="search-result">
-            <ion-item *ngFor="let result of carDetails" (click)="getItems(result.car_registration_no)" color="light">
-              <ion-label>{{ result.wash_name }} <small><strong>{{ result.car_registration_no }}</strong></small></ion-label>
-            </ion-item>
-          </ion-list>
-  
-          <ion-list *ngIf="searchResult">
-            <ion-item>
-              <ion-label>Not found</ion-label>
-            </ion-item>
-          </ion-list>
-        </div>
+      <div class="search-result-cont">
+        <ion-list *ngIf="carDetails.length>0" class="search-result">
+          <ion-item *ngFor="let result of carDetails" (click)="getItems(result.car_registration_no)" color="light">
+            <ion-label>{{ result.wash_name }} <small><strong>{{ result.car_registration_no }}</strong></small></ion-label>
+          </ion-item>
+        </ion-list>
 
-        
+        <ion-list *ngIf="searchResult">
+          <ion-item>
+            <ion-label>Not found</ion-label>
+          </ion-item>
+        </ion-list>
       </div>
+
       
+    </div>
+
 
     </div>
 
     <div class="dashboard-banner">
-      <img src="../../../assets/app-images/dashboard-banner.jpg" width="100%" />
+    <img src="../../../assets/app-images/dashboard-banner.jpg" width="100%" />
     </div>
 
-    <div class="dashboard-item-container">
-      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('scan-a-car/scan')">
-        <div class="dashboard-item">
-          <div>Scan A Car (South Africa Only)</div>
-          <div class="icon-cont">
-            <img src="../../../assets/app-icons/scan-a-car-icon.svg" />
+    <ng-container *ngIf="dashBoardData && dashBoardData.subscription_status == 'Active'">
+
+      
+
+      <div class="dashboard-item-container">
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('scan-a-car/scan')" *ngIf="has_SCAN_A_CAR">
+          <div class="dashboard-item">
+            <div>Scan A Car (South Africa Only)</div>
+            <div class="icon-cont">
+              <img src="../../../assets/app-icons/scan-a-car-icon.svg" />
+            </div>
           </div>
+          <ion-ripple-effect></ion-ripple-effect>
         </div>
-        <ion-ripple-effect></ion-ripple-effect>
+
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('manual-entry')" *ngIf="has_MANUAL_ENTRY">
+          <div class="dashboard-item">
+            <div>Manual Entry</div>
+            <div class="icon-cont">
+              <img src="../../../assets/app-icons/manual-entry-icon.svg" />
+            </div>
+          </div>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div>
+
+        <!-- <div class="dashboard-elem ion-activatable ripple-parent">
+          <div class="dashboard-item">
+            <div>Pre-Booked Cars</div>
+            <div class="icon-cont">
+              <img src="../../../assets/app-icons/booked-cars.svg" />
+            </div>
+          </div>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div> -->
+
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('cars-queue')" *ngIf="has_CARS_IN_QUEUE">
+          <div class="dashboard-item">
+            <div>Cars in the Queue</div>
+            <div class="icon-cont">
+              <img src="../../../assets/app-icons/cars-in-queue.svg" />
+            </div>
+          </div>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div>
+
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('cars-washed')" *ngIf="has_NUM_CAR_WASHED">
+          <div class="dashboard-item">
+            <div>Number of Cars Washed</div>
+            <div class="icon-cont">
+              <img src="../../../assets/app-icons/car-washed.svg" />
+            </div>
+          </div>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div>
+
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('revenue-generated')" *ngIf="has_REVENUE_GENERATED">
+          <div class="dashboard-item">
+            <div>Revenue Generated</div>
+            <div class="icon-cont">
+              <img src="../../../assets/app-icons/revenue.svg" />
+            </div>
+          </div>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div>
+
       </div>
+    
+    </ng-container>
 
-      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('manual-entry')">
-        <div class="dashboard-item">
-          <div>Manual Entry</div>
-          <div class="icon-cont">
-            <img src="../../../assets/app-icons/manual-entry-icon.svg" />
-          </div>
-        </div>
-        <ion-ripple-effect></ion-ripple-effect>
-      </div>
-
-      <!-- <div class="dashboard-elem ion-activatable ripple-parent">
-        <div class="dashboard-item">
-          <div>Pre-Booked Cars</div>
-          <div class="icon-cont">
-            <img src="../../../assets/app-icons/booked-cars.svg" />
-          </div>
-        </div>
-        <ion-ripple-effect></ion-ripple-effect>
-      </div> -->
-
-      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('cars-queue')">
-        <div class="dashboard-item">
-          <div>Cars in the Queue</div>
-          <div class="icon-cont">
-            <img src="../../../assets/app-icons/cars-in-queue.svg" />
-          </div>
-        </div>
-        <ion-ripple-effect></ion-ripple-effect>
-      </div>
-
-      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('cars-washed')">
-        <div class="dashboard-item">
-          <div>Number of Cars Washed</div>
-          <div class="icon-cont">
-            <img src="../../../assets/app-icons/car-washed.svg" />
-          </div>
-        </div>
-        <ion-ripple-effect></ion-ripple-effect>
-      </div>
-
-      <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('revenue-generated')">
-        <div class="dashboard-item">
-          <div>Revenue Generated</div>
-          <div class="icon-cont">
-            <img src="../../../assets/app-icons/revenue.svg" />
-          </div>
-        </div>
-        <ion-ripple-effect></ion-ripple-effect>
-      </div>
-
+    <div *ngIf="dashBoardData && dashBoardData.subscription_status != 'Active'" class="inactive-popup">
+      Your subscription experied on {{dashBoardData.subscription_end_date | date: 'MMM-d-y'}}. <br>Please renew now!
     </div>
   </div>
+
+  
+
 </ion-content>
 
-<ion-footer type="md" *ngIf="dashBoardData" style="padding: 10px; margin-bottom: 5px;">
-  <div style="font-size: 14px;">{{this.userInfo.cwo_account_no}}</div>
-  <div class="dashboard-footer">
-    <div>Subscription &nbsp;<span [ngClass]="{'active' : dashBoardData.subscription_status == 'Active', 'in-active': dashBoardData.subscription_status != 'Active'}">{{dashBoardData.subscription_status == 'Active' ? 'Active' : 'Inactive'}}</span>, Until {{dashBoardData.subscription_end_date | date: 'MMM-d-y'}}. <ion-button style="margin-top: -5px; margin-left: 10px;" size="small" fill="outline" (click)="navigateToPayNow()">Pay Now!</ion-button></div>
+<ion-footer type="md" *ngIf="dashBoardData" style="padding: 10px; margin-bottom: 5px; text-align: center;">
+  <div class="dashboard-footer-row">Account Numbr: {{this.userInfo.cwo_account_no}}</div>
+  <div class="dashboard-footer-row">
+    Subscription &nbsp;<span [ngClass]="{'active' : dashBoardData.subscription_status == 'Active', 'in-active': dashBoardData.subscription_status != 'Active'}">{{dashBoardData.subscription_status == 'Active' ? 'Active' : 'Inactive'}}</span>, Until {{dashBoardData.subscription_end_date | date: 'MMM-d-y'}}. 
   </div>
+  <ion-button size="small" fill="outline" (click)="navigateToPayNow()" style="margin-top: 10px;">Pay Now!</ion-button>
   
 </ion-footer>

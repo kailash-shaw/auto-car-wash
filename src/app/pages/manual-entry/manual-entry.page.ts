@@ -148,6 +148,8 @@ export class ManualEntryPage implements OnInit {
       carData.make = make.toUpperCase();
       carData.keytag = data.keytag;
       carData.isd_code = data.isdcode;
+      carData.cwo_id = this.userInfo.cwo_id;
+      carData.driver_email = data.email;
 
       this.addCarOwner(carData);
     } else {
@@ -157,8 +159,8 @@ export class ManualEntryPage implements OnInit {
 
   async addCarOwner(carData: any) {
     await this.api.authApiPostData(`add-driver-details`, carData, true).then(
-      async (res: any) => {
-        if (res.success) {
+      async (resp: any) => {
+        if (resp.success) {
           await this.api
             .authApiPostData(`car/manual-entry`, carData, true)
             .then(async (res: any) => {
@@ -171,14 +173,19 @@ export class ManualEntryPage implements OnInit {
               let params = {
                 carDetails: JSON.stringify(_carDetails),
                 ownerDetails: JSON.stringify(res.car_owner_details),
-                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners)
+                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners),
+                driverName: carData.name,
+                isd_code: carData.isd_code,
+                phone: carData.phone,
+                is_free_wash: resp.is_free_wash,
+                driver_email: carData.driver_email
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
 
             });
         } else {
-          alert(res.message);
+          alert(resp.message);
         }
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))

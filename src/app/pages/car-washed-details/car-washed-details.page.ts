@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-car-washed-details',
@@ -13,6 +14,8 @@ export class CarWashedDetailsPage implements OnInit {
 
   urlTypeName: any;
   url: any = 'cwo/car-washed-list';
+
+  private BASE_URL = environment.printurl;
 
   constructor(
     private router: Router,
@@ -70,5 +73,10 @@ export class CarWashedDetailsPage implements OnInit {
     }
 
     return null;
+  }
+
+  printWash(washItem: any){
+    let printPageLink = `${this.BASE_URL}${washItem.id}`;
+    window.open(printPageLink, '_blank');
   }
 }

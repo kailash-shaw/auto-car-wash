@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { NavController } from '@ionic/angular';
 
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 import { phoneNumbers } from '../phone-numbers/phone-numbers';
@@ -21,6 +21,8 @@ export class DriverDetailsPage implements OnInit {
   carInfo: any;
   ownerDetails: any;
   type: any;
+  car_make: any;
+  keytag: any;
 
   manualsubmittedForCarInfo: boolean = false;
   manualInformationForm: FormGroup;
@@ -31,11 +33,14 @@ export class DriverDetailsPage implements OnInit {
   phoneNumbers = phoneNumbers;
   @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
 
+  is_free_wash:boolean = false;
+
   constructor(
     private formBuilder: FormBuilder,
     private api: ApiService,
     private router: Router,
-    private navCtrl: NavController
+    private navCtrl: NavController,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit() {
@@ -47,14 +52,28 @@ export class DriverDetailsPage implements OnInit {
       isdcode: ['']
     });
 
-    this.carInfo = this.router.getCurrentNavigation()?.extras;
-    this.car_registration_no = this.carInfo.state.car_registration_no;
-    this.car_id = this.carInfo.state.car_id;
-    this.type = this.carInfo.state.type;
-    this.body_type_id = this.carInfo.state.body_type_id
+    this.route.queryParams.subscribe(resp => {
+
+      this.carInfo = JSON.parse(JSON.stringify(resp));
+
+      this.car_registration_no = this.carInfo.car_registration_no;
+      this.car_id = this.carInfo.car_id;
+      this.type = this.carInfo.type;
+      this.body_type_id = this.carInfo.body_type_id;
+      this.car_make = this.carInfo.make;
+      this.keytag = this.carInfo.keytag;
+
+      console.log(this.carInfo)
+    })
+
+    
+
+    
+    
   }
 
   async ionViewDidEnter() {
+    this.manualInformationForm.reset();
     await this.load();
 
     await this.getCarData({
@@ -68,14 +87,31 @@ export class DriverDetailsPage implements OnInit {
     await this.getCleners();
   }
 
-  async addCarOwner(carData: any) {
-    carData.car_id = this.car_id;
-    carData.isd_code = carData.isdcode;
+  async addCarOwner(_carData: any) {
+
+    let carData: any = {
+      car_id: this.car_id,
+      car_registration_no: this.car_registration_no.toUpperCase(),
+      body_type_id: this.body_type_id,
+      name: _carData.name,
+      phone: _carData.phone,
+      email: _carData.email,
+      make: this.car_make ? this.car_make.toUpperCase() : '',
+      keytag: this.keytag,
+      isd_code: _carData.isdcode,
+      cwo_id: this.userInfo.cwo_id
+
+    };
+
+    console.log("carData ", carData);
 
     await this.api.authApiPostData(`add-driver-details`, carData, true).then(
       async (res: any) => {
         if (res.success) {
           //alert('Driver/Owner saved successfully.');
+
+          this.is_free_wash = res.is_free_wash;
+
           await this.getCarData({
             car_registration_no: this.car_registration_no,
           }, true);
@@ -96,14 +132,6 @@ export class DriverDetailsPage implements OnInit {
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
 
-        this.manualInformationForm.patchValue({
-          name: this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}` : '',
-          phone: this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
-          email: this.ownerDetails.email ? this.ownerDetails.email : '',
-          isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
-
-
-        });
 
         if(isRedirect){
           let _carDetails: any = res.car_details;
@@ -114,11 +142,25 @@ export class DriverDetailsPage implements OnInit {
               let params = {
                 carDetails: JSON.stringify(_carDetails),
                 ownerDetails: JSON.stringify(res.car_owner_details),
-                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners)
+                cleaners: JSON.stringify(this.manualInformationForm.value.cleaners),
+                driverName: this.manualInformationForm.value.name,
+                isd_code: this.manualInformationForm.value.isdcode,
+                phone: this.manualInformationForm.value.phone,
+                driver_email: this.manualInformationForm.value.email,
+                is_free_wash: this.is_free_wash
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
+        } else {
+          this.manualInformationForm.patchValue({
+            name: this.ownerDetails && this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname}` : '',
+            phone: this.ownerDetails && this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
+            email: this.ownerDetails && this.ownerDetails.email ? this.ownerDetails.email : '',
+            isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
+          });
         }
+
+        this.isdCodeItem = this.manualInformationForm.value.isdcode;
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
     );

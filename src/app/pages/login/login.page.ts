@@ -14,6 +14,8 @@ import {
 import { HelperService } from '../../services/helper.service';
 import { ApiService } from '../../services/api.service';
 
+import { environment } from 'src/environments/environment';
+
 @Component({
   selector: 'app-login',
   templateUrl: './login.page.html',
@@ -29,6 +31,7 @@ export class LoginPage implements OnInit {
 
   currentUrl: string;
   queryParams: { [key: string]: string };
+  private BASE_URL = environment.signupUrl;
 
   constructor(
     private iab: InAppBrowser,
@@ -159,6 +162,6 @@ export class LoginPage implements OnInit {
   }
 
   openExternalWebpage(){
-    window.open('https://autoclick.karmickdev.com/public/payment', '_blank');
+    window.open(this.BASE_URL, '_blank');
   }
 }
