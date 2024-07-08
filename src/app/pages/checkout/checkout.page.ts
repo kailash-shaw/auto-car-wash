@@ -27,7 +27,7 @@ export class CheckoutPage implements OnInit {
   ngOnInit() {
     this.route.queryParams.subscribe(resp => {
 
-      this.washDetails = JSON.parse(JSON.stringify(resp))
+      this.washDetails = JSON.parse(JSON.stringify(resp));
 
       this.washDetails.carDetails = JSON.parse(resp['carDetails']);
       this.washDetails.extras = JSON.parse(resp['extras']);

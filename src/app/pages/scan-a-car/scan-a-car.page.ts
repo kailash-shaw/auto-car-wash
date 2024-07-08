@@ -497,14 +497,28 @@ export class ScanACarPage implements OnInit {
         .then(async (res: any) => {
           let car_registration_no = await res.car_registration_no;
           let car_id = await res.car_id;
-          this.router.navigateByUrl('/tabs/driver-details', {
+
+          let params: any = {
+            car_registration_no: car_registration_no,
+            car_id: car_id,
+            type: this.urlTypeName,
+            body_type_id: values.btype,
+            make: values.make,
+            keytag: values.keytag,
+          }
+
+          this.router.navigate(['/tabs/driver-details'], {queryParams: params});
+
+          /* this.router.navigateByUrl('/tabs/driver-details', {
             state: {
               car_registration_no: car_registration_no,
               car_id: car_id,
               type: this.urlTypeName,
-              body_type_id: values.btype
+              body_type_id: values.btype,
+              make: values.make,
+              keytag: values.keytag,
             },
-          });
+          }); */
         })
         .catch((err) => {
           alert(err);
