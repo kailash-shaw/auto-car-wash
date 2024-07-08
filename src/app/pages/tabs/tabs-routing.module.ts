@@ -113,7 +113,11 @@ const routes: Routes = [
           import('../checkout/checkout.module').then(
             (m) => m.CheckoutPageModule
           ),
-      }
+      },
+      {
+        path: 'terms',
+        loadChildren: () => import('../terms/terms.module').then( m => m.TermsPageModule)
+      },
     ],
   },
 ];
