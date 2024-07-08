@@ -118,6 +118,10 @@ const routes: Routes = [
         path: 'terms',
         loadChildren: () => import('../terms/terms.module').then( m => m.TermsPageModule)
       },
+      {
+        path: 'contacts',
+        loadChildren: () => import('../contacts/contacts.module').then( m => m.ContactsPageModule)
+      }
     ],
   },
 ];

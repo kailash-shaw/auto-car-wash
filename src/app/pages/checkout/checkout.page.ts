@@ -36,7 +36,7 @@ export class CheckoutPage implements OnInit {
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
       this.washDetails.is_free_wash = JSON.parse(resp['is_free_wash']);
 
-      console.log("ownerDetails: ", this.washDetails.ownerDetails)
+      console.log("ownerDetails: ", this.washDetails)
 
     })
   }
@@ -92,7 +92,8 @@ export class CheckoutPage implements OnInit {
       driver_name: this.washDetails.driverName,
       driver_isd_code: this.washDetails.isd_code,
       driver_phone: this.washDetails.phone,
-      is_free_wash: this.washDetails.is_free_wash
+      is_free_wash: this.washDetails.is_free_wash,
+      driver_email: this.washDetails.driver_email
     }
 
     console.log("params ", addwashparams)

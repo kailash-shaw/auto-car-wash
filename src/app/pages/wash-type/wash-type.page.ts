@@ -35,6 +35,7 @@ export class WashTypePage implements OnInit {
   isd_code: any;
   phone: any;
   is_free_wash:boolean = false;
+  driver_email: any;
 
   constructor(
     public alertController: AlertController,
@@ -68,7 +69,8 @@ export class WashTypePage implements OnInit {
       this.driverName =  carInfo['driverName'],
       this.isd_code = carInfo['isd_code'],
       this.phone = carInfo['phone'],
-      this.is_free_wash = carInfo['is_free_wash']
+      this.is_free_wash = carInfo['is_free_wash'],
+      this.driver_email = carInfo['driver_email']
       
       console.log("carDetails: ", this.carDetails)
       this.getWashType();
@@ -123,7 +125,8 @@ export class WashTypePage implements OnInit {
       driverName: this.driverName,
       isd_code: this.isd_code,
       phone: this.phone,
-      is_free_wash: this.is_free_wash
+      is_free_wash: this.is_free_wash,
+      driver_email: this.driver_email
     };
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});

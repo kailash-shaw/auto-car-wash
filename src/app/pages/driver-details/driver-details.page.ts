@@ -100,6 +100,7 @@ export class DriverDetailsPage implements OnInit {
       keytag: this.keytag,
       isd_code: _carData.isdcode,
       cwo_id: this.userInfo.cwo_id
+
     };
 
     console.log("carData ", carData);
@@ -145,6 +146,7 @@ export class DriverDetailsPage implements OnInit {
                 driverName: this.manualInformationForm.value.name,
                 isd_code: this.manualInformationForm.value.isdcode,
                 phone: this.manualInformationForm.value.phone,
+                driver_email: this.manualInformationForm.value.email,
                 is_free_wash: this.is_free_wash
               }
 

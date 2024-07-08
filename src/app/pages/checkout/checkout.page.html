@@ -47,8 +47,11 @@
 			<ion-item lines="full">
 				Name: {{washDetails?.driverName}}
 			</ion-item>
-			<ion-item lines="full" *ngIf="washDetails.ownerDetails.co_phone">
+			<ion-item lines="full" *ngIf="washDetails.phone">
 				Phone: {{washDetails?.isd_code}}{{washDetails?.phone}}
+			</ion-item>
+			<ion-item lines="full" *ngIf="washDetails.driver_email">
+				Email: {{washDetails.driver_email}}
 			</ion-item>
 		</ion-card-content>
 	</ion-card>

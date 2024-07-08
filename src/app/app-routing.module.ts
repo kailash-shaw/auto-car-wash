@@ -47,6 +47,7 @@ const routes: Routes = [
       import('./pages/sign-up/sign-up.module').then((m) => m.SignUpPageModule),
   }
 
+
 ];
 
 @NgModule({

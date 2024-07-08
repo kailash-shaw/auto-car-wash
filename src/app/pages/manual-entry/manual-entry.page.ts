@@ -149,6 +149,7 @@ export class ManualEntryPage implements OnInit {
       carData.keytag = data.keytag;
       carData.isd_code = data.isdcode;
       carData.cwo_id = this.userInfo.cwo_id;
+      carData.driver_email = data.email;
 
       this.addCarOwner(carData);
     } else {
@@ -176,7 +177,8 @@ export class ManualEntryPage implements OnInit {
                 driverName: carData.name,
                 isd_code: carData.isd_code,
                 phone: carData.phone,
-                is_free_wash: resp.is_free_wash
+                is_free_wash: resp.is_free_wash,
+                driver_email: carData.driver_email
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});

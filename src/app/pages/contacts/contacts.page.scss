@@ -1,0 +1,33 @@
+.avatar-style {
+	border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #00c4f8;
+    color: #FFFFFF;
+	width: 30px;
+	height: 30px;
+}
+
+.items-content {
+	font-size: 13px;
+}
+
+.comment-txtarea{
+	height: 170px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.error-msg{
+	color: red;
+    font-size: 12px;
+}
+
+.header-toolbar {
+    --background: #1c9cea;
+    color: #ffffff;
+    border-radius: 10px;
+  }

@@ -159,12 +159,31 @@ export class ScanACarPage implements OnInit {
           }
         }); */
 
+        /* alert(barcodeDataSTArray[8]);
+
         let _btype = this.bodyTypeArr.find((item: any) => item.name == barcodeDataSTArray[8])
         if(_btype){
           this.carInformationForm.patchValue({
               btype: _btype.id,
             })
-        }
+        } */
+
+        var data = {
+          car_registration_no: this.carInformationForm.value.regn_no,
+        };
+
+        await this.api.authApiPostData(`car/manual-entry`, data, true).then(
+          async (res: any) => {
+            let _carDetails = await res.car_details;
+        
+            if (_carDetails) {
+              this.carInformationForm.patchValue({
+                btype: _carDetails.body_type_id
+              });
+            }
+          },
+          (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+        );
 
         if (barcodeData.cancelled) {
           this.viewScanSection = false;
