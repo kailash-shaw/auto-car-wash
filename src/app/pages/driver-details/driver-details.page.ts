@@ -54,6 +54,8 @@ export class DriverDetailsPage implements OnInit {
     this.car_id = this.carInfo.state.car_id;
     this.type = this.carInfo.state.type;
     this.body_type_id = this.carInfo.state.body_type_id */
+
+    this.type = 'scan';
   }
 
   async ionViewDidEnter() {
@@ -121,9 +123,9 @@ export class DriverDetailsPage implements OnInit {
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
         } else {
           this.manualInformationForm.patchValue({
-            name: this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname} ${this.ownerDetails.co_lname}` : '',
-            phone: this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
-            email: this.ownerDetails.email ? this.ownerDetails.email : '',
+            name: this.ownerDetails && this.ownerDetails.co_fname ? `${this.ownerDetails.co_fname}` : '',
+            phone: this.ownerDetails && this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
+            email: this.ownerDetails && this.ownerDetails.email ? this.ownerDetails.email : '',
             isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
           });
         }
