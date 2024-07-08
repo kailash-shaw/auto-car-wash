@@ -58,10 +58,10 @@ export class AppComponent {
         let REVENUE_GENERATED = userPermissions.find((permission: any) => permission.short_key == 'revenue_generated');
         
         this.has_SCAN_A_CAR = SCAN_A_CAR ? SCAN_A_CAR.status : true;
-        this.has_MANUAL_ENTRY = MANUAL_ENTRY ? MANUAL_ENTRY : true;
-        this.has_CARS_IN_QUEUE = CARS_IN_QUEUE ? CARS_IN_QUEUE : true;
-        this.has_NUM_CAR_WASHED = NUM_CAR_WASHED ? NUM_CAR_WASHED : true;
-        this.has_REVENUE_GENERATED = REVENUE_GENERATED ? REVENUE_GENERATED : true;
+        this.has_MANUAL_ENTRY = MANUAL_ENTRY ? MANUAL_ENTRY.status : true;
+        this.has_CARS_IN_QUEUE = CARS_IN_QUEUE ? CARS_IN_QUEUE.status : true;
+        this.has_NUM_CAR_WASHED = NUM_CAR_WASHED ? NUM_CAR_WASHED.status : true;
+        this.has_REVENUE_GENERATED = REVENUE_GENERATED ? REVENUE_GENERATED.status : true;
 
       } else {
 
