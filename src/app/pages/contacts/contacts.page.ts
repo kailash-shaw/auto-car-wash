@@ -31,6 +31,8 @@ export class ContactsPage implements OnInit {
 
   async submitComments(){
 
+    this.submittedForContact = true;
+
     let userData: any = localStorage.getItem('userInfo');
     this.userdetails = JSON.parse(userData);
 
@@ -44,7 +46,7 @@ export class ContactsPage implements OnInit {
 
         this.contactForm.reset();
         this.presentToast(res.message);
-        
+        this.submittedForContact = false;
        
       },
       (err) => alert('ngOnInit:=>' + JSON.stringify(err))
