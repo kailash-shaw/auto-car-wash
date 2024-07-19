@@ -175,10 +175,12 @@ export class ScanACarPage implements OnInit {
         await this.api.authApiPostData(`car/manual-entry`, data, true).then(
           async (res: any) => {
             let _carDetails = await res.car_details;
+
+            console.log("_carDetails.body_type_id ", _carDetails.body_type_id)
         
             if (_carDetails) {
               this.carInformationForm.patchValue({
-                btype: _carDetails.body_type_id
+                btype: _carDetails.body_type_id > 0 ? _carDetails.body_type_id : null
               });
             }
           },
@@ -211,7 +213,7 @@ export class ScanACarPage implements OnInit {
           this.carInformationForm.patchValue({
             regn_no: regnNumber.toUpperCase(),
             control_no: this.carDetails.control_no,
-            btype: this.carDetails.body_type_id,
+            btype: this.carDetails.body_type_id > 0 ? this.carDetails.body_type_id : null,
             make: this.carDetails.make,
             engine_num: this.carDetails.engine_no,
             vin: this.carDetails.vin,
@@ -415,15 +417,31 @@ export class ScanACarPage implements OnInit {
                 if (res.success) {
                   let car_registration_no = await res.car_registration_no;
                   let car_id = await res.car_id;
-                  this.router.navigateByUrl('/tabs/driver-details', {
+
+
+                  let params: any = {
+                    car_registration_no: car_registration_no,
+                    car_id: car_id,
+                    type: this.urlTypeName,
+                    body_type_id: values.btype,
+                    make: values.make,
+                    keytag: values.keytag,
+                  }
+        
+                  this.router.navigate(['/tabs/driver-details'], {queryParams: params});
+
+
+                  /* this.router.navigateByUrl('/tabs/driver-details', {
                     state: {
                       car_registration_no: car_registration_no,
                       car_id: car_id,
                       type: this.urlTypeName,
                     },
-                  });
+                  }); */
+
+
                 } else {
-                  alert(JSON.stringify(res));
+                  //alert(JSON.stringify(res));
                   this.presentToast('File upload failed.');
                   this.loginErr.errStatus = true;
                   this.loginErr.msg = res.message;
@@ -510,6 +528,9 @@ export class ScanACarPage implements OnInit {
     data.engine_no = values.engine_num;
     data.vin = values.vin;
     data.license_expiry_date = values.licence_expiry;
+
+    console.log("scan ", data);
+
     if (this.carInformationForm.valid) {
       await this.api
         .authApiPostData('car/scan', data, true)
@@ -528,16 +549,6 @@ export class ScanACarPage implements OnInit {
 
           this.router.navigate(['/tabs/driver-details'], {queryParams: params});
 
-          /* this.router.navigateByUrl('/tabs/driver-details', {
-            state: {
-              car_registration_no: car_registration_no,
-              car_id: car_id,
-              type: this.urlTypeName,
-              body_type_id: values.btype,
-              make: values.make,
-              keytag: values.keytag,
-            },
-          }); */
         })
         .catch((err) => {
           alert(err);
