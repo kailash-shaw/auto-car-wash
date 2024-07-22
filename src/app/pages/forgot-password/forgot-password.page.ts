@@ -6,6 +6,9 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
+import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
+
+import { ApiService } from '../../services/api.service';
 
 @Component({
   selector: 'app-forgot-password',
@@ -18,7 +21,9 @@ export class ForgotPasswordPage implements OnInit {
 
   constructor(
     private router:Router,
-    public formBuilder: FormBuilder
+    public formBuilder: FormBuilder,
+    public api: ApiService,
+    public toastCtrl: ToastController
   ) { }
 
   ngOnInit() {
@@ -31,14 +36,39 @@ export class ForgotPasswordPage implements OnInit {
     this.validationsForm.reset();
   }
 
-  
-
   goToPage(page:any){
     this.router.navigate(['/'+`${page}`])
   }
 
-  onSubmit(){
+  async onSubmit(){
 
+    let apiUrl = 'cwo/forgot-password';
+    let values = {
+      email: this.validationsForm.value.email
+    }
+
+    await this.api.postApiData(apiUrl, values, true).then(
+      async (res: any) => {
+        if (res.success) {
+          this.router.navigate(['/login']);
+        }
+
+        this.presentToast(res.message)
+      },
+      (err:any) => {
+        this.presentToast(err.message)
+      }
+    );
+  }
+
+  async presentToast(msg:any) {
+    const toast = await this.toastCtrl.create({
+      message: msg,
+      duration: 6000,
+      position: 'middle',
+    });
+
+    await toast.present();
   }
 
 }
