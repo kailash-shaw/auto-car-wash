@@ -63,6 +63,9 @@ export class LoginPage implements OnInit {
     });
   }
   async onSubmit(values: any) {
+
+    values.password = encodeURIComponent(values.password);
+
     console.log(values);
 
     await this.api.postApiData(this.apiUrl, values, true).then(
