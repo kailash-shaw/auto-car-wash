@@ -112,7 +112,7 @@ export class ProfileImagePage implements OnInit {
       phone: new FormControl('', ),
       address: new FormControl(''),
       email: new FormControl('', [Validators.email]),
-      password: new FormControl('', Validators.compose([Validators.required])),
+      /* password: new FormControl('', Validators.compose([Validators.required])), */
       isdcode:[+27]
     });
 
