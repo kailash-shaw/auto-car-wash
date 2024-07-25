@@ -43,8 +43,13 @@ export class CheckoutPage implements OnInit {
 
   getWashPrice(){
     let body_type_id = this.washDetails.body_type_id;
-    let washType = this.washDetails.wash_type.body_types.find((item: any) => item.body_type_id == body_type_id);
-    return washType.price;
+    let washType = 0; //this.washDetails.wash_type.body_types.find((item: any) => item.body_type_id == body_type_id);
+    
+    this.washDetails.wash_type.map((washItem: any) => {
+      washType += washItem.bodyTypes[0].price
+    })
+    
+    return washType;
   }
 
   getTotalItem(){

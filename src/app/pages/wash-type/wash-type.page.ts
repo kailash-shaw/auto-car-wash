@@ -113,9 +113,12 @@ export class WashTypePage implements OnInit {
   }
 
   async confirmWash() {
+
+    let selectedWash = this.washTypeArr.filter(washItem => washItem.selected);
+
     let params: any = {
       car_id: this.carDetails.id,
-      wash_type : JSON.stringify(this.washTypeArr.find((item: any) => item.id == this.washTypeId)),
+      wash_type : JSON.stringify(selectedWash),
       body_type_id: this.bodyTypeId,
       entry_date: this.entryDate,
       extras: JSON.stringify(this.customServices),
@@ -161,11 +164,11 @@ export class WashTypePage implements OnInit {
 
     console.log("washItem", washItem);
 
-    this.searchedArr.map(washItem => {
+    /* this.searchedArr.map(washItem => {
       washItem.selected = false;
-    })
+    }) */
 
-    washItem.selected = true;
+    washItem.selected = washItem.selected ? false : true;
     
     this.washTypeId = washItem.id;
     this.bodyTypeId = washItem.bodyTypes[0].body_type_id;
