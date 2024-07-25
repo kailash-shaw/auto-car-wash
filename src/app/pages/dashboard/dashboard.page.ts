@@ -136,7 +136,7 @@ export class DashboardPage implements OnInit {
 
         this.eventService.publishData({
           userPermissions: userPermissions,
-          isActive: res.subscription_status == 'Active' ? true : false
+          isActive: res.subscription_status == 'Inactive' ? false : true
         });
        
       },
