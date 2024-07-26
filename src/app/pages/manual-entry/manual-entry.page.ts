@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 import { phoneNumbers } from '../phone-numbers/phone-numbers';
 import { IonSelect } from '@ionic/angular';
-
+import { HelperService } from '../../services/helper.service';
 import {
   ActionSheetController,
   Platform,
@@ -73,7 +73,8 @@ export class ManualEntryPage implements OnInit {
     private toastController: ToastController,
     private plt: Platform,
     private loadingController: LoadingController,
-    private ref: ChangeDetectorRef
+    private ref: ChangeDetectorRef,
+    private helperService: HelperService
   ) {}
 
   ngOnInit() {
@@ -125,7 +126,9 @@ export class ManualEntryPage implements OnInit {
       async (res: any) => {
         this.bodyTypeArr = await res.body_types;
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -188,7 +191,9 @@ export class ManualEntryPage implements OnInit {
           alert(resp.message);
         }
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -222,7 +227,9 @@ export class ManualEntryPage implements OnInit {
     
         this.isdCodeItem = this.manualInformationForm.value.isdcode;
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -435,7 +442,7 @@ export class ManualEntryPage implements OnInit {
                 if (err.status === 401) {
                   alert(err.error.message);
                 } else {
-                  alert('file upload catch:=> ' + JSON.stringify(err));
+                  this.helperService.showErrorToast(this.helperService.networkError().error)
                   loading.dismiss();
                 }
               }
@@ -470,7 +477,9 @@ export class ManualEntryPage implements OnInit {
             }, 30000);
           }
         },
-        (err) => alert('form data upload error: ' + JSON.stringify(err))
+        (err) => {
+          this.helperService.showErrorToast(this.helperService.networkError().error)
+        }
       );
     } else {
       return this.markFormGroupTouched(this.manualInformationForm);
@@ -493,6 +502,9 @@ export class ManualEntryPage implements OnInit {
       .authApiPostData(`cleaner/list`, data, true)
       .then(async (res: any) => {
         this.cleaners = res.cleaners;
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
       });
   }
 

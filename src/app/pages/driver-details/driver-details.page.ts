@@ -6,6 +6,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 import { phoneNumbers } from '../phone-numbers/phone-numbers';
 import { IonSelect } from '@ionic/angular';
+import { HelperService } from '../../services/helper.service';
 
 @Component({
   selector: 'app-driver-details',
@@ -41,6 +42,7 @@ export class DriverDetailsPage implements OnInit {
     private router: Router,
     private navCtrl: NavController,
     private route: ActivatedRoute,
+    private helperService: HelperService
   ) {}
 
   ngOnInit() {
@@ -119,10 +121,13 @@ export class DriverDetailsPage implements OnInit {
           return;
 
         } else {
-          alert(res.message);
+          //alert(res.message);
+          this.helperService.showErrorToast(res.message)
         }
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -162,7 +167,9 @@ export class DriverDetailsPage implements OnInit {
 
         this.isdCodeItem = this.manualInformationForm.value.isdcode;
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -178,6 +185,9 @@ export class DriverDetailsPage implements OnInit {
       .authApiPostData(`cleaner/list`, data, true)
       .then(async (res: any) => {
         this.cleaners = res.cleaners;
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
       });
   }
 

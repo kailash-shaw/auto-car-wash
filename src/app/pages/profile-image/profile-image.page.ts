@@ -155,7 +155,9 @@ export class ProfileImagePage implements OnInit {
 
         this.isdCodeItem = this.userDetails.isd_code;
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -389,7 +391,7 @@ export class ProfileImagePage implements OnInit {
                   localStorage.clear();
                   this.route.navigate(['/login']);
                 } else {
-                  alert('file upload err:=> ' + JSON.stringify(err));
+                  this.helperService.showErrorToast(this.helperService.networkError().error)
                   loading.dismiss();
                 }
               }
@@ -401,7 +403,7 @@ export class ProfileImagePage implements OnInit {
                 if (err.status === 401) {
                   alert(err.error.message);
                 } else {
-                  alert('file upload catch:=> ' + JSON.stringify(err));
+                  this.helperService.showErrorToast(this.helperService.networkError().error)
                   loading.dismiss();
                 }
               }
@@ -436,7 +438,9 @@ export class ProfileImagePage implements OnInit {
             }, 30000);
           }
         },
-        (err) => alert('form data upload error: ' + JSON.stringify(err))
+        (err) => {
+          this.helperService.showErrorToast(this.helperService.networkError().error)
+        }
       );
     } else {
       return this.markFormGroupTouched(this.validationsForm);

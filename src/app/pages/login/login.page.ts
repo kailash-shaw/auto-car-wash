@@ -74,7 +74,7 @@ export class LoginPage implements OnInit {
           localStorage.setItem('userInfo', JSON.stringify(res));
           localStorage.setItem('token', res.token);
 
-          this.router.navigate([`/tabs`]);
+          this.router.navigate([`/tabs/dashboard`]);
         } else {
           alert(res.message);
           this.loginErr.errStatus = true;
@@ -86,14 +86,7 @@ export class LoginPage implements OnInit {
         }
       },
       (err) => {
-        console.log('err', err);
-        if (err.status === 401) {
-          alert(err.error.message);
-          localStorage.clear();
-          this.router.navigate(['/login']);
-        } else {
-          alert('ngOnInit:=>' + JSON.stringify(err));
-        }
+        this.helperService.showErrorToast(this.helperService.networkError().error)
       }
     );
   }

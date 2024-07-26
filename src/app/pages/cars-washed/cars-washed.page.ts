@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
+import { HelperService } from '../../services/helper.service';
 
 @Component({
   selector: 'app-cars-washed',
@@ -13,7 +14,11 @@ export class CarsWashedPage implements OnInit {
 
   url: any = 'cwo/total-car-washed';
 
-  constructor(private router: Router, private api: ApiService) {}
+  constructor(
+    private router: Router, 
+    private api: ApiService,
+    private helperService: HelperService
+  ) {}
 
   ngOnInit() {}
 
@@ -38,7 +43,9 @@ export class CarsWashedPage implements OnInit {
         this.revenueData = await res;
         console.log('this.revenueData', this.revenueData);
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 

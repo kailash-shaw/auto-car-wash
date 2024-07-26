@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
 import { environment } from '../../../environments/environment';
+import { HelperService } from '../../services/helper.service';
 
 @Component({
   selector: 'app-car-search',
@@ -37,7 +38,8 @@ export class CarSearchPage implements OnInit {
     private api: ApiService,
     public route: ActivatedRoute,
     public alertCtrl: AlertController,
-    public toastCtrl: ToastController
+    public toastCtrl: ToastController,
+    private helperService: HelperService
   ) {}
 
   ngOnInit() {
@@ -71,7 +73,9 @@ export class CarSearchPage implements OnInit {
         this.carDetails = await res.carList;
         // this.carsInQueueCount = await res.carsInQueueCount;
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -154,11 +158,15 @@ export class CarSearchPage implements OnInit {
             async (res: any) => {
               this.load();
             },
-            (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+            (err) => {
+              this.helperService.showErrorToast(this.helperService.networkError().error)
+            }
           );
           
         },
-        (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+        (err) => {
+          this.helperService.showErrorToast(this.helperService.networkError().error)
+        }
       );
 
 

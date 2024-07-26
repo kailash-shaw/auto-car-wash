@@ -5,6 +5,8 @@ import { ApiService } from '../../services/api.service';
 
 // import { MenuController, LoadingController } from '@ionic/angular';
 
+import { HelperService } from '../../services/helper.service';
+
 @Component({
   selector: 'app-revenue-generated',
   templateUrl: './revenue-generated.page.html',
@@ -16,7 +18,10 @@ export class RevenueGeneratedPage implements OnInit {
 
   url: any = 'cwo/total-revenue';
 
-  constructor(private api: ApiService) {}
+  constructor(
+    private api: ApiService,
+    private helperService: HelperService
+  ) {}
 
   ngOnInit() {}
 
@@ -66,7 +71,9 @@ export class RevenueGeneratedPage implements OnInit {
         this.revenueData.totalYearToDateRevenue = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash);
                 
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 }

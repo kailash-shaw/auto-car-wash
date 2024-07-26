@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AlertController, ToastController  } from '@ionic/angular';
+import { HelperService } from '../../services/helper.service';
 
 @Component({
   selector: 'app-checkout',
@@ -16,7 +17,8 @@ export class CheckoutPage implements OnInit {
     private router: Router,
     public api: ApiService,
     private route: ActivatedRoute,
-    public toastCtrl: ToastController
+    public toastCtrl: ToastController,
+    private helperService: HelperService
   ) { 
     /* let carInfo: any = this.router.getCurrentNavigation()?.extras;
     this.washDetails = carInfo.queryParams;
@@ -43,13 +45,15 @@ export class CheckoutPage implements OnInit {
 
   getWashPrice(){
     let body_type_id = this.washDetails.body_type_id;
-    let washType = 0; //this.washDetails.wash_type.body_types.find((item: any) => item.body_type_id == body_type_id);
+    let washType = this.washDetails.wash_type.body_types.find((item: any) => item.body_type_id == body_type_id);
+
+    return washType.price;
     
-    this.washDetails.wash_type.map((washItem: any) => {
+    /* this.washDetails.wash_type.map((washItem: any) => {
       washType += washItem.bodyTypes[0].price
     })
     
-    return washType;
+    return washType; */
   }
 
   getTotalItem(){
@@ -112,8 +116,7 @@ export class CheckoutPage implements OnInit {
         }
       },
       (err: any) => {
-        alert('Error:' + JSON.stringify(err));
-        this.presentToast('Error while storing file.');
+        this.helperService.showErrorToast(this.helperService.networkError().error);
       });
   }
 

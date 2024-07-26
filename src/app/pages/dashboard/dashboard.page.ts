@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { MenuController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { environment } from '../../../environments/environment';
 import { EventService } from 'src/app/services/event.service';
+import { HelperService } from '../../services/helper.service';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard',
@@ -32,29 +34,33 @@ export class DashboardPage implements OnInit {
     private router: Router,
     private menuCtrl: MenuController,
     private api: ApiService,
-    private eventService: EventService
-  ) {}
+    private eventService: EventService,
+    private helperService: HelperService
+  ) {
 
-  ngOnInit() {
-    
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
+      let evnt = event as NavigationEnd;
+      if(evnt.url == '/tabs/dashboard'){
+        this.onInit();
+      }
+    })
 
-    
   }
 
-  ionViewDidEnter() {
+  ngOnInit() {}
+
+  /* ionViewDidEnter() {
+    this.onInit();
+  } */
+
+
+  onInit(){
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
     this.menuCtrl.enable(true);
     this.searchTerm = '';
     this.carDetails = [];
     this.searchResult = false;
-
-    console.log(this.userInfo);
-
-    //this.appComponent.userInfo = this.userInfo;
-    //this.appComponent.appPages[1].hasPermission = false;
-    
-
     this.getPermissions();
   }
 
@@ -78,8 +84,9 @@ export class DashboardPage implements OnInit {
           this.searchResult = true;
         }
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
-    );
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      });
   }
 
   getItems(val: any) {
@@ -99,7 +106,7 @@ export class DashboardPage implements OnInit {
   }
 
   async getPermissions(){
-    console.log(this.userInfo)
+    console.log("getPermissions", this.userInfo)
 
     let _apiURL: any = 'cwo/user-permissions';
     let data: any = {'user_id': this.userInfo.user_id}
@@ -138,10 +145,11 @@ export class DashboardPage implements OnInit {
           userPermissions: userPermissions,
           isActive: res.subscription_status == 'Inactive' ? false : true
         });
-       
+               
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
-    );
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      });
   }
 
   navigateToPayNow(){
