@@ -92,7 +92,7 @@ export class CarsQueuePage implements OnInit {
       carItem.status_id = 0;
     }); */
 
-    /* if(carItem.payment_status_id == 0){
+    if(carItem.payment_status_id == 0){
       if(carItem.is_free_wash){
         if(carItem.extras.length > 0){
           const prompt = await this.alertCtrl.create({
@@ -116,28 +116,36 @@ export class CarsQueuePage implements OnInit {
         }
         
       } else {
-        const prompt = await this.alertCtrl.create({
-          header: 'Please confirm payment to update status.',
-          buttons: [
-            {
-              text: 'OK',
-              role: 'cancel',
-              cssClass: 'secondary',
-              handler: (data) => {
-                carItem.status_id = 0;
-              },
-            }
-            
-          ],
-          backdropDismiss: false,
-        });
-        await prompt.present();
+        if(carItem.status_id == 3){
+          const prompt = await this.alertCtrl.create({
+            header: 'Please confirm payment to update status.',
+            buttons: [
+              {
+                text: 'OK',
+                role: 'cancel',
+                cssClass: 'secondary',
+                handler: (data) => {
+                  carItem.status_id = 0;
+                },
+              }
+              
+            ],
+            backdropDismiss: false,
+          });
+          await prompt.present();
+        } else {
+          this.changeStatus(carItem);
+        }
+        
       }
       
       
     } else {
+
+      console.log("changeStatus ");
+
       this.changeStatus(carItem);
-    } */
+    }
   }
 
   async changeStatus(carItem: any){
@@ -203,12 +211,7 @@ export class CarsQueuePage implements OnInit {
 
     await this.api.authApiPostData(_url, data, true).then(
       async (res: any) => {
-        this.statuses = res.washAllStatus;
-
-        this.statuses.push({id: 1, name: "Wash In"});
-        this.statuses.push({id: 2, name: "Wash Out"});
-
-        
+        this.statuses = res.washAllStatus;        
       },
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)
@@ -388,6 +391,12 @@ export class CarsQueuePage implements OnInit {
           isDisable = false;
         }
       } else if(car.status_id == 2){
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        }
+      } else if(car.status_id == 3) {
         if(stasusItem.id == 1){
           isDisable = true;
         } else if(stasusItem.id == 2){
