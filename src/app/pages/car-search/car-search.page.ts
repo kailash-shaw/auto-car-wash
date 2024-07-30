@@ -72,6 +72,10 @@ export class CarSearchPage implements OnInit {
       async (res: any) => {
         this.carDetails = await res.carList;
         // this.carsInQueueCount = await res.carsInQueueCount;
+
+        this.carDetails.map((item: any) => {
+          item.previousStatusId = item.status_id
+        })
       },
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)
@@ -83,7 +87,7 @@ export class CarSearchPage implements OnInit {
     console.log(carItem);
 
     setTimeout(() => {
-      carItem.status_id = 0;
+      carItem.status_id = carItem.previousStatusId;
     });
 
     if(carItem.payment_status_id == 0){
@@ -97,7 +101,7 @@ export class CarSearchPage implements OnInit {
                 role: 'cancel',
                 cssClass: 'secondary',
                 handler: (data) => {
-                  carItem.status_id = 0;
+                  carItem.status_id = carItem.previousStatusId;
                 },
               }
               
@@ -110,24 +114,28 @@ export class CarSearchPage implements OnInit {
         }
         
       } else {
-        const prompt = await this.alertCtrl.create({
-          header: 'Please confirm payment to update status.',
-          buttons: [
-            {
-              text: 'OK',
-              role: 'cancel',
-              cssClass: 'secondary',
-              handler: (data) => {
-                carItem.status_id = 0;
-              },
-            }
-            
-          ],
-          backdropDismiss: false,
-        });
-        await prompt.present();
+        if(carItem.status_id == 3){
+          const prompt = await this.alertCtrl.create({
+            header: 'Please confirm payment to update status.',
+            buttons: [
+              {
+                text: 'OK',
+                role: 'cancel',
+                cssClass: 'secondary',
+                handler: (data) => {
+                  carItem.status_id = carItem.previousStatusId;
+                },
+              }
+              
+            ],
+            backdropDismiss: false,
+          });
+          await prompt.present();
+        } else {
+          this.changeStatus(carItem);
+        }
+        
       }
-      
       
     } else {
       this.changeStatus(carItem);
@@ -181,7 +189,9 @@ export class CarSearchPage implements OnInit {
         async (res: any) => {
           this.load();
         },
-        (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+        (err) => {
+          this.helperService.showErrorToast(this.helperService.networkError().error)
+        }
       );
     }
 
@@ -372,5 +382,40 @@ export class CarSearchPage implements OnInit {
       return `${washItem.isd_code}${washItem.co_phone}`
     }
     return null
+  }
+
+  disableStatus(car:any, stasusItem:any){
+    let isDisable:boolean = false;
+
+    if(stasusItem.id == 0){
+      isDisable = true;
+    } else {
+      if(car.status_id == 0){
+        if(stasusItem.id == 1){
+          isDisable = false;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        }
+      } else if(car.status_id == 1){
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = false;
+        }
+      } else if(car.status_id == 2){
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        }
+      } else if(car.status_id == 3) {
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        }
+      }
+    }
+    return isDisable
   }
 }

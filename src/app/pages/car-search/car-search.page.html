@@ -162,10 +162,10 @@
 
       <div style="display: flex; align-items: center; justify-content: flex-end;" *ngIf="car.status_id != 3">
         <div class="change-status-box">
-          <ion-select label="Change Status " label-placement="floating" interface="popover" [(ngModel)]="car.status_id"
+          <ion-select label="Change Status " label-placement="floating" interface="popover" [interfaceOptions]="{ cssClass: 'popover-wide' }" [(ngModel)]="car.status_id"
             (ionChange)="onChangeStatus(car)">
             <ng-container *ngFor="let stasusItem of statuses;">
-              <ion-select-option [value]="stasusItem.id" [disabled]="stasusItem.id == 0">{{stasusItem.name}}</ion-select-option>
+              <ion-select-option [value]="stasusItem.id" [disabled]="disableStatus(car, stasusItem)">{{stasusItem.name}}</ion-select-option>
             </ng-container>
 
           </ion-select>

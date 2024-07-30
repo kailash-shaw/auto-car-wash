@@ -74,10 +74,15 @@ export class CarsQueuePage implements OnInit {
       async (resp: any) => {
 
         let res = JSON.parse(JSON.stringify(resp));
-        res.carsInQueueList = resp.carsInQueueList.filter((item: any) => item.status_id == 0);
+        res.carsInQueueList = resp.carsInQueueList.filter((item: any) => item.status_id != 3);
 
         this.carDetails = res.carsInQueueList;
         this.carsInQueueCount = res.carsInQueueList.length;
+
+        this.carDetails.map((item: any) => {
+          item.previousStatusId = item.status_id
+        })
+
       },
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)
@@ -88,9 +93,9 @@ export class CarsQueuePage implements OnInit {
   async onChangeStatus(carItem: any) {
     console.log(carItem);
 
-    /* setTimeout(() => {
-      carItem.status_id = 0;
-    }); */
+    setTimeout(() => {
+      carItem.status_id = carItem.previousStatusId;
+    });
 
     if(carItem.payment_status_id == 0){
       if(carItem.is_free_wash){
@@ -103,7 +108,7 @@ export class CarsQueuePage implements OnInit {
                 role: 'cancel',
                 cssClass: 'secondary',
                 handler: (data) => {
-                  carItem.status_id = 0;
+                  carItem.status_id = carItem.previousStatusId;
                 },
               }
               
@@ -125,7 +130,7 @@ export class CarsQueuePage implements OnInit {
                 role: 'cancel',
                 cssClass: 'secondary',
                 handler: (data) => {
-                  carItem.status_id = 0;
+                  carItem.status_id = carItem.previousStatusId;
                 },
               }
               
@@ -139,11 +144,7 @@ export class CarsQueuePage implements OnInit {
         
       }
       
-      
     } else {
-
-      console.log("changeStatus ");
-
       this.changeStatus(carItem);
     }
   }
@@ -404,12 +405,6 @@ export class CarsQueuePage implements OnInit {
         }
       }
     }
-
-    
-
-
-
     return isDisable
-
   }
 }
