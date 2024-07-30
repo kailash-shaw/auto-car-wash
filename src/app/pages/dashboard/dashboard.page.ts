@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
-import { MenuController } from '@ionic/angular';
+import { MenuController, Platform, AlertController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { environment } from '../../../environments/environment';
 import { EventService } from 'src/app/services/event.service';
@@ -30,12 +30,17 @@ export class DashboardPage implements OnInit {
   has_NUM_CAR_WASHED:boolean = false;
   has_REVENUE_GENERATED:boolean = false;
 
+  private appVersion: any = '1.4.1';
+  appUpdateNotificationMsg: any = "";
+
   constructor(
     private router: Router,
     private menuCtrl: MenuController,
     private api: ApiService,
     private eventService: EventService,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private platform: Platform,
+    private alertController: AlertController
   ) {
 
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
@@ -145,6 +150,18 @@ export class DashboardPage implements OnInit {
           userPermissions: userPermissions,
           isActive: res.subscription_status == 'Inactive' ? false : true
         });
+
+        let _appVersion;
+
+        if(this.platform.is('android')){
+          _appVersion = res.app_version_android;
+        } else if(this.platform.is('ios')){
+          _appVersion = res.app_version_ios;
+        }
+
+        if(this.appVersion != _appVersion){
+          this.openUpdateAlert(res.version_notification_message)
+        }
                
       },
       (err) => {
@@ -155,5 +172,26 @@ export class DashboardPage implements OnInit {
   navigateToPayNow(){
     let renewLink = `${this.BASE_URL}${this.userInfo.cwo_account_no}`
     window.open(renewLink, '_blank');
+  }
+
+
+  async openUpdateAlert(msg:any){
+    const alert = await this.alertController.create({
+      header: msg,
+      buttons: [
+        {
+          text: 'Update',
+          handler: async (data) => {
+            if(this.platform.is('android')){
+              window.open('https://play.google.com/store/apps/details?id=com.autoclickcarwash.bo', '_blank')
+            }
+          }
+        }
+      ],
+      backdropDismiss: false
+    });
+
+    await alert.present();  
+
   }
 }
