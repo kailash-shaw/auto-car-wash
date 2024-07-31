@@ -37,6 +37,7 @@ export class WashTypePage implements OnInit {
   phone: any;
   is_free_wash:boolean = false;
   driver_email: any;
+  washTypes:any[] = [];
 
   constructor(
     public alertController: AlertController,
@@ -118,10 +119,18 @@ export class WashTypePage implements OnInit {
 
    // let selectedWash = this.washTypeArr.filter(washItem => washItem.selected);
 
+   let washTypes:any[] = [];
+    let selectedWashType = this.searchedArr.filter((item: any) => item.selected);
+
+    selectedWashType.map(washType => {
+      let selectedWashItem = {'id': washType.id, 'name': washType.wash_name, 'price': washType.bodyTypes[0].price};
+      washTypes.push(selectedWashItem);
+    })
+
     let params: any = {
       car_id: this.carDetails.id,
       /* wash_type : JSON.stringify(selectedWash), */
-      wash_type : JSON.stringify(this.washTypeArr.find((item: any) => item.id == this.washTypeId)),
+      wash_type : JSON.stringify(washTypes),
       body_type_id: this.bodyTypeId,
       entry_date: this.entryDate,
       extras: JSON.stringify(this.customServices),
@@ -158,7 +167,7 @@ export class WashTypePage implements OnInit {
 
           this.searchedArr = this.washTypeArr;
 
-          console.log(this.searchedArr);
+          //console.log(this.searchedArr);
         }
       },
       (err) => {
@@ -170,11 +179,11 @@ export class WashTypePage implements OnInit {
 
     console.log("washItem", washItem);
 
-    this.searchedArr.map(washItem => {
+    /* this.searchedArr.map(washItem => {
       washItem.selected = false;
-    })
+    }) */
 
-    washItem.selected = true;
+    washItem.selected =  washItem.selected ? false : true;
     
     this.washTypeId = washItem.id;
     this.bodyTypeId = washItem.bodyTypes[0].body_type_id;
@@ -199,5 +208,15 @@ export class WashTypePage implements OnInit {
 
   cancelCustomService(){
     this.addCustomSerice = false;
+  }
+
+  disableConfirmButton(){
+
+    let selectedWashType = this.searchedArr.filter((item: any) => item.selected);
+    if(selectedWashType.length > 0){
+      return false;
+    }
+
+    return true;
   }
 }

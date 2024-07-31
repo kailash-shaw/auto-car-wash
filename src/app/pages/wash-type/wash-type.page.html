@@ -120,7 +120,7 @@
 <ion-footer>
   <ion-toolbar>
     <div class="submit-cont">
-      <ion-button expand="block" (click)="confirmWash()" [disabled]="!washTypeId">Confirm</ion-button>
+      <ion-button expand="block" (click)="confirmWash()" [disabled]="disableConfirmButton()">Confirm</ion-button>
     </div>
   </ion-toolbar>
 </ion-footer>

@@ -160,7 +160,7 @@ export class DashboardPage implements OnInit {
         }
 
         if(this.appVersion != _appVersion){
-          this.openUpdateAlert(res.version_notification_message)
+          //this.openUpdateAlert(res.version_notification_message)
         }
                
       },
