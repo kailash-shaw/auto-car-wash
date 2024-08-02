@@ -119,6 +119,12 @@ export class CheckoutPage implements OnInit {
       })
     }
 
+    let free_wash_type = this.washDetails.wash_type.find((washItem: any) => washItem.is_free_wash);
+    let free_wash_type_id = null;
+    if(free_wash_type){
+      free_wash_type_id = free_wash_type.id;
+    }
+
     let addwashparams: any = {
       car_id: this.washDetails.car_id,
       /* wash_type_id: this.washDetails.wash_type.id, */
@@ -133,7 +139,7 @@ export class CheckoutPage implements OnInit {
       driver_email: this.washDetails.driver_email,
       cwo_id: this.userInfo.cwo_id,
       wash_types: JSON.stringify(wash_types),
-      free_wash_type_id: this.washDetails.wash_type.find((washItem: any) => washItem.is_free_wash).id
+      free_wash_type_id: free_wash_type_id
     }
 
     console.log("params ", addwashparams)

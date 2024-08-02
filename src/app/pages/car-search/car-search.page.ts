@@ -367,7 +367,7 @@ export class CarSearchPage implements OnInit {
     if(car.payment_status_id == 1){
       return true;
     } else if(car.is_free_wash){
-      if(car.extras.length > 0){
+      if(car.total_amount > 0){
         return false;
       }
 
