@@ -99,17 +99,12 @@
           </ng-container>
           
           
-            <!-- <ng-container *ngIf="car.wash_types.length == 0">
-              <ion-label class="service-label">{{car.wash_name}}</ion-label>
-              <ion-label class="service-label service-price" *ngIf="!car.is_free_wash">R{{car.wash_amount}}</ion-label>
-            </ng-container> -->
-
           <ng-container *ngIf="car.wash_types.length > 0">
               <ng-container *ngFor="let washTypeItem of car.wash_types;">
                 <ion-item style="--background: transparent;">
                   <ion-label class="service-label">{{washTypeItem.wash_name}}</ion-label>
-                  <ion-label class="service-label service-price" *ngIf="!car.is_free_wash">R{{washTypeItem.price}}</ion-label>
-                  <ion-label class="service-label service-price" *ngIf="car.is_free_wash">Free Wash</ion-label>
+                  <ion-label class="service-label service-price" *ngIf="washTypeItem.price > 0">R{{washTypeItem.price}}</ion-label>
+                  <ion-label class="service-label service-price" *ngIf="washTypeItem.price == 0">Free Wash</ion-label>
                 </ion-item>
               </ng-container>
           </ng-container>

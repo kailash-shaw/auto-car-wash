@@ -41,7 +41,20 @@ export class CheckoutPage implements OnInit {
       this.washDetails.ownerDetails = JSON.parse(resp['ownerDetails']);
       this.washDetails.wash_type = JSON.parse(resp['wash_type']);
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
-      this.washDetails.is_free_wash = JSON.parse(resp['is_free_wash']);
+      this.washDetails.is_free_wash =  JSON.parse(resp['is_free_wash']);
+
+      this.washDetails.wash_type.sort((a:any, b:any) => a.price - b.price);
+
+      if(this.washDetails.is_free_wash){
+        this.washDetails.wash_type.map((washType: any, indx:Number) => {
+          if(indx == 0){
+            washType.is_free_wash = true;
+          } else {
+            washType.is_free_wash = false;
+          }
+          
+        })
+      }
 
       console.log("ownerDetails: ", this.washDetails)
 
@@ -66,7 +79,11 @@ export class CheckoutPage implements OnInit {
     let washTypePrice = 0;
 
     this.washDetails.wash_type.map((item: any) => {
-      washTypePrice += item.price
+      if(item.is_free_wash){
+        washTypePrice += 0;
+      } else {
+        washTypePrice += Number(item.price);
+      }
     })
 
     let addOnPrice = 0;
@@ -75,11 +92,7 @@ export class CheckoutPage implements OnInit {
       addOnPrice += Number(item.price);
     })
 
-    if(this.washDetails.is_free_wash){
-      return addOnPrice;
-    } else {
-      return washTypePrice + addOnPrice;
-    }
+    return washTypePrice + addOnPrice;
 
   }
 
@@ -119,7 +132,8 @@ export class CheckoutPage implements OnInit {
       is_free_wash: this.washDetails.is_free_wash,
       driver_email: this.washDetails.driver_email,
       cwo_id: this.userInfo.cwo_id,
-      wash_types: JSON.stringify(wash_types)
+      wash_types: JSON.stringify(wash_types),
+      free_wash_type_id: this.washDetails.wash_type.find((washItem: any) => washItem.is_free_wash).id
     }
 
     console.log("params ", addwashparams)
