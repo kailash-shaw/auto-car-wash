@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { MenuController } from '@ionic/angular';
+import { NavigationEnd, Router } from '@angular/router';
+import { MenuController, Platform, AlertController } from '@ionic/angular';
 import { ApiService } from '../../services/api.service';
 import { environment } from '../../../environments/environment';
 import { EventService } from 'src/app/services/event.service';
+import { HelperService } from '../../services/helper.service';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard',
@@ -28,33 +30,42 @@ export class DashboardPage implements OnInit {
   has_NUM_CAR_WASHED:boolean = false;
   has_REVENUE_GENERATED:boolean = false;
 
+  private appVersion: any = '1.4.1';
+  appUpdateNotificationMsg: any = "";
+
   constructor(
     private router: Router,
     private menuCtrl: MenuController,
     private api: ApiService,
-    private eventService: EventService
-  ) {}
+    private eventService: EventService,
+    private helperService: HelperService,
+    private platform: Platform,
+    private alertController: AlertController
+  ) {
 
-  ngOnInit() {
-    
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
+      let evnt = event as NavigationEnd;
+      if(evnt.url == '/tabs/dashboard'){
+        this.onInit();
+      }
+    })
 
-    
   }
 
-  ionViewDidEnter() {
+  ngOnInit() {}
+
+  /* ionViewDidEnter() {
+    this.onInit();
+  } */
+
+
+  onInit(){
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
     this.menuCtrl.enable(true);
     this.searchTerm = '';
     this.carDetails = [];
     this.searchResult = false;
-
-    console.log(this.userInfo);
-
-    //this.appComponent.userInfo = this.userInfo;
-    //this.appComponent.appPages[1].hasPermission = false;
-    
-
     this.getPermissions();
   }
 
@@ -78,8 +89,9 @@ export class DashboardPage implements OnInit {
           this.searchResult = true;
         }
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
-    );
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      });
   }
 
   getItems(val: any) {
@@ -99,7 +111,7 @@ export class DashboardPage implements OnInit {
   }
 
   async getPermissions(){
-    console.log(this.userInfo)
+    console.log("getPermissions", this.userInfo)
 
     let _apiURL: any = 'cwo/user-permissions';
     let data: any = {'user_id': this.userInfo.user_id}
@@ -136,16 +148,50 @@ export class DashboardPage implements OnInit {
 
         this.eventService.publishData({
           userPermissions: userPermissions,
-          isActive: res.subscription_status == 'Active' ? true : false
+          isActive: res.subscription_status == 'Inactive' ? false : true
         });
-       
+
+        let _appVersion;
+
+        if(this.platform.is('android')){
+          _appVersion = res.app_version_android;
+        } else if(this.platform.is('ios')){
+          _appVersion = res.app_version_ios;
+        }
+
+        if(this.appVersion != _appVersion){
+          this.openUpdateAlert(res.version_notification_message)
+        }
+               
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
-    );
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      });
   }
 
   navigateToPayNow(){
     let renewLink = `${this.BASE_URL}${this.userInfo.cwo_account_no}`
     window.open(renewLink, '_blank');
+  }
+
+
+  async openUpdateAlert(msg:any){
+    const alert = await this.alertController.create({
+      header: msg,
+      buttons: [
+        {
+          text: 'Update',
+          handler: async (data) => {
+            if(this.platform.is('android')){
+              window.open('https://play.google.com/store/apps/details?id=com.autoclickcarwash.bo', '_blank')
+            }
+          }
+        }
+      ],
+      backdropDismiss: false
+    });
+
+    await alert.present();  
+
   }
 }

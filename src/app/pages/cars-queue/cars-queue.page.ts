@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
 import { environment } from '../../../environments/environment';
+import { HelperService } from '../../services/helper.service';
 
 @Component({
   selector: 'app-cars-queue',
@@ -46,7 +47,8 @@ export class CarsQueuePage implements OnInit {
     private api: ApiService,
     public route: ActivatedRoute,
     public alertCtrl: AlertController,
-    public toastCtrl: ToastController
+    public toastCtrl: ToastController,
+    private helperService: HelperService
   ) {}
 
   ngOnInit() {}
@@ -72,12 +74,19 @@ export class CarsQueuePage implements OnInit {
       async (resp: any) => {
 
         let res = JSON.parse(JSON.stringify(resp));
-        res.carsInQueueList = resp.carsInQueueList.filter((item: any) => item.status_id == 0);
+        res.carsInQueueList = resp.carsInQueueList.filter((item: any) => item.status_id != 3);
 
         this.carDetails = res.carsInQueueList;
         this.carsInQueueCount = res.carsInQueueList.length;
+
+        this.carDetails.map((item: any) => {
+          item.previousStatusId = item.status_id
+        })
+
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -85,7 +94,7 @@ export class CarsQueuePage implements OnInit {
     console.log(carItem);
 
     setTimeout(() => {
-      carItem.status_id = 0;
+      carItem.status_id = carItem.previousStatusId;
     });
 
     if(carItem.payment_status_id == 0){
@@ -99,7 +108,7 @@ export class CarsQueuePage implements OnInit {
                 role: 'cancel',
                 cssClass: 'secondary',
                 handler: (data) => {
-                  carItem.status_id = 0;
+                  carItem.status_id = carItem.previousStatusId;
                 },
               }
               
@@ -112,24 +121,28 @@ export class CarsQueuePage implements OnInit {
         }
         
       } else {
-        const prompt = await this.alertCtrl.create({
-          header: 'Please confirm payment to update status.',
-          buttons: [
-            {
-              text: 'OK',
-              role: 'cancel',
-              cssClass: 'secondary',
-              handler: (data) => {
-                carItem.status_id = 0;
-              },
-            }
-            
-          ],
-          backdropDismiss: false,
-        });
-        await prompt.present();
+        if(carItem.status_id == 3){
+          const prompt = await this.alertCtrl.create({
+            header: 'Please confirm payment to update status.',
+            buttons: [
+              {
+                text: 'OK',
+                role: 'cancel',
+                cssClass: 'secondary',
+                handler: (data) => {
+                  carItem.status_id = carItem.previousStatusId;
+                },
+              }
+              
+            ],
+            backdropDismiss: false,
+          });
+          await prompt.present();
+        } else {
+          this.changeStatus(carItem);
+        }
+        
       }
-      
       
     } else {
       this.changeStatus(carItem);
@@ -160,11 +173,15 @@ export class CarsQueuePage implements OnInit {
             async (res: any) => {
               this.load();
             },
-            (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+            (err) => {
+              this.helperService.showErrorToast(this.helperService.networkError().error)
+            }
           );
           
         },
-        (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+        (err) => {
+          this.helperService.showErrorToast(this.helperService.networkError().error)
+        }
       );
 
 
@@ -179,7 +196,9 @@ export class CarsQueuePage implements OnInit {
         async (res: any) => {
           this.load();
         },
-        (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+        (err) => {
+          this.helperService.showErrorToast(this.helperService.networkError().error)
+        }
       );
     }
 
@@ -193,9 +212,11 @@ export class CarsQueuePage implements OnInit {
 
     await this.api.authApiPostData(_url, data, true).then(
       async (res: any) => {
-        this.statuses = res.washAllStatus;
+        this.statuses = res.washAllStatus;        
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -211,7 +232,9 @@ export class CarsQueuePage implements OnInit {
       async (res: any) => {
         await this.getRevenueList();
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -259,7 +282,9 @@ export class CarsQueuePage implements OnInit {
         this.presentToast(res.message)
         await this.getRevenueList();
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -346,5 +371,40 @@ export class CarsQueuePage implements OnInit {
     }
 
     return false
+  }
+
+  disableStatus(car:any, stasusItem:any){
+    let isDisable:boolean = false;
+
+    if(stasusItem.id == 0){
+      isDisable = true;
+    } else {
+      if(car.status_id == 0){
+        if(stasusItem.id == 1){
+          isDisable = false;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        }
+      } else if(car.status_id == 1){
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = false;
+        }
+      } else if(car.status_id == 2){
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        }
+      } else if(car.status_id == 3) {
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        }
+      }
+    }
+    return isDisable
   }
 }

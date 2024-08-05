@@ -3,6 +3,7 @@ import { AlertController } from '@ionic/angular';
 import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { HelperService } from '../../services/helper.service';
 
 @Component({
   selector: 'app-wash-type',
@@ -42,7 +43,8 @@ export class WashTypePage implements OnInit {
     private router: Router,
     private formBuilder: FormBuilder,
     public api: ApiService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private helperService: HelperService
   ) {
     let carInfo: any = this.router.getCurrentNavigation()?.extras;
 
@@ -113,8 +115,12 @@ export class WashTypePage implements OnInit {
   }
 
   async confirmWash() {
+
+   // let selectedWash = this.washTypeArr.filter(washItem => washItem.selected);
+
     let params: any = {
       car_id: this.carDetails.id,
+      /* wash_type : JSON.stringify(selectedWash), */
       wash_type : JSON.stringify(this.washTypeArr.find((item: any) => item.id == this.washTypeId)),
       body_type_id: this.bodyTypeId,
       entry_date: this.entryDate,
@@ -154,6 +160,9 @@ export class WashTypePage implements OnInit {
 
           console.log(this.searchedArr);
         }
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
       });
   }
 

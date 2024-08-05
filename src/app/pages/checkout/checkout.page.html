@@ -77,13 +77,26 @@
 				<ion-label class="service-label service-header">Wash Type</ion-label>
 				<ion-label class="service-label service-price service-header">Price</ion-label>
 			</ion-item>
-			
+
 			<ion-item >
 				<ion-label class="service-label">{{washDetails.wash_type.wash_name}}</ion-label>
 				<ion-label class="service-label service-price" *ngIf="!washDetails.is_free_wash">R{{getWashPrice()}}</ion-label>
 				<ion-label class="service-label service-price" *ngIf="washDetails.is_free_wash">Free Wash</ion-label>
 			</ion-item>
 
+			<!-- <ng-container *ngFor="let washItem of washDetails.wash_type">
+				<ion-item >
+					<ion-label class="service-label">{{washItem.wash_name}}</ion-label>
+					<ion-label class="service-label service-price" *ngIf="!washDetails.is_free_wash">R{{washItem.bodyTypes[0].price}}</ion-label>
+					<ion-label class="service-label service-price" *ngIf="washDetails.is_free_wash">Free Wash</ion-label>
+				</ion-item>
+			</ng-container> -->
+
+			<ion-item lines="full">
+				<ion-label class="service-label service-header">&nbsp;</ion-label>
+				<ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{getWashPrice()}}</ion-label>
+			</ion-item>
+			
 			<ion-item lines="full" *ngIf="washDetails.extras.length > 0">
 				<ion-label class="service-label service-header">Add On</ion-label>
 				<ion-label class="service-label service-price service-header">Price</ion-label>

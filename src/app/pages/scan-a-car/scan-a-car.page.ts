@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
-
+import { HelperService } from '../../services/helper.service';
 import {
   ActionSheetController,
   Platform,
@@ -69,7 +69,8 @@ export class ScanACarPage implements OnInit {
     private toastController: ToastController,
     private plt: Platform,
     private loadingController: LoadingController,
-    private ref: ChangeDetectorRef
+    private ref: ChangeDetectorRef,
+    private helperService: HelperService
   ) {}
 
   ngOnInit() {
@@ -124,7 +125,9 @@ export class ScanACarPage implements OnInit {
       async (res: any) => {
         this.bodyTypeArr = await res.body_types;
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -184,7 +187,9 @@ export class ScanACarPage implements OnInit {
               });
             }
           },
-          (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+          (err) => {
+            this.helperService.showErrorToast(this.helperService.networkError().error)
+          }
         );
 
         if (barcodeData.cancelled) {
@@ -221,7 +226,9 @@ export class ScanACarPage implements OnInit {
           });
         }
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 
@@ -460,7 +467,7 @@ export class ScanACarPage implements OnInit {
                   localStorage.clear();
                   // this.route.navigate(['/login']);
                 } else {
-                  alert('file upload err:=> ' + JSON.stringify(err));
+                  this.helperService.showErrorToast(this.helperService.networkError().error)
                   loading.dismiss();
                 }
               }
@@ -472,7 +479,7 @@ export class ScanACarPage implements OnInit {
                 if (err.status === 401) {
                   alert(err.error.message);
                 } else {
-                  alert('file upload catch:=> ' + JSON.stringify(err));
+                  this.helperService.showErrorToast(this.helperService.networkError().error)
                   loading.dismiss();
                 }
               }

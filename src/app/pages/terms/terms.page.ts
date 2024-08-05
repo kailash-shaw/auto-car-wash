@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ApiService } from '../../services/api.service';
+import { HelperService } from '../../services/helper.service';
 
 @Component({
   selector: 'app-terms',
@@ -12,6 +13,7 @@ export class TermsPage implements OnInit {
 
   constructor(
     private api: ApiService,
+    private helperService: HelperService
   ) { }
 
   ngOnInit() {
@@ -32,7 +34,9 @@ export class TermsPage implements OnInit {
 
 
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 

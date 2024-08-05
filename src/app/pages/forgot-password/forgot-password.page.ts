@@ -7,7 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
-
+import { HelperService } from '../../services/helper.service';
 import { ApiService } from '../../services/api.service';
 
 @Component({
@@ -23,7 +23,8 @@ export class ForgotPasswordPage implements OnInit {
     private router:Router,
     public formBuilder: FormBuilder,
     public api: ApiService,
-    public toastCtrl: ToastController
+    public toastCtrl: ToastController,
+    private helperService: HelperService
   ) { }
 
   ngOnInit() {
@@ -56,7 +57,7 @@ export class ForgotPasswordPage implements OnInit {
         this.presentToast(res.message)
       },
       (err:any) => {
-        this.presentToast(err.message)
+        this.helperService.showErrorToast(this.helperService.networkError().error)
       }
     );
   }

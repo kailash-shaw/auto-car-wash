@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Validators, FormBuilder, FormGroup, FormControl } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 import { ToastController } from '@ionic/angular';
+import { HelperService } from '../../services/helper.service';
 
 @Component({
   selector: 'app-contacts',
@@ -17,7 +18,8 @@ export class ContactsPage implements OnInit {
   constructor(
     private formBuilder: FormBuilder, 
     public api: ApiService, 
-    public toastController: ToastController
+    public toastController: ToastController,
+    private helperService: HelperService
   ) { }
 
   ngOnInit() {
@@ -49,7 +51,9 @@ export class ContactsPage implements OnInit {
         this.submittedForContact = false;
        
       },
-      (err) => alert('ngOnInit:=>' + JSON.stringify(err))
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
     );
   }
 

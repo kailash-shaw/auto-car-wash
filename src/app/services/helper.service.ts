@@ -207,12 +207,18 @@ export class HelperService {
     };
   }
 
+  networkError(){
+    return {
+      error: "Error connecting to the server, try again"
+    }
+  }
+
   /***:- Show the error message -:****/
   async showErrorToast(data: any, colors = 'danger') {
     const toast = await this.toastCtrl.create({
       message: data,
       duration: 4000,
-      position: 'top',
+      position: 'bottom',
       color: colors,
     });
 
