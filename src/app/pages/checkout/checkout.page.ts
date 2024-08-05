@@ -12,6 +12,7 @@ import { HelperService } from '../../services/helper.service';
 export class CheckoutPage implements OnInit {
 
   washDetails: any = {};
+  userInfo: any;
 
   constructor(
     private router: Router,
@@ -27,6 +28,10 @@ export class CheckoutPage implements OnInit {
   }
 
   ngOnInit() {
+
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
+
     this.route.queryParams.subscribe(resp => {
 
       this.washDetails = JSON.parse(JSON.stringify(resp));
@@ -36,7 +41,20 @@ export class CheckoutPage implements OnInit {
       this.washDetails.ownerDetails = JSON.parse(resp['ownerDetails']);
       this.washDetails.wash_type = JSON.parse(resp['wash_type']);
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
-      this.washDetails.is_free_wash = JSON.parse(resp['is_free_wash']);
+      this.washDetails.is_free_wash =  JSON.parse(resp['is_free_wash']);
+
+      this.washDetails.wash_type.sort((a:any, b:any) => a.price - b.price);
+
+      if(this.washDetails.is_free_wash){
+        this.washDetails.wash_type.map((washType: any, indx:Number) => {
+          if(indx == 0){
+            washType.is_free_wash = true;
+          } else {
+            washType.is_free_wash = false;
+          }
+          
+        })
+      }
 
       console.log("ownerDetails: ", this.washDetails)
 
@@ -45,9 +63,9 @@ export class CheckoutPage implements OnInit {
 
   getWashPrice(){
     let body_type_id = this.washDetails.body_type_id;
-    let washType = this.washDetails.wash_type.body_types.find((item: any) => item.body_type_id == body_type_id);
+    //let washType = this.washDetails.wash_type.body_types.find((item: any) => item.body_type_id == body_type_id);
 
-    return washType.price;
+    return 0;
     
     /* this.washDetails.wash_type.map((washItem: any) => {
       washType += washItem.bodyTypes[0].price
@@ -58,20 +76,23 @@ export class CheckoutPage implements OnInit {
 
   getTotalItem(){
 
-    let washTypePrice = Number(this.getWashPrice());
+    let washTypePrice = 0;
+
+    this.washDetails.wash_type.map((item: any) => {
+      if(item.is_free_wash){
+        washTypePrice += 0;
+      } else {
+        washTypePrice += Number(item.price);
+      }
+    })
+
     let addOnPrice = 0;
 
     this.washDetails.extras.map((item:any) => {
       addOnPrice += Number(item.price);
     })
 
-    if(this.washDetails.is_free_wash){
-      return addOnPrice;
-    } else {
-      return washTypePrice + addOnPrice;
-    }
-
-    
+    return washTypePrice + addOnPrice;
 
   }
 
@@ -91,9 +112,22 @@ export class CheckoutPage implements OnInit {
       })
     }
 
+    let wash_types: any[]=[];
+    if(this.washDetails.wash_type && this.washDetails.wash_type.length > 0){
+      this.washDetails.wash_type.map((item: any) => {
+        wash_types.push({"wash_type_id": item.id})
+      })
+    }
+
+    let free_wash_type = this.washDetails.wash_type.find((washItem: any) => washItem.is_free_wash);
+    let free_wash_type_id = null;
+    if(free_wash_type){
+      free_wash_type_id = free_wash_type.id;
+    }
+
     let addwashparams: any = {
       car_id: this.washDetails.car_id,
-      wash_type_id: this.washDetails.wash_type.id,
+      /* wash_type_id: this.washDetails.wash_type.id, */
       body_type_id: this.washDetails.carDetails.body_type_id,
       entry_date: this.washDetails.entry_date,
       extras: JSON.stringify(extras),
@@ -102,7 +136,10 @@ export class CheckoutPage implements OnInit {
       driver_isd_code: this.washDetails.isd_code,
       driver_phone: this.washDetails.phone,
       is_free_wash: this.washDetails.is_free_wash,
-      driver_email: this.washDetails.driver_email
+      driver_email: this.washDetails.driver_email,
+      cwo_id: this.userInfo.cwo_id,
+      wash_types: JSON.stringify(wash_types),
+      free_wash_type_id: free_wash_type_id
     }
 
     console.log("params ", addwashparams)

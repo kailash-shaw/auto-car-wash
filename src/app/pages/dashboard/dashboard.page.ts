@@ -30,7 +30,7 @@ export class DashboardPage implements OnInit {
   has_NUM_CAR_WASHED:boolean = false;
   has_REVENUE_GENERATED:boolean = false;
 
-  private appVersion: any = '1.4.1';
+  private appVersion: any = '1.4.2';
   appUpdateNotificationMsg: any = "";
 
   constructor(
@@ -111,13 +111,15 @@ export class DashboardPage implements OnInit {
   }
 
   async getPermissions(){
-    console.log("getPermissions", this.userInfo)
+    
 
     let _apiURL: any = 'cwo/user-permissions';
     let data: any = {'user_id': this.userInfo.user_id}
 
     await this.api.authApiPostData(_apiURL, data, true).then(
       async (res: any) => {
+
+        console.log("getPermissions", res)
 
         this.dashBoardData = res;
 
