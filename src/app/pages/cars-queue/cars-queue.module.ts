@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { CarsQueuePageRoutingModule } from './cars-queue-routing.module';
 
 import { CarsQueuePage } from './cars-queue.page';
+import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { CarsQueuePage } from './cars-queue.page';
     IonicModule,
     CarsQueuePageRoutingModule
   ],
-  declarations: [CarsQueuePage]
+  declarations: [CarsQueuePage],
+  providers: [InAppBrowser]
 })
 export class CarsQueuePageModule {}

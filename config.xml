@@ -53,6 +53,15 @@
         <hook src="./hooks/permission.js" type="after_prepare" />
     </platform>
     <platform name="ios">
+
+        <edit-config file="*-Info.plist" mode="merge" target="NSCameraUsageDescription">
+            <string>need camera access to take pictures for profile image</string>
+            <string>To scan South African Car Licence Disc for car registation number, make, model etc. for quickly retrive data for calculating price of selected car wash, loyalty points etc. </string>
+        </edit-config>
+        <edit-config file="*-Info.plist" mode="merge" target="NSPhotoLibraryUsageDescription">
+            <string>need photo library access to get pictures from there for profile image</string>
+        </edit-config>
+
         <allow-intent href="itms:*" />
         <allow-intent href="itms-apps:*" />
         <icon height="57" src="resources/ios/icon/icon.png" width="57" />

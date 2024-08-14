@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { CarWashedDetailsPageRoutingModule } from './car-washed-details-routing.module';
 
 import { CarWashedDetailsPage } from './car-washed-details.page';
+import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { CarWashedDetailsPage } from './car-washed-details.page';
     IonicModule,
     CarWashedDetailsPageRoutingModule
   ],
-  declarations: [CarWashedDetailsPage]
+  declarations: [CarWashedDetailsPage],
+  providers: [InAppBrowser]
 })
 export class CarWashedDetailsPageModule {}

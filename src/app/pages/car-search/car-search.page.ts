@@ -1,9 +1,13 @@
 import { Component, OnInit, ViewChild, ViewChildren, QueryList } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
-import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
+import { AlertController, ToastController, IonSelect, Platform  } from '@ionic/angular';
 import { environment } from '../../../environments/environment';
 import { HelperService } from '../../services/helper.service';
+import {
+  InAppBrowser,
+  InAppBrowserOptions,
+} from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 @Component({
   selector: 'app-car-search',
@@ -39,7 +43,9 @@ export class CarSearchPage implements OnInit {
     public route: ActivatedRoute,
     public alertCtrl: AlertController,
     public toastCtrl: ToastController,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private iab: InAppBrowser,
+    private platform:Platform
   ) {}
 
   ngOnInit() {
@@ -360,7 +366,13 @@ export class CarSearchPage implements OnInit {
 
   printWash(washItem: any){
     let printPageLink = `${this.BASE_URL}${washItem.id}`;
-    window.open(printPageLink, '_blank');
+
+    if(this.platform.is('ios')){
+      this.iab.create(printPageLink, '_system')
+    } else {
+      window.open(printPageLink, '_blank');
+    }
+
   }
 
   disabledPayment(car: any){

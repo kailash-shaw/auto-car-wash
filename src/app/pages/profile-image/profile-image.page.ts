@@ -510,4 +510,49 @@ export class ProfileImagePage implements OnInit {
   openisdCodeSelect(){
     this.isdcodes.open();
   }
+
+  async openDeleteAlert(){
+    const prompt = await this.alertCtrl.create({
+      header: 'Are you sure, you want to delete this account!',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (data) => {},
+        },
+        {
+          text: 'OK',
+          role: 'confirm',
+          cssClass: 'secondary',
+          handler: (data) => {
+            this.deleteAccount();
+          },
+        }
+
+        
+        
+      ],
+    });
+    await prompt.present();
+  }
+
+  async deleteAccount(){
+    let apiUrl= 'cwo/delete';
+    let values = {'user_id': this.userInfo.user_id};
+
+    await this.api.authApiPostFile(apiUrl, values, true).then(
+      async (res: any) => {
+        if (res.success) {
+          localStorage.clear();
+          this.route.navigate(['/login']);
+        }
+
+        this.helperService.showErrorToast(res.message, 'dark')
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
+  }
 }
