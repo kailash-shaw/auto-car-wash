@@ -6,6 +6,10 @@ import { environment } from '../../../environments/environment';
 import { EventService } from 'src/app/services/event.service';
 import { HelperService } from '../../services/helper.service';
 import { filter } from 'rxjs';
+import {
+  InAppBrowser,
+  InAppBrowserOptions,
+} from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 @Component({
   selector: 'app-dashboard',
@@ -40,7 +44,8 @@ export class DashboardPage implements OnInit {
     private eventService: EventService,
     private helperService: HelperService,
     private platform: Platform,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private iab: InAppBrowser,
   ) {
 
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
@@ -173,7 +178,11 @@ export class DashboardPage implements OnInit {
 
   navigateToPayNow(){
     let renewLink = `${this.BASE_URL}${this.userInfo.cwo_account_no}`
-    window.open(renewLink, '_blank');
+    if(this.platform.is('ios')){
+      this.iab.create(renewLink, '_system')
+    } else {
+      window.open(renewLink, '_blank');
+    }
   }
 
 

@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { CarSearchPageRoutingModule } from './car-search-routing.module';
 
 import { CarSearchPage } from './car-search.page';
+import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { CarSearchPage } from './car-search.page';
     IonicModule,
     CarSearchPageRoutingModule
   ],
-  declarations: [CarSearchPage]
+  declarations: [CarSearchPage],
+  providers: [InAppBrowser]
 })
 export class CarSearchPageModule {}

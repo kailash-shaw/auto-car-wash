@@ -3,6 +3,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { environment } from '../../../environments/environment';
 import { HelperService } from '../../services/helper.service';
+import {
+  InAppBrowser,
+  InAppBrowserOptions,
+} from '@awesome-cordova-plugins/in-app-browser/ngx';
+import { Platform } from '@ionic/angular';
 
 @Component({
   selector: 'app-car-washed-details',
@@ -22,7 +27,9 @@ export class CarWashedDetailsPage implements OnInit {
     private router: Router,
     private api: ApiService,
     public route: ActivatedRoute,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private iab: InAppBrowser,
+    private platform:Platform
   ) {}
 
   ngOnInit() {}
@@ -81,6 +88,10 @@ export class CarWashedDetailsPage implements OnInit {
 
   printWash(washItem: any){
     let printPageLink = `${this.BASE_URL}${washItem.id}`;
-    window.open(printPageLink, '_blank');
+    if(this.platform.is('ios')){
+      this.iab.create(printPageLink, '_system')
+    } else {
+      window.open(printPageLink, '_blank');
+    }
   }
 }

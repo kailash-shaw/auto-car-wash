@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { MenuController } from '@ionic/angular';
+import { MenuController, Platform } from '@ionic/angular';
 import {
   InAppBrowser,
   InAppBrowserOptions,
@@ -39,7 +39,8 @@ export class LoginPage implements OnInit {
     private menuCtrl: MenuController,
     public api: ApiService,
     private helperService: HelperService,
-    public formBuilder: FormBuilder
+    public formBuilder: FormBuilder,
+    private platform:Platform
   ) {}
 
   apiUrl = 'cwo/login';
@@ -158,6 +159,12 @@ export class LoginPage implements OnInit {
   }
 
   openExternalWebpage(){
-    window.open(this.BASE_URL, '_blank');
+
+    if(this.platform.is('ios')){
+      this.iab.create(this.BASE_URL, '_system')
+    } else {
+      window.open(this.BASE_URL, '_blank');
+    }
+    
   }
 }

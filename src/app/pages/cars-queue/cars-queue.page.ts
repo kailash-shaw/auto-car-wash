@@ -4,6 +4,11 @@ import { ApiService } from '../../services/api.service';
 import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
 import { environment } from '../../../environments/environment';
 import { HelperService } from '../../services/helper.service';
+import {
+  InAppBrowser,
+  InAppBrowserOptions,
+} from '@awesome-cordova-plugins/in-app-browser/ngx';
+import { Platform } from '@ionic/angular';
 
 @Component({
   selector: 'app-cars-queue',
@@ -48,7 +53,9 @@ export class CarsQueuePage implements OnInit {
     public route: ActivatedRoute,
     public alertCtrl: AlertController,
     public toastCtrl: ToastController,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private iab: InAppBrowser,
+    private platform:Platform
   ) {}
 
   ngOnInit() {}
@@ -356,7 +363,11 @@ export class CarsQueuePage implements OnInit {
 
   printWash(washItem: any){
     let printPageLink = `${this.BASE_URL}${washItem.id}`;
-    window.open(printPageLink, '_blank');
+    if(this.platform.is('ios')){
+      this.iab.create(printPageLink, '_system')
+    } else {
+      window.open(printPageLink, '_blank');
+    }
   }
 
   disabledPayment(car: any){
