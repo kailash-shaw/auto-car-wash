@@ -42,6 +42,7 @@ export class CheckoutPage implements OnInit {
       this.washDetails.wash_type = JSON.parse(resp['wash_type']);
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
       this.washDetails.is_free_wash =  JSON.parse(resp['is_free_wash']);
+      this.washDetails.image =  JSON.parse(resp['image']);
 
       this.washDetails.wash_type.sort((a:any, b:any) => a.price - b.price);
 
@@ -139,7 +140,8 @@ export class CheckoutPage implements OnInit {
       driver_email: this.washDetails.driver_email,
       cwo_id: this.userInfo.cwo_id,
       wash_types: JSON.stringify(wash_types),
-      free_wash_type_id: free_wash_type_id
+      free_wash_type_id: free_wash_type_id,
+      image: this.washDetails.carDetails.image
     }
 
     console.log("params ", addwashparams)

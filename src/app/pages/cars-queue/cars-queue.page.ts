@@ -1,14 +1,15 @@
 import { Component, OnInit, ViewChild, ViewChildren, QueryList } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
-import { AlertController, ToastController, IonSelect  } from '@ionic/angular';
+import { AlertController, ToastController, IonSelect, Platform, ModalController  } from '@ionic/angular';
 import { environment } from '../../../environments/environment';
 import { HelperService } from '../../services/helper.service';
 import {
   InAppBrowser,
   InAppBrowserOptions,
 } from '@awesome-cordova-plugins/in-app-browser/ngx';
-import { Platform } from '@ionic/angular';
+
+import { ImageViewerModalComponent } from 'src/app/shared/components/image-viewer-modal/image-viewer-modal.component';
 
 @Component({
   selector: 'app-cars-queue',
@@ -23,7 +24,7 @@ export class CarsQueuePage implements OnInit {
   url: any = 'cwo/cars-in-queue';
 
   carsInQueueCount: any = 0;
-  isByCash:boolean = true;
+  paymentMode: any = 'cash';
 
   statuses: any[] = [
     /* {id: 0, name: "In-Queue"},
@@ -55,7 +56,8 @@ export class CarsQueuePage implements OnInit {
     public toastCtrl: ToastController,
     private helperService: HelperService,
     private iab: InAppBrowser,
-    private platform:Platform
+    private platform:Platform,
+    private modalCtrl: ModalController
   ) {}
 
   ngOnInit() {}
@@ -81,7 +83,7 @@ export class CarsQueuePage implements OnInit {
       async (resp: any) => {
 
         let res = JSON.parse(JSON.stringify(resp));
-        res.carsInQueueList = resp.carsInQueueList.filter((item: any) => item.status_id != 3);
+        res.carsInQueueList = resp.carsInQueueList;
 
         this.carDetails = res.carsInQueueList;
         this.carsInQueueCount = res.carsInQueueList.length;
@@ -98,7 +100,7 @@ export class CarsQueuePage implements OnInit {
   }
 
   async onChangeStatus(carItem: any) {
-    console.log(carItem);
+    //console.log(carItem);
 
     setTimeout(() => {
       carItem.status_id = carItem.previousStatusId;
@@ -108,14 +110,15 @@ export class CarsQueuePage implements OnInit {
       if(carItem.is_free_wash){
         if(carItem.extras.length > 0){
           const prompt = await this.alertCtrl.create({
-            header: 'Please confirm payment to update status.',
+            header: 'Remember to confirm payment if you haven’t.',
             buttons: [
               {
                 text: 'OK',
-                role: 'cancel',
+                role: 'confirm',
                 cssClass: 'secondary',
                 handler: (data) => {
-                  carItem.status_id = carItem.previousStatusId;
+                  carItem.status_id = 3;
+                  this.changeStatus(carItem);
                 },
               }
               
@@ -130,14 +133,15 @@ export class CarsQueuePage implements OnInit {
       } else {
         if(carItem.status_id == 3){
           const prompt = await this.alertCtrl.create({
-            header: 'Please confirm payment to update status.',
+            header: 'Remember to confirm payment if you haven’t.',
             buttons: [
               {
                 text: 'OK',
-                role: 'cancel',
+                role: 'confirm',
                 cssClass: 'secondary',
                 handler: (data) => {
-                  carItem.status_id = carItem.previousStatusId;
+                  carItem.status_id = 3;
+                  this.changeStatus(carItem);
                 },
               }
               
@@ -232,7 +236,7 @@ export class CarsQueuePage implements OnInit {
     let data = {
       'wash_id': washId,
       'payment_status': 1,
-      'payment_mode': this.isByCash ? 'cash ' : 'card'
+      'payment_mode': this.paymentMode
     }
 
     await this.api.authApiPostData(_url, data, true).then(
@@ -395,17 +399,23 @@ export class CarsQueuePage implements OnInit {
           isDisable = false;
         } else if(stasusItem.id == 2){
           isDisable = true;
+        } else if(stasusItem.id == 5){
+          isDisable = true;
         }
       } else if(car.status_id == 1){
         if(stasusItem.id == 1){
           isDisable = true;
         } else if(stasusItem.id == 2){
           isDisable = false;
+        } else if(stasusItem.id == 5){
+          isDisable = true;
         }
       } else if(car.status_id == 2){
         if(stasusItem.id == 1){
           isDisable = true;
         } else if(stasusItem.id == 2){
+          isDisable = true;
+        } else if(stasusItem.id == 5){
           isDisable = true;
         }
       } else if(car.status_id == 3) {
@@ -413,9 +423,31 @@ export class CarsQueuePage implements OnInit {
           isDisable = true;
         } else if(stasusItem.id == 2){
           isDisable = true;
+        } else if(stasusItem.id == 5){
+          isDisable = false;
+        }
+      } else if(car.status_id == 5) {
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        } else if(stasusItem.id == 3){
+          isDisable = true;
         }
       }
     }
     return isDisable
+  }
+
+  async openModalCtrl(car:any){
+    const imageModal = await this.modalCtrl.create({
+      component: ImageViewerModalComponent,
+      componentProps: {
+        car_registration_no: car.car_registration_no,
+        image: car.image
+      }
+    })
+
+    await imageModal.present();
   }
 }
