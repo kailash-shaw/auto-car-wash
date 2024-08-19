@@ -414,7 +414,7 @@ export class ManualEntryPage implements OnInit {
                   //alert('Your profile has been updated successful.');
                   // await this.getUserDetails();
 
-                  alert(JSON.stringify(res));
+                  /* alert(JSON.stringify(res)); */
                   
                   this.uploadedImageUrl = res.car_details.image;
                   this.presentToast('Picture has been uploaded successfully.');
@@ -474,7 +474,7 @@ export class ManualEntryPage implements OnInit {
       await this.api.authApiPostFile(this.fileUploadUrl, values, true).then(
         async (res: any) => {
           if (res.success) {
-            alert(JSON.stringify(res));
+            /* alert(JSON.stringify(res)); */
             this.uploadedImageUrl = res.car_details.image;
             this.presentToast('Picture has been uploaded successfully.');
 
