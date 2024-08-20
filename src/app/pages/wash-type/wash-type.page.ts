@@ -48,9 +48,9 @@ export class WashTypePage implements OnInit {
     private route: ActivatedRoute,
     private helperService: HelperService
   ) {
-    let carInfo: any = this.router.getCurrentNavigation()?.extras;
+    /* let carInfo: any = this.router.getCurrentNavigation()?.extras;
 
-    /* this.carDetails = carInfo.state.carDetails;
+    this.carDetails = carInfo.state.carDetails;
     this.ownerDetails = carInfo.state.ownerDetails;
     this.cleaners = carInfo.state.cleaners; */
 
@@ -77,7 +77,6 @@ export class WashTypePage implements OnInit {
       this.driver_email = carInfo['driver_email'];
       this.image = carInfo['image'];
       
-      console.log("carDetails: ", this.carDetails)
       this.getWashType();
     })
 
@@ -157,7 +156,8 @@ export class WashTypePage implements OnInit {
     await this.api
       .authApiPostData('cwo/wash-category', params, true)
       .then(async (res: any) => {
-        if (res.success == true || res.success == 'true') {
+
+        if (res.success) {
 
           this.washTypeArr = res.washCategories;
           this.washTypeArr.map((item) => {

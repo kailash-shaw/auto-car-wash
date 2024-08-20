@@ -52,6 +52,10 @@
           <ion-button fill="clear" shape="round" (click)="printWash(car)">
             <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon>
           </ion-button>
+
+          <ion-button fill="clear" shape="round" (click)="openModalCtrl(car)" *ngIf="car.image">
+            <ion-icon slot="icon-only" name="image-outline" style="color: #1c9cea;"></ion-icon>
+          </ion-button>
         </div>
       </div>
       <div class="details-item-cont">
@@ -183,7 +187,7 @@
       </div>
 
 
-      <div style="display: flex; align-items: center; justify-content: flex-end;" *ngIf="car.status_id != 3">
+      <div style="display: flex; align-items: center; justify-content: flex-end;">
         <div class="change-status-box">
           <ion-select label="Change Status " label-placement="floating" interface="popover" [interfaceOptions]="{ cssClass: 'popover-wide' }" [(ngModel)]="car.status_id"
             (ionChange)="onChangeStatus(car)">
@@ -207,9 +211,10 @@
         </div>
       </div>
 
-      <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="isByCash" (ionChange)="confirmPayment(car.id)">
-        <ion-select-option [value]="true" >By Cash</ion-select-option>
-        <ion-select-option [value]="false" >By Card</ion-select-option>
+      <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="paymentMode" (ionChange)="confirmPayment(car.id)">
+        <ion-select-option [value]="'cash'" >Cash</ion-select-option>
+        <ion-select-option [value]="'card'" >Card/Swipe</ion-select-option>
+        <ion-select-option [value]="'contract'" >Contract/EFT</ion-select-option>
       </ion-select>
     </div>
 

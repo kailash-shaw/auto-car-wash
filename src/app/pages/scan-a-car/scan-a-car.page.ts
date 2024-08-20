@@ -421,6 +421,7 @@ export class ScanACarPage implements OnInit {
             .then(
               async (res: any) => {
                 loading.dismiss();
+
                 if (res.success) {
                   let car_registration_no = await res.car_registration_no;
                   let car_id = await res.car_id;
@@ -433,6 +434,7 @@ export class ScanACarPage implements OnInit {
                     body_type_id: values.btype,
                     make: values.make,
                     keytag: values.keytag,
+                    image: res.image
                   }
         
                   this.router.navigate(['/tabs/driver-details'], {queryParams: params});
@@ -463,7 +465,7 @@ export class ScanACarPage implements OnInit {
               (err) => {
                 console.log('err', err);
                 if (err.status === 401) {
-                  alert(err.error.message);
+                  this.presentToast('File upload failed.');
                   localStorage.clear();
                   // this.route.navigate(['/login']);
                 } else {
@@ -477,7 +479,7 @@ export class ScanACarPage implements OnInit {
                 loading.dismiss();
                 console.log('err', err);
                 if (err.status === 401) {
-                  alert(err.error.message);
+                  this.presentToast('File upload failed.');
                 } else {
                   this.helperService.showErrorToast(this.helperService.networkError().error)
                   loading.dismiss();
@@ -542,6 +544,7 @@ export class ScanACarPage implements OnInit {
       await this.api
         .authApiPostData('car/scan', data, true)
         .then(async (res: any) => {
+
           let car_registration_no = await res.car_registration_no;
           let car_id = await res.car_id;
 
@@ -552,6 +555,7 @@ export class ScanACarPage implements OnInit {
             body_type_id: values.btype,
             make: values.make,
             keytag: values.keytag,
+            image: res.image
           }
 
           this.router.navigate(['/tabs/driver-details'], {queryParams: params});

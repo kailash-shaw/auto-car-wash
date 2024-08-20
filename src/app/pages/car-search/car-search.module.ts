@@ -9,12 +9,15 @@ import { CarSearchPageRoutingModule } from './car-search-routing.module';
 import { CarSearchPage } from './car-search.page';
 import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
+import { SharedModule } from 'src/app/shared/shared.module';
+
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    CarSearchPageRoutingModule
+    CarSearchPageRoutingModule,
+    SharedModule
   ],
   declarations: [CarSearchPage],
   providers: [InAppBrowser]
