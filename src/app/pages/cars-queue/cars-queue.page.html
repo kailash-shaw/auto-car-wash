@@ -17,13 +17,17 @@
     <div class="details-box" *ngFor="let car of carDetails; let i = index">
       <div class="box-title">
         <div>{{ car.co_fname }} {{ car.co_lname }}</div>
-        <div class="icon-cont" *ngIf="getCall(car)">
-          <a href="tel:{{ getCall(car) }}">
-            <ion-button fill="clear" shape="round">
-              <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon>
 
-            </ion-button>
-          </a>
+        <div class="icon-cont">
+          <ng-container *ngIf="getCall(car)">
+            <a href="tel:{{ getCall(car) }}">
+              <ion-button fill="clear" shape="round">
+                <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon>
+
+              </ion-button>
+            </a>
+          </ng-container>
+          
           <ion-button fill="clear" shape="round" (click)="printWash(car)">
             <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon>
           </ion-button>
@@ -31,8 +35,8 @@
           <ion-button fill="clear" shape="round" (click)="openModalCtrl(car)" *ngIf="car.image">
             <ion-icon slot="icon-only" name="image-outline" style="color: #1c9cea;"></ion-icon>
           </ion-button>
-
         </div>
+
       </div>
       <div class="details-item-cont">
         <div class="details-item">

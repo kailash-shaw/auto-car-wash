@@ -52,7 +52,9 @@ export class RevenueGeneratedPage implements OnInit {
         let todayRevenueInCash = this.revenueData.todayRevenueInCash;
         /* todayRevenueInCash = todayRevenueInCash.replace('R', ''); */
 
-        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard);
+        let todayRevenueInContract = this.revenueData.todayRevenueInContract;
+
+        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard) + Number(todayRevenueInContract);
 
         let monthToDateRevenueInCard = this.revenueData.monthToDateRevenueInCard;
         /* monthToDateRevenueInCard = monthToDateRevenueInCard.replace('R', ''); */
@@ -60,7 +62,9 @@ export class RevenueGeneratedPage implements OnInit {
         let monthToDateRevenueInCash = this.revenueData.monthToDateRevenueInCash;
         /* monthToDateRevenueInCash = monthToDateRevenueInCash.replace('R', ''); */
 
-        this.revenueData.totalMonthToDateRevenue = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard);
+        let monthToDateRevenueInContract = this.revenueData.monthToDateRevenueInContract;
+
+        this.revenueData.totalMonthToDateRevenue = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard) + Number(monthToDateRevenueInContract);
 
         let yearToDateRevenueInCard = this.revenueData.yearToDateRevenueInCard;
         /* yearToDateRevenueInCard = yearToDateRevenueInCard.replace('R', ''); */
@@ -68,7 +72,9 @@ export class RevenueGeneratedPage implements OnInit {
         let yearToDateRevenueInCash = this.revenueData.yearToDateRevenueInCash
         /* yearToDateRevenueInCash = yearToDateRevenueInCash.replace('R', ''); */
 
-        this.revenueData.totalYearToDateRevenue = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash);
+        let yearToDateRevenueInContract = this.revenueData.yearToDateRevenueInContract;
+
+        this.revenueData.totalYearToDateRevenue = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash) + Number(yearToDateRevenueInContract);
                 
       },
       (err) => {

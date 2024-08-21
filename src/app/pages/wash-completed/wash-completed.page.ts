@@ -1,0 +1,451 @@
+import { Component, OnInit, ViewChild, ViewChildren, QueryList } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ApiService } from '../../services/api.service';
+import { AlertController, ToastController, IonSelect, Platform, ModalController  } from '@ionic/angular';
+import { environment } from '../../../environments/environment';
+import { HelperService } from '../../services/helper.service';
+import {
+  InAppBrowser,
+  InAppBrowserOptions,
+} from '@awesome-cordova-plugins/in-app-browser/ngx';
+
+import { ImageViewerModalComponent } from 'src/app/shared/components/image-viewer-modal/image-viewer-modal.component';
+
+@Component({
+  selector: 'app-wash-completed',
+  templateUrl: './wash-completed.page.html',
+  styleUrls: ['./wash-completed.page.scss'],
+})
+export class WashCompletedPage implements OnInit {
+
+  carDetails: any = [];
+  userInfo: any;
+
+  urlTypeName: any;
+  url: any = 'cwo/cars-completed';
+
+  carsCompletedCount: any = 0;
+  paymentMode: any = 'cash';
+
+  statuses: any[] = [];
+
+  alertInputs = [
+    {
+      placeholder: 'Enter 4 digit code',
+      attributes: {
+        maxlength: 4,
+      }
+    }
+  ]
+
+  /* @ViewChild('taptoconfirm', { static: false }) taptoconfirm: IonSelect; */
+
+  @ViewChildren('taptoconfirm') taptoconfirm: QueryList<IonSelect>;
+
+  private BASE_URL = environment.printurl;
+
+  constructor(
+    private router: Router,
+    private api: ApiService,
+    public route: ActivatedRoute,
+    public alertCtrl: AlertController,
+    public toastCtrl: ToastController,
+    private helperService: HelperService,
+    private iab: InAppBrowser,
+    private platform:Platform,
+    private modalCtrl: ModalController
+  ) { }
+
+  ngOnInit() {
+  }
+
+  ionViewDidEnter(){
+    this.getAllWashStatuses();
+    this.load();
+  }
+
+  async load() {
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
+
+    /***:- Load Jobs Data -:***/
+    await this.getRevenueList();
+  }
+
+  async getRevenueList() {
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+    };
+    await this.api.authApiPostData(`${this.url}`, data, true).then(
+      async (resp: any) => {
+
+        let res = JSON.parse(JSON.stringify(resp));
+        res.carsCompleted = resp.carsCompleted;
+
+        this.carDetails = res.carsCompleted;
+        this.carsCompletedCount = res.carsCompletedCount;
+
+        this.carDetails.map((item: any) => {
+          item.previousStatusId = item.status_id
+        })
+
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
+  }
+
+  async onChangeStatus(carItem: any) {
+    //console.log(carItem);
+
+    setTimeout(() => {
+      carItem.status_id = carItem.previousStatusId;
+    });
+
+    if(carItem.payment_status_id == 0){
+      if(carItem.is_free_wash){
+        if(carItem.extras.length > 0){
+          const prompt = await this.alertCtrl.create({
+            header: 'Remember to confirm payment if you haven’t.',
+            buttons: [
+              {
+                text: 'OK',
+                role: 'confirm',
+                cssClass: 'secondary',
+                handler: (data) => {
+                  carItem.status_id = 3;
+                  this.changeStatus(carItem);
+                },
+              }
+              
+            ],
+            backdropDismiss: false,
+          });
+          await prompt.present();
+        } else {
+          this.changeStatus(carItem);
+        }
+        
+      } else {
+        if(carItem.status_id == 3){
+          const prompt = await this.alertCtrl.create({
+            header: 'Remember to confirm payment if you haven’t.',
+            buttons: [
+              {
+                text: 'OK',
+                role: 'confirm',
+                cssClass: 'secondary',
+                handler: (data) => {
+                  carItem.status_id = 3;
+                  this.changeStatus(carItem);
+                },
+              }
+              
+            ],
+            backdropDismiss: false,
+          });
+          await prompt.present();
+        } else {
+          this.changeStatus(carItem);
+        }
+        
+      }
+      
+    } else {
+      this.changeStatus(carItem);
+    }
+  }
+
+  async changeStatus(carItem: any){
+
+    if(carItem.is_free_wash && carItem.extras.length == 0){
+
+      let _url = 'payment-status/change';
+      let data = {
+        'wash_id': carItem.id,
+        'payment_status': 1,
+        'payment_mode': 'cash '
+      }
+
+      await this.api.authApiPostData(_url, data, true).then(
+        async (res: any) => {
+
+          let _url = 'wash-status/change';
+          let data = {
+            wash_id: carItem.id,
+            status: 3,
+          }
+
+          await this.api.authApiPostData(_url, data, true).then(
+            async (res: any) => {
+              this.load();
+            },
+            (err) => {
+              this.helperService.showErrorToast(this.helperService.networkError().error)
+            }
+          );
+          
+        },
+        (err) => {
+          this.helperService.showErrorToast(this.helperService.networkError().error)
+        }
+      );
+
+
+    } else {
+      let _url = 'wash-status/change';
+      let data = {
+        wash_id: carItem.id,
+        status: carItem.status_id,
+      }
+
+      await this.api.authApiPostData(_url, data, true).then(
+        async (res: any) => {
+          this.load();
+        },
+        (err) => {
+          this.helperService.showErrorToast(this.helperService.networkError().error)
+        }
+      );
+    }
+
+    
+  }
+
+  async getAllWashStatuses(){
+
+    let _url = 'carwash-all-status';
+    let data = {}
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        this.statuses = res.washAllStatus;        
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
+  }
+
+  async confirmPayment(washId: any){
+    let _url = 'payment-status/change';
+    let data = {
+      'wash_id': washId,
+      'payment_status': 1,
+      'payment_mode': this.paymentMode
+    }
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        await this.getRevenueList();
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
+  }
+
+  async cancelWash(wash: any){
+    const prompt = await this.alertCtrl.create({
+      header: 'Are you sure want to cancel this wash?',
+      buttons: [
+        {
+          text: 'No',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (data) => {},
+        },
+        {
+          text: 'Yes',
+          handler: async (data) => {
+
+            if(data[0].length == 4){
+              await this.confirmCanelWash(wash, data[0]);
+            } else {
+              this.presentToast('Please add 4 digit code')
+            }            
+
+          }
+        },
+      ],
+
+      inputs: this.alertInputs,
+      backdropDismiss: false,
+    });
+    await prompt.present();
+  }
+
+  async confirmCanelWash(wash: any, code: any){
+
+    let _url = 'wash-status/cancel';
+    let data = {
+      wash_id: wash.id,
+      cwo_id: this.userInfo.cwo_id,
+      code : code
+    }
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        this.presentToast(res.message)
+        await this.getRevenueList();
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
+  }
+
+  disableCancleBtn(wash:any){
+    if(wash.status_id == 0){
+      return false
+    }
+
+    return true;
+  }
+
+  async presentToast(msg:any) {
+    const toast = await this.toastCtrl.create({
+      message: msg,
+      duration: 3000,
+      position: 'bottom',
+    });
+
+    await toast.present();
+  }
+
+  openConfirmPaymentOption(indx: any){
+    setTimeout(() => {
+      this.taptoconfirm.forEach((element, index) => {
+        if(index == indx){
+          element.open()
+        }
+      });
+    }, 500)
+  }
+
+  getCustomService(washItem: any){
+
+    if(washItem.extras.length > 0){
+
+      let serviceName: any = "";
+
+      washItem.extras.map((item: any, indx: number) => {
+        serviceName += `${item.optional_extra}${indx == washItem.extras.length-1 ? '' : ', '}`
+      })
+
+      return serviceName;
+    }
+
+    return null;
+  }
+
+  getAssignedCleaners(washItem: any){
+    if(washItem.cleaners.length > 0){
+
+      let cleanerName: any = "";
+
+      washItem.cleaners.map((item: any, indx: number) => {
+        cleanerName += `${item.name}${indx == washItem.cleaners.length-1 ? '' : ', '}`
+      })
+
+      return cleanerName;
+    }
+
+    return null;
+  }
+
+  getCall(washItem: any){
+    if(washItem.isd_code && washItem.co_phone){
+      return `${washItem.isd_code}${washItem.co_phone}`
+    }
+    return null
+  }
+
+  printWash(washItem: any){
+    let printPageLink = `${this.BASE_URL}${washItem.id}`;
+    if(this.platform.is('ios')){
+      this.iab.create(printPageLink, '_system')
+    } else {
+      window.open(printPageLink, '_blank');
+    }
+  }
+
+  disabledPayment(car: any){
+    if(car.payment_status_id == 1){
+      return true;
+    } else if(car.is_free_wash){
+      if(car.total_amount > 0){
+        return false;
+      }
+
+      return true;
+    }
+
+    return false
+  }
+
+  disableStatus(car:any, stasusItem:any){
+    let isDisable:boolean = false;
+
+    if(stasusItem.id == 0){
+      isDisable = true;
+    } else {
+      if(car.status_id == 0){
+        if(stasusItem.id == 1){
+          isDisable = false;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        } else if(stasusItem.id == 5){
+          isDisable = true;
+        }
+      } else if(car.status_id == 1){
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = false;
+        } else if(stasusItem.id == 5){
+          isDisable = true;
+        }
+      } else if(car.status_id == 2){
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        } else if(stasusItem.id == 5){
+          isDisable = true;
+        }
+      } else if(car.status_id == 3) {
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        } else if(stasusItem.id == 5){
+          isDisable = false;
+        }
+      } else if(car.status_id == 5) {
+        if(stasusItem.id == 1){
+          isDisable = true;
+        } else if(stasusItem.id == 2){
+          isDisable = true;
+        } else if(stasusItem.id == 3){
+          isDisable = true;
+        }
+      }
+    }
+    return isDisable
+  }
+
+  async openModalCtrl(car:any){
+    const imageModal = await this.modalCtrl.create({
+      component: ImageViewerModalComponent,
+      componentProps: {
+        car_registration_no: car.car_registration_no,
+        image: car.image
+      }
+    })
+
+    await imageModal.present();
+  }
+
+}

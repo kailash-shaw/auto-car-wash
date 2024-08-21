@@ -121,6 +121,10 @@ const routes: Routes = [
       {
         path: 'contacts',
         loadChildren: () => import('../contacts/contacts.module').then( m => m.ContactsPageModule)
+      },
+      {
+        path: 'wash-completed',
+        loadChildren: () => import('../wash-completed/wash-completed.module').then( m => m.WashCompletedPageModule)
       }
     ],
   },
