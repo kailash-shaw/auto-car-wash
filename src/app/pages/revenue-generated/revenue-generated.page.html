@@ -24,22 +24,51 @@
       <div class="revenue-item-cont">
         <div class="revenue-item">
           <div class="revenue-icon">
-            <img src="../../../assets/app-icons/cash-icon.svg" />
+            <ion-icon name="cash-outline"></ion-icon>
           </div>
-          <div>Cash: {{ (revenueData.todayRevenueInCash)?revenueData.todayRevenueInCash:0 }}</div>
+          <div>Cash</div>
         </div>
 
         <div class="revenue-item">
-          <div class="revenue-icon">
-            <img src="../../../assets/app-icons/credit-card-icon.svg" />
-          </div>
-          <div>Card: {{ (revenueData.todayRevenueInCard)?revenueData.todayRevenueInCard:0 }}</div>
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.todayRevenueInCash)?revenueData.todayRevenueInCash:0 }}</div>
         </div>
       </div>
 
       <div class="revenue-item-cont">
         <div class="revenue-item">
-          <div style="font-weight: bold;">Total: R{{(revenueData.totalTodayRevenue) ? revenueData.totalTodayRevenue : 0}}</div>
+          <div class="revenue-icon">
+            <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+            <ion-icon name="card-outline"></ion-icon>
+          </div>
+          <div>Card</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.todayRevenueInCard)?revenueData.todayRevenueInCard:0 }}</div>
+        </div>
+      </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+          <div>Contract</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.todayRevenueInContract)?revenueData.todayRevenueInContract:0 }}</div>
+        </div>
+      </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div style="font-weight: bold;">Total:</div>
+        </div>
+
+        <div class="revenue-item">
+          <div style="font-weight: bold;">{{revenueData.currency ? revenueData.currency : 'R'}}{{(revenueData.totalTodayRevenue) ? revenueData.totalTodayRevenue : 0}}</div>
         </div>
       </div>
     </div>
@@ -54,25 +83,76 @@
         <div>This month's Revenue</div>
       </div>
 
-      <div class="revenue-item-cont">
+      <!-- <div class="revenue-item-cont">
         <div class="revenue-item">
           <div class="revenue-icon">
             <img src="../../../assets/app-icons/cash-icon.svg" />
           </div>
-          <div>Cash: {{ (revenueData.monthToDateRevenueInCash)?revenueData.monthToDateRevenueInCash:0 }}</div>
+          <div>Cash: {{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.monthToDateRevenueInCash)?revenueData.monthToDateRevenueInCash:0 }}</div>
         </div>
 
         <div class="revenue-item">
           <div class="revenue-icon">
             <img src="../../../assets/app-icons/credit-card-icon.svg" />
           </div>
-          <div>Card: {{ (revenueData.monthToDateRevenueInCard)?revenueData.monthToDateRevenueInCard:0 }}</div>
+          <div>Card: {{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.monthToDateRevenueInCard)?revenueData.monthToDateRevenueInCard:0 }}</div>
         </div>
       </div>
 
       <div class="revenue-item-cont">
         <div class="revenue-item">
-          <div style="font-weight: bold;">Total: R{{(revenueData.totalMonthToDateRevenue) ? revenueData.totalMonthToDateRevenue : 0}}</div>
+          <div style="font-weight: bold;">Total: {{revenueData.currency ? revenueData.currency : 'R'}}{{(revenueData.totalMonthToDateRevenue) ? revenueData.totalMonthToDateRevenue : 0}}</div>
+        </div>
+      </div> -->
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <ion-icon name="cash-outline"></ion-icon>
+          </div>
+          <div>Cash</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.monthToDateRevenueInCash)?revenueData.monthToDateRevenueInCash:0 }}</div>
+        </div>
+      </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+            <ion-icon name="card-outline"></ion-icon>
+          </div>
+          <div>Card</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.monthToDateRevenueInCard)?revenueData.monthToDateRevenueInCard:0 }}</div>
+        </div>
+      </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+          <div>Contract</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.monthToDateRevenueInContract)?revenueData.monthToDateRevenueInContract:0 }}</div>
+        </div>
+      </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div style="font-weight: bold;">Total:</div>
+        </div>
+
+        <div class="revenue-item">
+          <div style="font-weight: bold;">{{revenueData.currency ? revenueData.currency : 'R'}}{{(revenueData.totalMonthToDateRevenue) ? revenueData.totalMonthToDateRevenue : 0}}</div>
         </div>
       </div>
     </div>
@@ -87,27 +167,79 @@
         <div>This Year's Revenue</div>
       </div>
 
-      <div class="revenue-item-cont">
+      <!-- <div class="revenue-item-cont">
         <div class="revenue-item">
           <div class="revenue-icon">
             <img src="../../../assets/app-icons/cash-icon.svg" />
           </div>
-          <div>Cash: {{( revenueData.yearToDateRevenueInCash)?revenueData.yearToDateRevenueInCash:0 }}</div>
+          <div>Cash: {{revenueData.currency ? revenueData.currency : 'R'}}{{( revenueData.yearToDateRevenueInCash)?revenueData.yearToDateRevenueInCash:0 }}</div>
         </div>
 
         <div class="revenue-item">
           <div class="revenue-icon">
             <img src="../../../assets/app-icons/credit-card-icon.svg" />
           </div>
-          <div>Card: {{ (revenueData.yearToDateRevenueInCard)?revenueData.yearToDateRevenueInCard:0 }}</div>
+          <div>Card: {{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.yearToDateRevenueInCard)?revenueData.yearToDateRevenueInCard:0 }}</div>
+        </div>
+      </div> -->
+
+      <!-- <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div style="font-weight: bold;">Total: {{revenueData.currency ? revenueData.currency : 'R'}}{{(revenueData.totalYearToDateRevenue) ? revenueData.totalYearToDateRevenue : 0}}</div>
+        </div>
+      </div> -->
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <ion-icon name="cash-outline"></ion-icon>
+          </div>
+          <div>Cash</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{( revenueData.yearToDateRevenueInCash)?revenueData.yearToDateRevenueInCash:0 }}</div>
         </div>
       </div>
 
       <div class="revenue-item-cont">
         <div class="revenue-item">
-          <div style="font-weight: bold;">Total: R{{(revenueData.totalYearToDateRevenue) ? revenueData.totalYearToDateRevenue : 0}}</div>
+          <div class="revenue-icon">
+            <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+            <ion-icon name="card-outline"></ion-icon>
+          </div>
+          <div>Card</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.yearToDateRevenueInCard)?revenueData.yearToDateRevenueInCard:0 }}</div>
         </div>
       </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+          <div>Contract</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.yearToDateRevenueInContract)?revenueData.yearToDateRevenueInContract:0 }}</div>
+        </div>
+      </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div style="font-weight: bold;">Total:</div>
+        </div>
+
+        <div class="revenue-item">
+          <div style="font-weight: bold;">{{revenueData.currency ? revenueData.currency : 'R'}}{{(revenueData.totalYearToDateRevenue) ? revenueData.totalYearToDateRevenue : 0}}</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </ion-content>

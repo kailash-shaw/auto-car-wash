@@ -34,7 +34,7 @@ export class DashboardPage implements OnInit {
   has_NUM_CAR_WASHED:boolean = false;
   has_REVENUE_GENERATED:boolean = false;
 
-  private appVersion: any = '1.4.2';
+  private appVersion: any = '1.4.5';
   appUpdateNotificationMsg: any = "";
 
   constructor(
@@ -191,7 +191,14 @@ export class DashboardPage implements OnInit {
       header: msg,
       buttons: [
         {
-          text: 'Update',
+          text: 'Update later',
+          role: 'cancel',
+          handler: async (data) => {
+            
+          }
+        },
+        {
+          text: 'Update Now',
           handler: async (data) => {
             if(this.platform.is('android')){
               window.open('https://play.google.com/store/apps/details?id=com.autoclickcarwash.bo', '_blank')

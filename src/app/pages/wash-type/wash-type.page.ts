@@ -38,6 +38,7 @@ export class WashTypePage implements OnInit {
   is_free_wash:boolean = false;
   driver_email: any;
   washTypes:any[] = [];
+  image: any;
 
   constructor(
     public alertController: AlertController,
@@ -47,9 +48,9 @@ export class WashTypePage implements OnInit {
     private route: ActivatedRoute,
     private helperService: HelperService
   ) {
-    let carInfo: any = this.router.getCurrentNavigation()?.extras;
+    /* let carInfo: any = this.router.getCurrentNavigation()?.extras;
 
-    /* this.carDetails = carInfo.state.carDetails;
+    this.carDetails = carInfo.state.carDetails;
     this.ownerDetails = carInfo.state.ownerDetails;
     this.cleaners = carInfo.state.cleaners; */
 
@@ -69,13 +70,13 @@ export class WashTypePage implements OnInit {
       this.carDetails = JSON.parse(carInfo['carDetails'])
       this.ownerDetails = JSON.parse(carInfo['ownerDetails']);
       this.cleaners = JSON.parse(carInfo['cleaners']);   
-      this.driverName =  carInfo['driverName'],
-      this.isd_code = carInfo['isd_code'],
-      this.phone = carInfo['phone'],
-      this.is_free_wash = carInfo['is_free_wash'],
-      this.driver_email = carInfo['driver_email']
+      this.driverName =  carInfo['driverName'];
+      this.isd_code = carInfo['isd_code'];
+      this.phone = carInfo['phone'];
+      this.is_free_wash = carInfo['is_free_wash'];
+      this.driver_email = carInfo['driver_email'];
+      this.image = carInfo['image'];
       
-      console.log("carDetails: ", this.carDetails)
       this.getWashType();
     })
 
@@ -141,7 +142,8 @@ export class WashTypePage implements OnInit {
       isd_code: this.isd_code,
       phone: this.phone,
       is_free_wash: this.is_free_wash,
-      driver_email: this.driver_email
+      driver_email: this.driver_email,
+      image: this.image
     };
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});
@@ -154,7 +156,8 @@ export class WashTypePage implements OnInit {
     await this.api
       .authApiPostData('cwo/wash-category', params, true)
       .then(async (res: any) => {
-        if (res.success == true || res.success == 'true') {
+
+        if (res.success) {
 
           this.washTypeArr = res.washCategories;
           this.washTypeArr.map((item) => {

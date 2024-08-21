@@ -78,6 +78,17 @@
           <ion-ripple-effect></ion-ripple-effect>
         </div>
 
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('wash-completed')" *ngIf="has_CARS_IN_QUEUE">
+          <div class="dashboard-item">
+            <div>Cars Washed (Last 48 Hours)</div>
+            <div class="icon-cont">
+              <ion-icon name="car-sport-outline" style="font-size: 18px;"></ion-icon>
+              <ion-icon name="checkmark-circle-outline" style="font-size: 30px;"></ion-icon>
+            </div>
+          </div>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div>
+
         <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('cars-washed')" *ngIf="has_NUM_CAR_WASHED">
           <div class="dashboard-item">
             <div>Number of Cars Washed</div>

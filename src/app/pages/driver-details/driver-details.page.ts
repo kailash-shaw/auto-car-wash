@@ -24,6 +24,7 @@ export class DriverDetailsPage implements OnInit {
   type: any;
   car_make: any;
   keytag: any;
+  image: any;
 
   manualsubmittedForCarInfo: boolean = false;
   manualInformationForm: FormGroup;
@@ -64,8 +65,7 @@ export class DriverDetailsPage implements OnInit {
       this.body_type_id = this.carInfo.body_type_id;
       this.car_make = this.carInfo.make;
       this.keytag = this.carInfo.keytag;
-
-      console.log(this.carInfo)
+      this.image = this.carInfo.image;
     })
 
     
@@ -142,7 +142,7 @@ export class DriverDetailsPage implements OnInit {
           let _carDetails: any = res.car_details;
               _carDetails.body_type_id = this.body_type_id;
 
-              console.log(_carDetails)
+              //console.log(_carDetails)
 
               let params = {
                 carDetails: JSON.stringify(_carDetails),
@@ -152,8 +152,11 @@ export class DriverDetailsPage implements OnInit {
                 isd_code: this.manualInformationForm.value.isdcode,
                 phone: this.manualInformationForm.value.phone,
                 driver_email: this.manualInformationForm.value.email,
-                is_free_wash: this.is_free_wash
+                is_free_wash: this.is_free_wash,
+                image: this.image
               }
+
+              console.log("params ", params);
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
         } else {

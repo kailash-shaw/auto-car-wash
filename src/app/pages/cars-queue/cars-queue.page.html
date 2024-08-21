@@ -4,11 +4,6 @@
       <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
     </ion-buttons>
     <ion-title mode="md" style="padding-left: 0; font-size: 18px;">{{ carsInQueueCount }} Cars Queue</ion-title>
-    <!-- <ion-buttons slot="end">
-      <ion-button>
-        <ion-icon slot="icon-only" name="search"></ion-icon>
-      </ion-button>
-    </ion-buttons> -->
   </ion-toolbar>
 </ion-header>
 
@@ -22,17 +17,26 @@
     <div class="details-box" *ngFor="let car of carDetails; let i = index">
       <div class="box-title">
         <div>{{ car.co_fname }} {{ car.co_lname }}</div>
-        <div class="icon-cont" *ngIf="getCall(car)">
-          <a href="tel:{{ getCall(car) }}">
-            <ion-button fill="clear" shape="round">
-              <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon>
 
-            </ion-button>
-          </a>
+        <div class="icon-cont">
+          <ng-container *ngIf="getCall(car)">
+            <a href="tel:{{ getCall(car) }}">
+              <ion-button fill="clear" shape="round">
+                <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon>
+
+              </ion-button>
+            </a>
+          </ng-container>
+          
           <ion-button fill="clear" shape="round" (click)="printWash(car)">
             <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon>
           </ion-button>
+
+          <ion-button fill="clear" shape="round" (click)="openModalCtrl(car)" *ngIf="car.image">
+            <ion-icon slot="icon-only" name="image-outline" style="color: #1c9cea;"></ion-icon>
+          </ion-button>
         </div>
+
       </div>
       <div class="details-item-cont">
         <div class="details-item">
@@ -189,9 +193,10 @@
         </div>
       </div>
 
-      <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="isByCash" (ionChange)="confirmPayment(car.id)">
-        <ion-select-option [value]="true" >By Cash</ion-select-option>
-        <ion-select-option [value]="false" >By Card</ion-select-option>
+      <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="paymentMode" (ionChange)="confirmPayment(car.id)">
+        <ion-select-option [value]="'cash'" >Cash</ion-select-option>
+        <ion-select-option [value]="'card'" >Card/Swipe</ion-select-option>
+        <ion-select-option [value]="'contract'" >Contract/EFT</ion-select-option>
       </ion-select>
     </div>
 
@@ -203,10 +208,7 @@
         <div>No data found.</div>
 
       </div>
-
     </div>
-
   </div>
-
 
 </ion-content>

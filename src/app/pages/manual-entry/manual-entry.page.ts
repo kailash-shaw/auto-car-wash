@@ -61,6 +61,8 @@ export class ManualEntryPage implements OnInit {
   phoneNumbers = phoneNumbers;
   @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
 
+  uploadedImageUrl: any = '';
+
   constructor(
     private formBuilder: FormBuilder,
     private api: ApiService,
@@ -97,6 +99,7 @@ export class ManualEntryPage implements OnInit {
 
   ionViewDidEnter() {
     this.isRegistrationSubmitted = false;
+    this.uploadedImageUrl = null;
     this.manualRegnForm.reset();
     this.manualInformationForm.reset();
 
@@ -181,7 +184,8 @@ export class ManualEntryPage implements OnInit {
                 isd_code: carData.isd_code,
                 phone: carData.phone,
                 is_free_wash: resp.is_free_wash,
-                driver_email: carData.driver_email
+                driver_email: carData.driver_email,
+                image: this.uploadedImageUrl
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
@@ -409,9 +413,15 @@ export class ManualEntryPage implements OnInit {
                 if (res.success) {
                   //alert('Your profile has been updated successful.');
                   // await this.getUserDetails();
+
+                  /* alert(JSON.stringify(res)); */
+                  
+                  this.uploadedImageUrl = res.car_details.image;
+                  this.presentToast('Picture has been uploaded successfully.');
+
                   return;
                 } else {
-                  alert(JSON.stringify(res));
+                  //alert(JSON.stringify(res));
                   this.presentToast('File upload failed.');
                   this.loginErr.errStatus = true;
                   this.loginErr.msg = res.message;
@@ -426,11 +436,12 @@ export class ManualEntryPage implements OnInit {
               (err) => {
                 console.log('err', err);
                 if (err.status === 401) {
-                  alert(err.error.message);
+                  //alert('Picture has been uploaded successfully.');
+                  this.presentToast('File upload failed.');
                   localStorage.clear();
                   // this.route.navigate(['/login']);
                 } else {
-                  alert('file upload err:=> ' + JSON.stringify(err));
+                  this.presentToast('File upload failed.');
                   loading.dismiss();
                 }
               }
@@ -440,7 +451,7 @@ export class ManualEntryPage implements OnInit {
                 loading.dismiss();
                 console.log('err', err);
                 if (err.status === 401) {
-                  alert(err.error.message);
+                  this.presentToast('File upload failed.');
                 } else {
                   this.helperService.showErrorToast(this.helperService.networkError().error)
                   loading.dismiss();
@@ -462,9 +473,11 @@ export class ManualEntryPage implements OnInit {
 
       await this.api.authApiPostFile(this.fileUploadUrl, values, true).then(
         async (res: any) => {
-          alert(res.message);
           if (res.success) {
-            alert('Your profile has been updated successful.');
+            /* alert(JSON.stringify(res)); */
+            this.uploadedImageUrl = res.car_details.image;
+            this.presentToast('Picture has been uploaded successfully.');
+
             //await this.getUserDetails();
             return;
           } else {

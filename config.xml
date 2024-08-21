@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.autoclickcarwash.bo" version="1.4.2" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="com.autoclickcarwash.bo" version="1.4.5" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>Autoclick Carwash Business</name>
     <description>An awesome Ionic/Cordova app.</description>
     <author email="hi@ionicframework.com" href="http://ionicframework.com/">Ionic Framework Team</author>
@@ -53,7 +53,6 @@
         <hook src="./hooks/permission.js" type="after_prepare" />
     </platform>
     <platform name="ios">
-
         <edit-config file="*-Info.plist" mode="merge" target="NSCameraUsageDescription">
             <string>need camera access to take pictures for profile image</string>
             <string>To scan South African Car Licence Disc for car registation number, make, model etc. for quickly retrive data for calculating price of selected car wash, loyalty points etc. </string>
@@ -61,7 +60,6 @@
         <edit-config file="*-Info.plist" mode="merge" target="NSPhotoLibraryUsageDescription">
             <string>need photo library access to get pictures from there for profile image</string>
         </edit-config>
-
         <allow-intent href="itms:*" />
         <allow-intent href="itms-apps:*" />
         <icon height="57" src="resources/ios/icon/icon.png" width="57" />

@@ -47,28 +47,34 @@ export class RevenueGeneratedPage implements OnInit {
         console.log('this.revenueData', this.revenueData);
 
         let todayRevenueInCard = this.revenueData.todayRevenueInCard;
-        todayRevenueInCard = todayRevenueInCard.replace('R', '');
+        /* todayRevenueInCard = todayRevenueInCard.replace('R', ''); */
 
         let todayRevenueInCash = this.revenueData.todayRevenueInCash;
-        todayRevenueInCash = todayRevenueInCash.replace('R', '');
+        /* todayRevenueInCash = todayRevenueInCash.replace('R', ''); */
 
-        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard);
+        let todayRevenueInContract = this.revenueData.todayRevenueInContract;
+
+        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard) + Number(todayRevenueInContract);
 
         let monthToDateRevenueInCard = this.revenueData.monthToDateRevenueInCard;
-        monthToDateRevenueInCard = monthToDateRevenueInCard.replace('R', '');
+        /* monthToDateRevenueInCard = monthToDateRevenueInCard.replace('R', ''); */
 
         let monthToDateRevenueInCash = this.revenueData.monthToDateRevenueInCash;
-        monthToDateRevenueInCash = monthToDateRevenueInCash.replace('R', '');
+        /* monthToDateRevenueInCash = monthToDateRevenueInCash.replace('R', ''); */
 
-        this.revenueData.totalMonthToDateRevenue = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard);
+        let monthToDateRevenueInContract = this.revenueData.monthToDateRevenueInContract;
+
+        this.revenueData.totalMonthToDateRevenue = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard) + Number(monthToDateRevenueInContract);
 
         let yearToDateRevenueInCard = this.revenueData.yearToDateRevenueInCard;
-        yearToDateRevenueInCard = yearToDateRevenueInCard.replace('R', '');
+        /* yearToDateRevenueInCard = yearToDateRevenueInCard.replace('R', ''); */
 
         let yearToDateRevenueInCash = this.revenueData.yearToDateRevenueInCash
-        yearToDateRevenueInCash = yearToDateRevenueInCash.replace('R', '');
+        /* yearToDateRevenueInCash = yearToDateRevenueInCash.replace('R', ''); */
 
-        this.revenueData.totalYearToDateRevenue = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash);
+        let yearToDateRevenueInContract = this.revenueData.yearToDateRevenueInContract;
+
+        this.revenueData.totalYearToDateRevenue = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash) + Number(yearToDateRevenueInContract);
                 
       },
       (err) => {
