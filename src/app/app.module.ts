@@ -18,6 +18,7 @@ import { SharedModule } from './shared/shared.module';
 // import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 
 import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
+import { SplashScreen } from '@awesome-cordova-plugins/splash-screen/ngx'
 
 @NgModule({
   declarations: [AppComponent],
@@ -35,6 +36,7 @@ import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions
     File,
     FilePath,
     WebView,
+    SplashScreen
   ],
   bootstrap: [AppComponent],
 })

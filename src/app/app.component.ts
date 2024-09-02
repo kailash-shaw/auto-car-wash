@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EventService } from './services/event.service';
+import { Platform } from '@ionic/angular';
+import { SplashScreen } from '@awesome-cordova-plugins/splash-screen/ngx';
 
 @Component({
   selector: 'app-root',
@@ -36,7 +38,9 @@ export class AppComponent {
 
   constructor(
     private router: Router,
-    private eventService: EventService
+    private eventService: EventService,
+    private platform: Platform,
+    private splashScreen:SplashScreen
   ) {
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
@@ -77,6 +81,11 @@ export class AppComponent {
       this.hasSubscription = data.isActive;
 
     })
+
+    this.platform.ready().then(() => {
+      this.splashScreen.hide();
+    })
+    
   }
 
 }
