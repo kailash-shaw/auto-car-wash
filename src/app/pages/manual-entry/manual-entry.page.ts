@@ -189,7 +189,7 @@ export class ManualEntryPage implements OnInit {
                 phone: carData.phone,
                 is_free_wash: resp.is_free_wash,
                 driver_email: carData.driver_email,
-                image: this.uploadedImageUrl,
+                image: this.uploadedImageUrl ? this.uploadedImageUrl : '',
                 discount_value_in_percentage: resp.discount_value_in_percentage,
                 loyalty_type: resp.loyalty_type,
                 no_of_paid_wash: resp.no_of_paid_wash

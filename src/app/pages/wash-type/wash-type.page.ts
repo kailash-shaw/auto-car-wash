@@ -78,10 +78,12 @@ export class WashTypePage implements OnInit {
       this.phone = carInfo['phone'];
       this.is_free_wash = carInfo['is_free_wash'];
       this.driver_email = carInfo['driver_email'];
-      this.image = carInfo['image'];
+      this.image = resp['image'];
       this.discount_value_in_percentage = carInfo['discount_value_in_percentage'];
       this.loyalty_type = carInfo['loyalty_type'];
       this.no_of_paid_wash = carInfo['no_of_paid_wash'];
+
+      console.log(resp)
       
       this.getWashType();
     })

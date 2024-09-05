@@ -164,7 +164,7 @@ export class CheckoutPage implements OnInit {
       cwo_id: this.userInfo.cwo_id,
       wash_types: JSON.stringify(wash_types),
       free_wash_type_id: free_wash_type_id,
-      image: this.washDetails.carDetails.image,
+      image: this.washDetails.image,
       discount_value_in_percentage: this.washDetails.discount_value_in_percentage,
       loyalty_type: this.washDetails.loyalty_type,
       no_of_paid_wash: this.washDetails.no_of_paid_wash
@@ -172,7 +172,7 @@ export class CheckoutPage implements OnInit {
 
     console.log("params ", addwashparams)
 
-    await this.api
+   await this.api
       .authApiPostData('cwo/add-car-wash', addwashparams, true)
       .then(async (res: any) => {
         if (res.success == true || res.success == 'true') {
