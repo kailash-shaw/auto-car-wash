@@ -39,6 +39,9 @@ export class WashTypePage implements OnInit {
   driver_email: any;
   washTypes:any[] = [];
   image: any;
+  discount_value_in_percentage: any;
+  loyalty_type: any;
+  no_of_paid_wash: any;
 
   constructor(
     public alertController: AlertController,
@@ -76,6 +79,9 @@ export class WashTypePage implements OnInit {
       this.is_free_wash = carInfo['is_free_wash'];
       this.driver_email = carInfo['driver_email'];
       this.image = carInfo['image'];
+      this.discount_value_in_percentage = carInfo['discount_value_in_percentage'];
+      this.loyalty_type = carInfo['loyalty_type'];
+      this.no_of_paid_wash = carInfo['no_of_paid_wash'];
       
       this.getWashType();
     })
@@ -85,14 +91,8 @@ export class WashTypePage implements OnInit {
       price: ['', Validators.required]
     });
 
-
-    
-
-    // this.userdetails = JSON.parse(localStorage.getItem('carbreeze_user'));
-
     this.entryDate = new Date().toISOString();
     this.maxDate = new Date().toISOString();
-
     
   }
 
@@ -143,7 +143,10 @@ export class WashTypePage implements OnInit {
       phone: this.phone,
       is_free_wash: this.is_free_wash,
       driver_email: this.driver_email,
-      image: this.image
+      image: this.image,
+      discount_value_in_percentage: this.discount_value_in_percentage,
+      loyalty_type: this.loyalty_type,
+      no_of_paid_wash: this.no_of_paid_wash
     };
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});

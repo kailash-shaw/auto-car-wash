@@ -32,6 +32,12 @@ export class CheckoutPage implements OnInit {
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
 
+    /* 
+    discount_value_in_percentage: this.discount_value_in_percentage,
+      loyalty_type: this.loyalty_type,
+      no_of_paid_wash: this.no_of_paid_wash
+    */
+
     this.route.queryParams.subscribe(resp => {
 
       this.washDetails = JSON.parse(JSON.stringify(resp));
@@ -41,20 +47,27 @@ export class CheckoutPage implements OnInit {
       this.washDetails.ownerDetails = JSON.parse(resp['ownerDetails']);
       this.washDetails.wash_type = JSON.parse(resp['wash_type']);
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
-      this.washDetails.is_free_wash =  JSON.parse(resp['is_free_wash']);
+      this.washDetails.is_free_wash =  true; //JSON.parse(resp['is_free_wash']);
       this.washDetails.image =  resp['image'];
+      this.washDetails.discount_value_in_percentage = resp['discount_value_in_percentage'];
+      this.washDetails.loyalty_type = resp['loyalty_type'];
+      this.washDetails.no_of_paid_wash = resp['no_of_paid_wash'];
 
       this.washDetails.wash_type.sort((a:any, b:any) => a.price - b.price);
 
       if(this.washDetails.is_free_wash){
-        this.washDetails.wash_type.map((washType: any, indx:Number) => {
-          if(indx == 0){
-            washType.is_free_wash = true;
-          } else {
-            washType.is_free_wash = false;
-          }
-          
-        })
+        if(this.washDetails.loyalty_type == 1){
+          this.washDetails.wash_type.map((washType: any, indx:Number) => {
+            if(indx == 0){
+              washType.is_free_wash = true;
+            } else {
+              washType.is_free_wash = false;
+            }
+          })
+        } else {
+
+        }
+        
       }
 
       console.log("ownerDetails: ", this.washDetails)
@@ -78,22 +91,32 @@ export class CheckoutPage implements OnInit {
   getTotalItem(){
 
     let washTypePrice = 0;
+    let addOnPrice = 0;
+    let totalPrice = 0;
 
     this.washDetails.wash_type.map((item: any) => {
       if(item.is_free_wash){
-        washTypePrice += 0;
+        if(this.washDetails.loyalty_type == 1){
+          washTypePrice += 0;
+        } else {
+          washTypePrice += Number(item.price);
+        }
       } else {
         washTypePrice += Number(item.price);
       }
     })
 
-    let addOnPrice = 0;
-
     this.washDetails.extras.map((item:any) => {
       addOnPrice += Number(item.price);
     })
 
-    return washTypePrice + addOnPrice;
+    if(this.washDetails.loyalty_type == 1){
+      totalPrice = washTypePrice + addOnPrice;
+    } else {
+      totalPrice = (washTypePrice + addOnPrice) - this.calculateDiscount();
+    }
+
+    return totalPrice
 
   }
 
@@ -141,7 +164,10 @@ export class CheckoutPage implements OnInit {
       cwo_id: this.userInfo.cwo_id,
       wash_types: JSON.stringify(wash_types),
       free_wash_type_id: free_wash_type_id,
-      image: this.washDetails.carDetails.image
+      image: this.washDetails.carDetails.image,
+      discount_value_in_percentage: this.washDetails.discount_value_in_percentage,
+      loyalty_type: this.washDetails.loyalty_type,
+      no_of_paid_wash: this.washDetails.no_of_paid_wash
     }
 
     console.log("params ", addwashparams)
@@ -167,6 +193,29 @@ export class CheckoutPage implements OnInit {
     });
 
     await toast.present();
+  }
+
+  calculateDiscount(){
+
+    let washTypePrice = 0;
+    let addOnPrice = 0;
+    let totalPrice = 0;
+
+    this.washDetails.wash_type.map((item: any) => {
+      washTypePrice += Number(item.price);
+    })
+
+    this.washDetails.extras.map((item:any) => {
+      addOnPrice += Number(item.price);
+    })
+
+    totalPrice =  washTypePrice + addOnPrice;
+
+    let discountOnTotal = totalPrice * (this.washDetails.discount_value_in_percentage/100);
+
+    return discountOnTotal;
+
+    
   }
 
   

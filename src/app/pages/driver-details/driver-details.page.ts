@@ -36,6 +36,9 @@ export class DriverDetailsPage implements OnInit {
   @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
 
   is_free_wash:boolean = false;
+  discount_value_in_percentage: any;
+  loyalty_type:any;
+  no_of_paid_wash:any;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -101,8 +104,8 @@ export class DriverDetailsPage implements OnInit {
       make: this.car_make ? this.car_make.toUpperCase() : '',
       keytag: this.keytag,
       isd_code: _carData.isdcode,
-      cwo_id: this.userInfo.cwo_id
-
+      cwo_id: this.userInfo.cwo_id,
+      is_phone_check: 1
     };
 
     console.log("carData ", carData);
@@ -113,6 +116,9 @@ export class DriverDetailsPage implements OnInit {
           //alert('Driver/Owner saved successfully.');
 
           this.is_free_wash = res.is_free_wash;
+          this.discount_value_in_percentage = res.discount_value_in_percentage;
+          this.loyalty_type = res.loyalty_type;
+          this.no_of_paid_wash = res.no_of_paid_wash;
 
           await this.getCarData({
             car_registration_no: this.car_registration_no,
@@ -153,7 +159,10 @@ export class DriverDetailsPage implements OnInit {
                 phone: this.manualInformationForm.value.phone,
                 driver_email: this.manualInformationForm.value.email,
                 is_free_wash: this.is_free_wash,
-                image: this.image
+                image: this.image,
+                discount_value_in_percentage: this.discount_value_in_percentage,
+                loyalty_type: this.loyalty_type,
+                no_of_paid_wash: this.no_of_paid_wash
               }
 
               console.log("params ", params);

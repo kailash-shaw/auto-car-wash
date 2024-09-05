@@ -450,4 +450,8 @@ export class CarsQueuePage implements OnInit {
 
     await imageModal.present();
   }
+
+  calculateDiscount(quueItem: any){
+    return quueItem.wash_amount * (quueItem.discount_value_in_percentage/100);
+  }
 }

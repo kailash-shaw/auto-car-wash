@@ -164,7 +164,11 @@ export class ManualEntryPage implements OnInit {
   }
 
   async addCarOwner(carData: any) {
-    await this.api.authApiPostData(`add-driver-details`, carData, true).then(
+
+    let _carData: any = carData;
+    _carData.is_phone_check = 1;
+
+    await this.api.authApiPostData(`add-driver-details`, _carData, true).then(
       async (resp: any) => {
         if (resp.success) {
           await this.api
@@ -185,7 +189,10 @@ export class ManualEntryPage implements OnInit {
                 phone: carData.phone,
                 is_free_wash: resp.is_free_wash,
                 driver_email: carData.driver_email,
-                image: this.uploadedImageUrl
+                image: this.uploadedImageUrl,
+                discount_value_in_percentage: resp.discount_value_in_percentage,
+                loyalty_type: resp.loyalty_type,
+                no_of_paid_wash: resp.no_of_paid_wash
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});

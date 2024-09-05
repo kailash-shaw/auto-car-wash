@@ -1,7 +1,7 @@
 <ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
   <ion-toolbar mode="md" class="header-toolbar">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+      <ion-back-button defaultHref="/tabs/cars-washed"></ion-back-button>
     </ion-buttons>
     <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Washed Details</ion-title>
   </ion-toolbar>
@@ -100,6 +100,11 @@
               <ion-label class="service-label service-price">R{{extra.price}}</ion-label>
             </ion-item>
           </ng-container>
+
+          <ion-item lines="full" *ngIf="car.discount_value_in_percentage > 0" style="--background: transparent;">
+            <ion-label class="service-label service-header">Discount ({{car.discount_value_in_percentage}}%)</ion-label>
+            <ion-label class="service-label service-price service-header">R{{calculateDiscount(car)}}</ion-label>
+          </ion-item>
     
           <ion-item lines="none">
             <ion-label class="service-label service-header">Total</ion-label>

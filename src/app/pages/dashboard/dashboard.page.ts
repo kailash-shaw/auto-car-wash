@@ -166,9 +166,9 @@ export class DashboardPage implements OnInit {
           _appVersion = res.app_version_ios;
         }
 
-        if(this.appVersion != _appVersion){
+        /* if(this.appVersion != _appVersion){
           this.openUpdateAlert(res.version_notification_message)
-        }
+        } */
                
       },
       (err) => {
