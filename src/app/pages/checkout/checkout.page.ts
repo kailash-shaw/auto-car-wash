@@ -47,7 +47,7 @@ export class CheckoutPage implements OnInit {
       this.washDetails.ownerDetails = JSON.parse(resp['ownerDetails']);
       this.washDetails.wash_type = JSON.parse(resp['wash_type']);
       this.washDetails.cleaners = JSON.parse(resp['cleaners']);
-      this.washDetails.is_free_wash =  true; //JSON.parse(resp['is_free_wash']);
+      this.washDetails.is_free_wash =  JSON.parse(resp['is_free_wash']);
       this.washDetails.image =  resp['image'];
       this.washDetails.discount_value_in_percentage = resp['discount_value_in_percentage'];
       this.washDetails.loyalty_type = resp['loyalty_type'];
