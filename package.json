@@ -30,6 +30,7 @@
     "@awesome-cordova-plugins/file-transfer": "^6.7.0",
     "@awesome-cordova-plugins/in-app-browser": "^6.7.0",
     "@awesome-cordova-plugins/ionic-webview": "^6.7.0",
+    "@awesome-cordova-plugins/splash-screen": "^6.8.0",
     "@ionic/angular": "^8.0.0",
     "@ionic/cordova-builders": "^11.0.0",
     "ion-8-intl-tel-input": "^2.5.0",
