@@ -34,7 +34,7 @@ export class DashboardPage implements OnInit {
   has_NUM_CAR_WASHED:boolean = false;
   has_REVENUE_GENERATED:boolean = false;
 
-  private appVersion: any = '1.4.5';
+  private appVersion: any = '1.4.6';
   appUpdateNotificationMsg: any = "";
 
   constructor(
