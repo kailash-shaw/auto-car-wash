@@ -161,7 +161,8 @@ export class LoginPage implements OnInit {
   openExternalWebpage(){
 
     if(this.platform.is('ios')){
-      this.iab.create(this.BASE_URL, '_system')
+      //this.iab.create(this.BASE_URL, '_system')
+      this.router.navigate(['/sign-up']);
     } else {
       window.open(this.BASE_URL, '_blank');
     }
