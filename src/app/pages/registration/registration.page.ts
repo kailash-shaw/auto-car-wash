@@ -109,7 +109,7 @@ export class RegistrationPage implements OnInit {
             this.goToPage('login');
           }
 
-          this.presentToast('Successfully added to queue');
+          this.presentToast(res.message);
           
         },
         (err) => {
