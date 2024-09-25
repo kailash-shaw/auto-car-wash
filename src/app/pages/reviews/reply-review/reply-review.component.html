@@ -1,0 +1,17 @@
+<form [formGroup]="contactForm">
+  <div>
+    <ion-card mode="ios" style="background: #FFFFFF;">
+
+      <ion-card-content>
+
+        <ion-textarea placeholder="Enter your reply..."
+          formControlName="replymsg" class="comment-txtarea"></ion-textarea>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+  <div style="display: flex; justify-content: flex-end; margin-top: 16px; padding-left: 15px; padding-right: 15px;">
+    <ion-button fill="clear" (click)="closeModal(false)">Cancel</ion-button>
+    <ion-button fill="solid" [disabled]="!contactForm.valid" (click)="onSubmitReply()">Reply</ion-button>
+  </div>
+</form>

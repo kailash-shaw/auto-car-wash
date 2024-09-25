@@ -1,0 +1,40 @@
+.header-toolbar {
+    --background: #1c9cea;
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+.review-rating-cont {
+    display: flex;
+    align-items: center;
+
+    padding-top: 25px;
+    flex-direction: column;
+
+    .rating-circle {
+        width: 50px;
+        height: 50px;
+        background: #1c9cea;
+        border-radius: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 24px;
+        color: #ffffff;
+        margin-bottom: 15px;
+    }
+
+    .review-count {
+        font-size: 18px;
+    }
+}
+
+.reply-msg {
+    padding-left: 20px; 
+    box-sizing: border-box; 
+    width: 100%;
+    font-style: italic;
+    margin-top: 10px;
+}
+

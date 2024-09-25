@@ -1,0 +1,57 @@
+<ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
+  <ion-toolbar mode="md" class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Reviews</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="false">
+
+  <div class="review-rating-cont">
+    <div class="rating-circle">{{rating}}</div>
+    <div class="review-count">
+      {{reviewCount}} reviews
+    </div>
+  </div>
+
+  <ng-container *ngFor="let reviewItem of reviews; let indx=index;">
+    <ion-card mode="ios">
+      <ion-card-content style="background: #FFFFFF;">
+        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+          <div style="width: 90%;">
+            <div>{{reviewItem.review}}</div>
+            <div class="reply-msg" *ngIf="reviewItem.reply_review_id != ''"><span style="font-weight: bold;">Reply:</span> {{reviewItem.reply}}</div>
+          </div>
+          <div style="width: 10%; margin-top: -10px;">
+            <ion-button fill="clear" [id]="'review-menu-'+indx">
+              <ion-icon slot="icon-only" name="ellipsis-vertical-sharp"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+
+        <ion-popover [trigger]="'review-menu-'+ indx" [dismissOnSelect]="true">
+          <ng-template>
+            <ion-content>
+              <ion-list>
+                <ion-item [button]="true" [detail]="false" [disabled]="reviewItem.reply_review_id != ''" (click)="onReplyMsg(reviewItem.review_id)">Reply</ion-item>
+                <ion-item [button]="true" [detail]="false" (click)="deleteReview(reviewItem.review_id)">Delete</ion-item>
+              </ion-list>
+            </ion-content>
+          </ng-template>
+        </ion-popover>        
+
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+
+  <ng-container *ngIf="reviews.length == 0">
+    <ion-card mode="ios">
+      <ion-card-content style="background: #FFFFFF;">
+        No reviews yet.
+      </ion-card-content>
+    </ion-card>
+  </ng-container>
+  
+</ion-content>

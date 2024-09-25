@@ -125,6 +125,10 @@ const routes: Routes = [
       {
         path: 'wash-completed',
         loadChildren: () => import('../wash-completed/wash-completed.module').then( m => m.WashCompletedPageModule)
+      },
+      {
+        path: 'reviews',
+        loadChildren: () => import('../reviews/reviews.module').then( m => m.ReviewsPageModule)
       }
     ],
   },
