@@ -71,10 +71,25 @@
             </ion-item>
 
             <ion-item>
+              <ion-label position="stacked">Vehicle Color</ion-label>
+              <ion-input type="text" formControlName="vehicle_color" style="text-transform: uppercase;"></ion-input>
+            </ion-item>
+
+            <ion-item>
               <!-- <ion-label style="font-size: 12px;">Body Type*</ion-label> -->
               <ion-select  label="Body Type*" label-placement="stacked" interface="popover"  formControlName="btype">
                 <ion-select-option [value]="item.id" *ngFor="let item of bodyTypeArr">{{item.name}}</ion-select-option>
               </ion-select>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Birthday</ion-label>
+              <ion-input readonly value="{{ birthDate | date: 'dd/MM/yyyy' }}" id="date"></ion-input>
+              <ion-popover trigger="date" >
+                  <ng-template>
+                      <ion-datetime presentation="date" [(ngModel)]="birthDate" [ngModelOptions]="{standalone: true}" locale="en-US" [showDefaultButtons]="true"></ion-datetime>
+                  </ng-template>
+              </ion-popover>
             </ion-item>
 
             
@@ -92,19 +107,19 @@
             
 
             <ion-item>
-              <ion-label position="stacked">Driver Name*</ion-label>
+              <ion-label position="stacked">Driver Name</ion-label>
               <ion-input type="text" required formControlName="name"></ion-input>
             </ion-item>
 
-            <div class="error-msg"
+            <!-- <div class="error-msg"
               *ngIf="manualInformationForm.controls['name'].hasError('required') && ( manualInformationForm.controls['name'].dirty || manualInformationForm.controls['name'].touched || (!manualInformationForm.controls['name'].valid && manualsubmittedForCarInfo))">
-              Please enter Driver name</div>
+              Please enter Driver name</div> -->
 
             <ion-item>
               <ion-row style="height: 70px;">
                 
-                <ion-col size="4" style="position: relative;">
-                  <ion-label position="stacked">ISD codes</ion-label>
+                <ion-col size="5" style="position: relative;">
+                  <ion-label position="stacked">Country code</ion-label>
                   <ion-input formControlName="isdcode" readonly (click)="openisdCodeSelect()"></ion-input>
                   <ion-icon name="caret-down-outline" class="isdcode-arrow"></ion-icon>
                 </ion-col>
@@ -115,7 +130,7 @@
                 </ion-col>
               </ion-row>
 
-              <ion-select  label="ISD codes" label-placement="stacked" interface="popover" [(ngModel)]="isdCodeItem" [ngModelOptions]="{standalone: true}" (ionChange)="onISDCodeChange($event)" style="display: none;" #isdcodes>
+              <ion-select  label="Country code" label-placement="stacked" interface="popover" [(ngModel)]="isdCodeItem" [ngModelOptions]="{standalone: true}" (ionChange)="onISDCodeChange($event)" style="display: none;" #isdcodes>
                 <ion-select-option [value]="item.code" *ngFor="let item of phoneNumbers">{{item.text}} {{item.code}}</ion-select-option>
               </ion-select>
               

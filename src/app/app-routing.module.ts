@@ -53,7 +53,12 @@ const routes: Routes = [
     canActivate: [LoginCheckService],
     loadChildren: () =>
       import('./pages/registration/registration.module').then((m) => m.RegistrationPageModule),
+  },  {
+    path: 'daily-summary-reportgit',
+    loadChildren: () => import('./daily-summary-reportgit/daily-summary-reportgit.module').then( m => m.DailySummaryReportgitPageModule)
   }
+
+
 
 
 

@@ -62,7 +62,7 @@
             <ion-row style="height: 70px;">
               
               <ion-col size="4" style="position: relative;">
-                <ion-label position="stacked">ISD codes</ion-label>
+                <ion-label position="stacked">Country code</ion-label>
                 <ion-input formControlName="isdcode" readonly (click)="openisdCodeSelect()"></ion-input>
                 <ion-icon name="caret-down-outline" class="isdcode-arrow"></ion-icon>
               </ion-col>
@@ -73,7 +73,7 @@
               </ion-col>
             </ion-row>
 
-            <ion-select  label="ISD codes" label-placement="stacked" interface="popover" [(ngModel)]="isdCodeItem" [ngModelOptions]="{standalone: true}" (ionChange)="onISDCodeChange($event)" style="display: none;" #isdcodes>
+            <ion-select  label="Country code" label-placement="stacked" interface="popover" [(ngModel)]="isdCodeItem" [ngModelOptions]="{standalone: true}" (ionChange)="onISDCodeChange($event)" style="display: none;" #isdcodes>
               <ion-select-option [value]="item.code" *ngFor="let item of phoneNumbers">{{item.text}} {{item.code}}</ion-select-option>
             </ion-select>
             

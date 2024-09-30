@@ -39,6 +39,7 @@ export class DriverDetailsPage implements OnInit {
   discount_value_in_percentage: any;
   loyalty_type:any;
   no_of_paid_wash:any;
+  birthDate: any;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -55,7 +56,8 @@ export class DriverDetailsPage implements OnInit {
       phone: [''],
       email: ['', [Validators.email]],
       cleaners: [''],
-      isdcode: ['']
+      isdcode: [''],
+      keytag: ['']
     });
 
     this.route.queryParams.subscribe(resp => {
@@ -70,11 +72,6 @@ export class DriverDetailsPage implements OnInit {
       this.keytag = this.carInfo.keytag;
       this.image = this.carInfo.image;
     })
-
-    
-
-    
-    
   }
 
   async ionViewDidEnter() {
@@ -102,10 +99,11 @@ export class DriverDetailsPage implements OnInit {
       phone: _carData.phone,
       email: _carData.email,
       make: this.car_make ? this.car_make.toUpperCase() : '',
-      keytag: this.keytag,
+      keytag: this.manualInformationForm.value.keytag,
       isd_code: _carData.isdcode,
       cwo_id: this.userInfo.cwo_id,
-      is_phone_check: 1
+      is_phone_check: 1,
+      dob: this.birthDate
     };
 
     console.log("carData ", carData);
@@ -142,7 +140,7 @@ export class DriverDetailsPage implements OnInit {
       async (res: any) => {
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
-
+        this.birthDate = this.ownerDetails && this.ownerDetails.dob ? this.ownerDetails.dob : '';
 
         if(isRedirect){
           let _carDetails: any = res.car_details;

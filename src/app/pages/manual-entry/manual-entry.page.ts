@@ -57,6 +57,7 @@ export class ManualEntryPage implements OnInit {
   userDetails: any = [];
   cleaners: any[] = [];
   isdCodeItem: any;
+  birthDate: any;
 
   phoneNumbers = phoneNumbers;
   @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
@@ -85,7 +86,7 @@ export class ManualEntryPage implements OnInit {
     });
 
     this.manualInformationForm = this.formBuilder.group({
-      regn_no: ['', Validators.required],
+      regn_no: [''],
       name: ['', Validators.required],
       mobile: [''],
       btype: ['', Validators.required],
@@ -93,7 +94,8 @@ export class ManualEntryPage implements OnInit {
       make: [''],
       keytag: [''],
       cleaners: [''],
-      isdcode: ['']
+      isdcode: [''],
+      vehicle_color: [''],
     });
   }
 
@@ -156,6 +158,8 @@ export class ManualEntryPage implements OnInit {
       carData.isd_code = data.isdcode;
       carData.cwo_id = this.userInfo.cwo_id;
       carData.driver_email = data.email;
+      carData.vehicle_color = data.vehicle_color;
+      carData.dob = this.birthDate;
 
       this.addCarOwner(carData);
     } else {
@@ -217,6 +221,7 @@ export class ManualEntryPage implements OnInit {
 
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
+        this.birthDate = this.ownerDetails && this.ownerDetails.dob ? this.ownerDetails.dob : '';
 
         /* if (this.carDetails.image) {
           this.imageData.image_path = this.carDetails.image;
@@ -231,8 +236,8 @@ export class ManualEntryPage implements OnInit {
           mobile: this.ownerDetails && this.ownerDetails.co_phone ? `${this.ownerDetails.co_phone}` : '',
           email: this.ownerDetails && this.ownerDetails.email ? this.ownerDetails.email : '',
           make: this.ownerDetails && this.ownerDetails.make ? this.ownerDetails.make : '',
-          isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
-
+          isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27',
+          vehicle_color: this.carDetails && this.carDetails.vehicle_color ? this.carDetails.vehicle_color : ''
         });
 
     

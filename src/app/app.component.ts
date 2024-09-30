@@ -33,6 +33,7 @@ export class AppComponent {
   has_CARS_IN_QUEUE:boolean = false;
   has_NUM_CAR_WASHED:boolean = false;
   has_REVENUE_GENERATED:boolean = false;
+  has_DAILY_SUMMARY_REPORT:boolean = false;
 
   hasSubscription:boolean = false;
 
@@ -60,12 +61,14 @@ export class AppComponent {
         let CARS_IN_QUEUE = userPermissions.find((permission: any) => permission.short_key == 'cars_in_the_queue');
         let NUM_CAR_WASHED = userPermissions.find((permission: any) => permission.short_key == 'number_of_cars_washed');
         let REVENUE_GENERATED = userPermissions.find((permission: any) => permission.short_key == 'revenue_generated');
+        let DAILY_SUMMARY_REPORT = userPermissions.find((permission: any) => permission.short_key == 'daily_summary_report');
         
         this.has_SCAN_A_CAR = SCAN_A_CAR ? SCAN_A_CAR.status : true;
         this.has_MANUAL_ENTRY = MANUAL_ENTRY ? MANUAL_ENTRY.status : true;
         this.has_CARS_IN_QUEUE = CARS_IN_QUEUE ? CARS_IN_QUEUE.status : true;
         this.has_NUM_CAR_WASHED = NUM_CAR_WASHED ? NUM_CAR_WASHED.status : true;
         this.has_REVENUE_GENERATED = REVENUE_GENERATED ? REVENUE_GENERATED.status : true;
+        this.has_DAILY_SUMMARY_REPORT = true; //DAILY_SUMMARY_REPORT ? DAILY_SUMMARY_REPORT.status : true;
 
       } else {
 
@@ -75,6 +78,7 @@ export class AppComponent {
         this.has_CARS_IN_QUEUE = true;
         this.has_NUM_CAR_WASHED = true;
         this.has_REVENUE_GENERATED = true;
+        this.has_DAILY_SUMMARY_REPORT = true;
 
       }
 

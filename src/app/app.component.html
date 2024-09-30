@@ -39,6 +39,13 @@
                 <ion-label style="font-size: 13px;">Search for a car/Status Update</ion-label>
               </ion-item>
             </ion-menu-toggle>
+
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/daily-summary-report']" *ngIf="has_DAILY_SUMMARY_REPORT">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Daily Summary Report</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
   
             <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/revenue-generated']" *ngIf="has_REVENUE_GENERATED">
               <ion-item class="menu-item" lines="none" detail="false">

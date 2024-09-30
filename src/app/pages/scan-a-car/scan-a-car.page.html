@@ -89,40 +89,43 @@
 
             <ion-item>
               <ion-label position="stacked">Control No</ion-label>
-              <ion-input type="text" [formControl]="carInformationForm.controls['control_no']"
+              <ion-input type="text" readonly [formControl]="carInformationForm.controls['control_no']"
                 formControlName="control_no"></ion-input>
             </ion-item>
 
-
-
-
             <ion-item>
               <ion-label position="stacked">Make</ion-label>
-              <ion-input type="text" [formControl]="carInformationForm.controls['make']"
+              <ion-input type="text" readonly [formControl]="carInformationForm.controls['make']"
                 formControlName="make"></ion-input>
             </ion-item>
+
             <ion-item>
+              <ion-label position="stacked">Vehicle Color</ion-label>
+              <ion-input type="text" readonly formControlName="vehicle_color" style="text-transform: uppercase;"></ion-input>
+            </ion-item>
+            
+            <!-- <ion-item>
               <ion-label position="stacked">Key Tag</ion-label>
               <ion-input type="text" [formControl]="carInformationForm.controls['keytag']"
                 formControlName="keytag"></ion-input>
-            </ion-item>
+            </ion-item> -->
 
             <ion-item>
               <ion-label position="stacked">Engine Number</ion-label>
-              <ion-input type="text" [formControl]="carInformationForm.controls['engine_num']"
+              <ion-input type="text" readonly [formControl]="carInformationForm.controls['engine_num']"
                 formControlName="engine_num"></ion-input>
             </ion-item>
 
 
             <ion-item>
               <ion-label position="stacked">VIN</ion-label>
-              <ion-input type="text" [formControl]="carInformationForm.controls['vin']"
+              <ion-input type="text" readonly [formControl]="carInformationForm.controls['vin']"
                 formControlName="vin"></ion-input>
             </ion-item>
 
             <ion-item>
               <ion-label position="stacked"> Licence Expiry Date</ion-label>
-              <ion-input [formControl]="carInformationForm.controls['licence_expiry']"
+              <ion-input readonly [formControl]="carInformationForm.controls['licence_expiry']"
                 formControlName="licence_expiry"></ion-input>
             </ion-item>
 

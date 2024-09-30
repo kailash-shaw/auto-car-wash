@@ -129,6 +129,10 @@ const routes: Routes = [
       {
         path: 'reviews',
         loadChildren: () => import('../reviews/reviews.module').then( m => m.ReviewsPageModule)
+      },
+      {
+        path: 'daily-summary-report',
+        loadChildren: () => import('../daily-summary-report/daily-summary-report.module').then( m => m.DailySummaryReportPageModule)
       }
     ],
   },

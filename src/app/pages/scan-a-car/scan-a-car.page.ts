@@ -81,7 +81,7 @@ export class ScanACarPage implements OnInit {
     this.urlTypeName = typeName;
 
     this.carInformationForm = this.formBuilder.group({
-      regn_no: ['', Validators.required],
+      regn_no: [''],
       control_no: [''],
       btype: ['', Validators.required],
       make: [''],
@@ -90,6 +90,7 @@ export class ScanACarPage implements OnInit {
       vin: [''],
       name: [''],
       licence_expiry: [''],
+      vehicle_color: ['']
     });
 
     this.imageData = {
@@ -142,6 +143,8 @@ export class ScanACarPage implements OnInit {
 
         var barcodeDataSTArray = barcodeDataST.split('%');
 
+        alert(JSON.stringify(barcodeDataSTArray));
+
         this.carInformationForm.patchValue({
           regn_no: barcodeDataSTArray[6],
           control_no: barcodeDataSTArray[5],
@@ -150,6 +153,7 @@ export class ScanACarPage implements OnInit {
           engine_num: barcodeDataSTArray[13],
           vin: barcodeDataSTArray[12],
           licence_expiry: barcodeDataSTArray[14],
+          vehicle_color: barcodeDataSTArray[11]
         });
 
         /* await this.bodyTypeArr.filter(async (item) => {
@@ -223,6 +227,7 @@ export class ScanACarPage implements OnInit {
             engine_num: this.carDetails.engine_no,
             vin: this.carDetails.vin,
             licence_expiry: this.carDetails.license_expiry_date,
+            vehicle_color : this.carDetails.vehicle_color
           });
         }
       },
@@ -411,6 +416,7 @@ export class ScanACarPage implements OnInit {
             imgData.append('engine_no', values.engine_num);
             imgData.append('vin', values.vin);
             imgData.append('license_expiry_date', values.licence_expiry);
+            imgData.append('vehicle_color ', values.vehicle_color);
           };
 
           reader.readAsArrayBuffer(file);
@@ -537,6 +543,7 @@ export class ScanACarPage implements OnInit {
     data.engine_no = values.engine_num;
     data.vin = values.vin;
     data.license_expiry_date = values.licence_expiry;
+    data.vehicle_color = values.vehicle_color;
 
     console.log("scan ", data);
 
