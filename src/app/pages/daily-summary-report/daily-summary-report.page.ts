@@ -10,7 +10,7 @@ import { HelperService } from '../../services/helper.service';
 })
 export class DailySummaryReportPage implements OnInit {
 
-  revenueData: any = [];
+  revenueData: any = {};
   userInfo: any;
 
   constructor(
@@ -39,11 +39,10 @@ export class DailySummaryReportPage implements OnInit {
     };
     await this.api.authApiPostData('cwo/daily-summary-report', data, true).then(
       async (res: any) => {
-        //this.revenueData = await res;
-        console.log('this.revenueData', res);
+        this.revenueData = await res;
 
+        this.revenueData.totalTodayRevenue = Number(this.revenueData.todayRevenueInCash) + Number(this.revenueData.todayRevenueInCard) + Number(this.revenueData.todayRevenueInContract);
         
-                
       },
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)

@@ -209,7 +209,7 @@
 
       <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 15px;" >
         <div>
-          <ion-button (click)="cancelWash(car)" [disabled]="car.status_id != 0">Cancel Wash</ion-button>
+          <ion-button (click)="cancelWash(car)" [disabled]="car.status_id > 2">Cancel Wash</ion-button>
         </div>
         <div>
           <ion-label class="item-label-info">Has he/she Paid?</ion-label>

@@ -40,6 +40,7 @@ export class DriverDetailsPage implements OnInit {
   loyalty_type:any;
   no_of_paid_wash:any;
   birthDate: any;
+  maxDate: any;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -75,6 +76,8 @@ export class DriverDetailsPage implements OnInit {
   }
 
   async ionViewDidEnter() {
+    let _maxDate = new Date();
+    this.maxDate = _maxDate.toISOString();
     this.manualInformationForm.reset();
     await this.load();
 
@@ -140,7 +143,7 @@ export class DriverDetailsPage implements OnInit {
       async (res: any) => {
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
-        this.birthDate = this.ownerDetails && this.ownerDetails.dob ? this.ownerDetails.dob : '';
+        
 
         if(isRedirect){
           let _carDetails: any = res.car_details;
@@ -160,7 +163,8 @@ export class DriverDetailsPage implements OnInit {
                 image: this.image,
                 discount_value_in_percentage: this.discount_value_in_percentage,
                 loyalty_type: this.loyalty_type,
-                no_of_paid_wash: this.no_of_paid_wash
+                no_of_paid_wash: this.no_of_paid_wash,
+                dob: this.birthDate
               }
 
               console.log("params ", params);
@@ -173,6 +177,7 @@ export class DriverDetailsPage implements OnInit {
             email: this.ownerDetails && this.ownerDetails.email ? this.ownerDetails.email : '',
             isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27'
           });
+          this.birthDate = this.ownerDetails && this.ownerDetails.dob ? this.ownerDetails.dob : null;
         }
 
         this.isdCodeItem = this.manualInformationForm.value.isdcode;

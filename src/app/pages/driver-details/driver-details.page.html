@@ -63,7 +63,7 @@
             <ion-input readonly value="{{ birthDate | date: 'dd/MM/yyyy' }}" id="date"></ion-input>
             <ion-popover trigger="date" >
                 <ng-template>
-                    <ion-datetime presentation="date" [(ngModel)]="birthDate" [ngModelOptions]="{standalone: true}" locale="en-US" [showDefaultButtons]="true"></ion-datetime>
+                    <ion-datetime presentation="date" [(ngModel)]="birthDate" [ngModelOptions]="{standalone: true}" locale="en-US" [showDefaultButtons]="true" [max]="maxDate"></ion-datetime>
                 </ng-template>
             </ion-popover>
           </ion-item>

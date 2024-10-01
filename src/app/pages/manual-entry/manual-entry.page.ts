@@ -63,6 +63,7 @@ export class ManualEntryPage implements OnInit {
   @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
 
   uploadedImageUrl: any = '';
+  maxDate: any;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -102,6 +103,10 @@ export class ManualEntryPage implements OnInit {
   ionViewDidEnter() {
     this.isRegistrationSubmitted = false;
     this.uploadedImageUrl = null;
+
+    let _maxDate = new Date();
+    this.maxDate = _maxDate.toISOString();
+    
     this.manualRegnForm.reset();
     this.manualInformationForm.reset();
 
@@ -196,7 +201,8 @@ export class ManualEntryPage implements OnInit {
                 image: this.uploadedImageUrl ? this.uploadedImageUrl : '',
                 discount_value_in_percentage: resp.discount_value_in_percentage,
                 loyalty_type: resp.loyalty_type,
-                no_of_paid_wash: resp.no_of_paid_wash
+                no_of_paid_wash: resp.no_of_paid_wash,
+                dob: this.birthDate
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});
@@ -221,7 +227,7 @@ export class ManualEntryPage implements OnInit {
 
         this.carDetails = await res.car_details;
         this.ownerDetails = await res.car_owner_details;
-        this.birthDate = this.ownerDetails && this.ownerDetails.dob ? this.ownerDetails.dob : '';
+        this.birthDate = this.ownerDetails && this.ownerDetails.dob ? this.ownerDetails.dob : null;
 
         /* if (this.carDetails.image) {
           this.imageData.image_path = this.carDetails.image;

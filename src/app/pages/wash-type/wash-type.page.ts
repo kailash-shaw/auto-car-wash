@@ -42,6 +42,7 @@ export class WashTypePage implements OnInit {
   discount_value_in_percentage: any;
   loyalty_type: any;
   no_of_paid_wash: any;
+  dob: any;
 
   constructor(
     public alertController: AlertController,
@@ -82,6 +83,7 @@ export class WashTypePage implements OnInit {
       this.discount_value_in_percentage = carInfo['discount_value_in_percentage'];
       this.loyalty_type = carInfo['loyalty_type'];
       this.no_of_paid_wash = carInfo['no_of_paid_wash'];
+      this.dob = carInfo['dob'];
 
       console.log(resp)
       
@@ -148,7 +150,8 @@ export class WashTypePage implements OnInit {
       image: this.image,
       discount_value_in_percentage: this.discount_value_in_percentage,
       loyalty_type: this.loyalty_type,
-      no_of_paid_wash: this.no_of_paid_wash
+      no_of_paid_wash: this.no_of_paid_wash,
+      dob: this.dob
     };
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});

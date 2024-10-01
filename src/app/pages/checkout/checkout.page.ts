@@ -13,6 +13,7 @@ export class CheckoutPage implements OnInit {
 
   washDetails: any = {};
   userInfo: any;
+  dob: any;
 
   constructor(
     private router: Router,
@@ -54,6 +55,8 @@ export class CheckoutPage implements OnInit {
       this.washDetails.no_of_paid_wash = resp['no_of_paid_wash'];
 
       this.washDetails.wash_type.sort((a:any, b:any) => a.price - b.price);
+
+      this.washDetails.dob = resp['dob'];
 
       if(this.washDetails.is_free_wash){
         if(this.washDetails.loyalty_type == 1){
@@ -167,7 +170,8 @@ export class CheckoutPage implements OnInit {
       image: this.washDetails.image,
       discount_value_in_percentage: this.washDetails.discount_value_in_percentage,
       loyalty_type: this.washDetails.loyalty_type,
-      no_of_paid_wash: this.washDetails.no_of_paid_wash
+      no_of_paid_wash: this.washDetails.no_of_paid_wash,
+      dob: this.washDetails.dob
     }
 
     console.log("params ", addwashparams)

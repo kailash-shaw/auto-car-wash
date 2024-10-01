@@ -143,7 +143,7 @@ export class DashboardPage implements OnInit {
           this.has_CARS_IN_QUEUE = CARS_IN_QUEUE ? CARS_IN_QUEUE.status  : true;
           this.has_NUM_CAR_WASHED = NUM_CAR_WASHED ? NUM_CAR_WASHED.status  : true;
           this.has_REVENUE_GENERATED = REVENUE_GENERATED ? REVENUE_GENERATED.status  : true;
-          this.has_DAILY_SUMMARY_REPORT = true; //DAILY_SUMMARY_REPORT ? DAILY_SUMMARY_REPORT.status : true;
+          this.has_DAILY_SUMMARY_REPORT = DAILY_SUMMARY_REPORT ? DAILY_SUMMARY_REPORT.status : true;
 
         } else {
 
