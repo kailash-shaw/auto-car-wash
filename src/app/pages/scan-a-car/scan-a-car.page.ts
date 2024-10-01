@@ -143,7 +143,7 @@ export class ScanACarPage implements OnInit {
 
         var barcodeDataSTArray = barcodeDataST.split('%');
 
-        alert(JSON.stringify(barcodeDataSTArray));
+        //alert(JSON.stringify(barcodeDataSTArray));
 
         this.carInformationForm.patchValue({
           regn_no: barcodeDataSTArray[6],
