@@ -195,7 +195,7 @@ export class DashboardPage implements OnInit {
       header: msg,
       buttons: [
         {
-          text: 'Update later',
+          text: 'Later',
           role: 'cancel',
           handler: async (data) => {
             
