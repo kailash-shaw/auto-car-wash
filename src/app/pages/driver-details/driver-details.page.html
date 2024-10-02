@@ -10,7 +10,7 @@
 <ion-content [fullscreen]="true" style="--background: #f2f2f2">
   <ion-card style="background: #FFFFFF;">
     <ion-card-header>
-      <ion-card-title style="font-size: 16px; font-weight: bold;">Enter Details (All optional you can leave them blank)</ion-card-title>
+      <ion-card-title style="font-size: 16px; font-weight: bold;">Enter Details</ion-card-title>
     </ion-card-header>
 
     <ion-card-content>
@@ -54,11 +54,6 @@
           </ion-item>
 
           <ion-item>
-            <ion-label position="stacked">Key Tag</ion-label>
-            <ion-input type="text" formControlName="keytag"></ion-input>
-          </ion-item>
-
-          <ion-item>
             <ion-label position="stacked">Birthday</ion-label>
             <ion-input readonly value="{{ birthDate | date: 'dd/MM/yyyy' }}" id="date"></ion-input>
             <ion-popover trigger="date" >
@@ -66,6 +61,11 @@
                     <ion-datetime presentation="date" [(ngModel)]="birthDate" [ngModelOptions]="{standalone: true}" locale="en-US" [showDefaultButtons]="true" [max]="maxDate"></ion-datetime>
                 </ng-template>
             </ion-popover>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Key Tag</ion-label>
+            <ion-input type="text" formControlName="keytag"></ion-input>
           </ion-item>
 
           <ion-item>

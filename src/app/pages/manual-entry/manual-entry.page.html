@@ -82,18 +82,6 @@
               </ion-select>
             </ion-item>
 
-            <ion-item>
-              <ion-label position="stacked">Birthday</ion-label>
-              <ion-input readonly value="{{ birthDate | date: 'dd/MM/yyyy' }}" id="date"></ion-input>
-              <ion-popover trigger="date" >
-                  <ng-template>
-                      <ion-datetime presentation="date" [(ngModel)]="birthDate" [ngModelOptions]="{standalone: true}" locale="en-US" [showDefaultButtons]="true" [max]="maxDate" ></ion-datetime>
-                  </ng-template>
-              </ion-popover>
-            </ion-item>
-
-            
-
             <!-- <ion-item>
               <ion-label position="stacked">Select Image</ion-label>
               <div class="app-logo-cont">
@@ -107,13 +95,13 @@
             
 
             <ion-item>
-              <ion-label position="stacked">Driver Name</ion-label>
+              <ion-label position="stacked">Driver/Owner Name*</ion-label>
               <ion-input type="text" required formControlName="name"></ion-input>
             </ion-item>
 
-            <!-- <div class="error-msg"
+            <div class="error-msg"
               *ngIf="manualInformationForm.controls['name'].hasError('required') && ( manualInformationForm.controls['name'].dirty || manualInformationForm.controls['name'].touched || (!manualInformationForm.controls['name'].valid && manualsubmittedForCarInfo))">
-              Please enter Driver name</div> -->
+              Please enter Driver name</div>
 
             <ion-item>
               <ion-row style="height: 70px;">
@@ -158,6 +146,16 @@
             <div class="error-msg"
               *ngIf="manualInformationForm.controls['cleaners'].errors && manualsubmittedForCarInfo">Please select
               cleaner.</div>
+
+            <ion-item>
+              <ion-label position="stacked">Birthday</ion-label>
+              <ion-input readonly value="{{ birthDate | date: 'dd/MM/yyyy' }}" id="date"></ion-input>
+              <ion-popover trigger="date" >
+                  <ng-template>
+                      <ion-datetime presentation="date" [(ngModel)]="birthDate" [ngModelOptions]="{standalone: true}" locale="en-US" [showDefaultButtons]="true" [max]="maxDate" ></ion-datetime>
+                  </ng-template>
+              </ion-popover>
+            </ion-item>
           </ion-list>
 
           <div class="submit-cont">

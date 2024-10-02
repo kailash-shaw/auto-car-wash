@@ -35,7 +35,7 @@ export class DashboardPage implements OnInit {
   has_REVENUE_GENERATED:boolean = false;
   has_DAILY_SUMMARY_REPORT:boolean = false;
 
-  private appVersion: any = '1.4.6';
+  private appVersion: any = '1.4.7';
   appUpdateNotificationMsg: any = "";
 
   constructor(
@@ -170,9 +170,9 @@ export class DashboardPage implements OnInit {
           _appVersion = res.app_version_ios;
         }
 
-        /* if(this.appVersion != _appVersion){
+        if(this.appVersion != _appVersion){
           this.openUpdateAlert(res.version_notification_message)
-        } */
+        }
                
       },
       (err) => {
