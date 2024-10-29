@@ -1,0 +1,92 @@
+<ion-header mode="md" style="padding-top: 10px; box-shadow: none;">
+  <ion-toolbar mode="md" class="header-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Products / Refreshments</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" style="--background: #f2f2f2">
+
+  <ion-segment [(ngModel)]="selectedTab" style="margin-top: 15px;">
+    <ion-segment-button value="products">
+      <ion-label>Products</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="ordered">
+      <ion-label>Ordered</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="revenue">
+      <ion-label>Revenue</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <ng-container *ngIf="selectedTab == 'products'">
+    <ion-card style="background: #FFFFFF;">
+      <ion-card-header>
+        <ion-card-title style="font-size: 16px; font-weight: bold;">Customer Information</ion-card-title>
+      </ion-card-header>
+  
+      <ion-card-content>
+        <form [formGroup]="informationForm" >
+          <ion-item>
+            <ion-label position="stacked">Name</ion-label>
+            <ion-input type="text" formControlName="name"></ion-input>
+          </ion-item>
+  
+          <ion-item>
+            <ion-row style="height: 70px;">
+              
+              <ion-col size="5" style="position: relative;">
+                <ion-label position="stacked">&nbsp;</ion-label>
+                <ion-input formControlName="isdcode" readonly (click)="openisdCodeSelect()"></ion-input>
+                <ion-icon name="caret-down-outline" class="isdcode-arrow"></ion-icon>
+              </ion-col>
+              <ion-col size="1"></ion-col>
+              <ion-col size="6">
+                <ion-label position="stacked">Phone</ion-label>
+                <ion-input type="number" formControlName="phone"></ion-input>
+              </ion-col>
+            </ion-row>
+  
+            <ion-select  label="Country code" label-placement="stacked" interface="popover" [(ngModel)]="isdCodeItem" [ngModelOptions]="{standalone: true}" (ionChange)="onISDCodeChange($event)" style="display: none;" #isdcodes>
+              <ion-select-option [value]="item.code" *ngFor="let item of phoneNumbers">{{item.text}} {{item.code}}</ion-select-option>
+            </ion-select>
+            
+          </ion-item>
+  
+          <ion-item>
+            <ion-label position="stacked">Email</ion-label>
+            <ion-input type="text"
+              formControlName="email"></ion-input>
+          </ion-item>
+  
+          <div class="error-msg" *ngIf="informationForm.controls['email'].errors">Please enter a valid email.
+          </div>
+  
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+    <app-product-refreshment></app-product-refreshment>
+
+    
+
+  </ng-container>
+
+  <ng-container *ngIf="selectedTab == 'ordered'"></ng-container>
+  <ng-container *ngIf="selectedTab == 'revenue'"></ng-container>
+
+  
+</ion-content>
+
+<ng-container *ngIf="selectedTab == 'products'">
+  <ion-footer>
+    <ion-toolbar style="--background: transparent">
+      <div class="submit-cont">
+        <ion-button expand="block">Confirm</ion-button>
+      </div>
+    </ion-toolbar>
+  </ion-footer>
+</ng-container>
+
