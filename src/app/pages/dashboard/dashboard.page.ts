@@ -34,6 +34,7 @@ export class DashboardPage implements OnInit {
   has_NUM_CAR_WASHED:boolean = false;
   has_REVENUE_GENERATED:boolean = false;
   has_DAILY_SUMMARY_REPORT:boolean = false;
+  has_PRODUCT_REFRESHMENT:boolean = false;
 
   private appVersion: any = '1.4.7';
   appUpdateNotificationMsg: any = "";
@@ -73,6 +74,7 @@ export class DashboardPage implements OnInit {
     this.carDetails = [];
     this.searchResult = false;
     this.getPermissions();
+    this.getProductRefreshmentStatus();
   }
 
   navigateToPage(toPage: any) {
@@ -125,8 +127,6 @@ export class DashboardPage implements OnInit {
     await this.api.authApiPostData(_apiURL, data, true).then(
       async (res: any) => {
 
-        console.log("getPermissions", res)
-
         this.dashBoardData = res;
 
         let userPermissions = res.userPermissions;
@@ -158,6 +158,7 @@ export class DashboardPage implements OnInit {
         }
 
         this.eventService.publishData({
+          name: 'permissions',
           userPermissions: userPermissions,
           isActive: res.subscription_status == 'Inactive' ? false : true
         });
@@ -171,7 +172,7 @@ export class DashboardPage implements OnInit {
         }
 
         if(this.appVersion != _appVersion){
-          this.openUpdateAlert(res.version_notification_message)
+          //this.openUpdateAlert(res.version_notification_message)
         }
                
       },
@@ -214,6 +215,23 @@ export class DashboardPage implements OnInit {
     });
 
     await alert.present();  
+
+  }
+
+  async getProductRefreshmentStatus(){
+    let _apiURL: any = 'cwo/other-services/status';
+    let data: any = {'cwo_id': this.userInfo.cwo_id};
+
+    await this.api.authApiPostData(_apiURL, data, true).then(
+      async (res: any) => {
+        this.has_PRODUCT_REFRESHMENT = res.otherServiceStatus;
+
+        this.eventService.publishData({
+          name: 'productrefreshment',
+          status: this.has_PRODUCT_REFRESHMENT
+        });
+      }
+    )
 
   }
 }

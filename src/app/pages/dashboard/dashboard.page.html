@@ -109,6 +109,16 @@
           <ion-ripple-effect></ion-ripple-effect>
         </div>
 
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('products-refreshments')" *ngIf="has_PRODUCT_REFRESHMENT">
+          <div class="dashboard-item">
+            <div>Products/Refreshments</div>
+            <div class="icon-cont" style="width: 36px;">
+              <img src="../../../assets/app-icons/other-products.svg" width="100%"/>
+            </div>
+          </div>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div>
+
       </div>
     
     </ng-container>
