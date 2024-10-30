@@ -9,7 +9,7 @@
 
 <ion-content [fullscreen]="true" style="--background: #f2f2f2">
 
-  <ion-segment [(ngModel)]="selectedTab" style="margin-top: 15px;">
+  <ion-segment [(ngModel)]="selectedTab" style="margin-top: 15px;" (ngModelChange)="tabChanged($event)">
     <ion-segment-button value="products">
       <ion-label>Products</ion-label>
     </ion-segment-button>
@@ -68,13 +68,94 @@
       </ion-card-content>
     </ion-card>
 
-    <app-product-refreshment></app-product-refreshment>
+    <app-product-refreshment (getOrderedProducts)="getOrderedProducts($event)"></app-product-refreshment>
 
     
 
   </ng-container>
 
-  <ng-container *ngIf="selectedTab == 'ordered'"></ng-container>
+  <ng-container *ngIf="selectedTab == 'ordered'">
+    <div class="details-content">
+
+      <div class="details-box" *ngFor="let order of orderDetails; let i = index">
+        
+        <div class="details-item-cont">
+          <div class="details-item">
+            <ion-icon slot="icon-only" src="../../../assets/app-icons/registration-icon.svg"></ion-icon>
+            <div style="margin-left: 10px; text-transform: uppercase;"><span style="font-weight: bold; text-transform: capitalize;">Name:</span> {{
+              order.name }}</div>
+          </div>
+        </div>
+  
+        <div class="details-item-cont">
+          <div class="details-item">
+            <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
+            <div style="margin-left: 10px; margin-right: 6px;">{{ order.date }}</div>
+          </div>
+        </div>
+    
+  
+        <div style="margin-top: 10px; margin-bottom: 15px">
+          <ion-list style="background: transparent;">
+            <ion-item lines="full" style="--background: transparent;">
+              <ion-label class="service-label service-header">Product(s)</ion-label>
+              <ion-label class="service-label service-price service-header">Qty</ion-label>
+              <ion-label class="service-label service-price service-header">Price</ion-label>
+            </ion-item>
+  
+            <ng-container *ngFor="let serviceItem of order.services;">
+              <ion-item style="--background: transparent;">
+                <ion-label class="service-label">{{serviceItem.service}}</ion-label>
+                <ion-label class="service-label service-price" >{{serviceItem.quantity}}</ion-label>
+                <ion-label class="service-label service-price" >{{orderCurrency}} {{serviceItem.total_price}}</ion-label>
+              </ion-item>
+            </ng-container>
+                  
+            
+      
+            <ion-item lines="none">
+              <ion-label class="service-label service-header">Total</ion-label>
+              <ion-label class="service-label service-price service-header" style="font-size: 16px;">{{orderCurrency}} {{order.total_amount}}</ion-label>
+            </ion-item>
+      
+          </ion-list>
+        </div>
+  
+        <div class="details-item-cont">
+          <div class="details-item">
+            <ion-icon slot="icon-only" src="../../../assets/app-icons/payment-status-icon.svg"></ion-icon>
+            <div style="margin-left: 10px;"><span style="font-weight: bold;">Payment Status:</span> {{
+              order.payment_status }} <span *ngIf="order.payment_mode" style="text-transform: capitalize;">| {{order.payment_mode}}</span></div>
+          </div>
+        </div>
+          
+        <div style="display: flex; justify-content: flex-end; align-items: flex-end; margin-top: 15px;">
+          
+          <div>
+            <ion-label class="item-label-info">Has he/she Paid?</ion-label>
+            <div style="display: flex; align-items: center; justify-content: flex-end;">
+              <ion-button>Click To Confirm</ion-button>
+            </div>
+          </div>
+        </div>
+  
+        <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="paymentMode" (ionChange)="confirmPayment(car.id)">
+          <ion-select-option [value]="'cash'" >Cash</ion-select-option>
+          <ion-select-option [value]="'card'" >Card/Swipe</ion-select-option>
+        </ion-select>
+      </div>
+  
+      
+  
+  
+      <div class="details-box" *ngIf="orderDetails.length == 0;">
+        <div class="box-title">
+          <div>No data found.</div>
+  
+        </div>
+      </div>
+    </div>
+  </ng-container>
   <ng-container *ngIf="selectedTab == 'revenue'"></ng-container>
 
   
@@ -84,7 +165,7 @@
   <ion-footer>
     <ion-toolbar style="--background: transparent">
       <div class="submit-cont">
-        <ion-button expand="block">Confirm</ion-button>
+        <ion-button expand="block" [disabled]="!orderedProducts || (orderedProducts && (orderedProducts.orderedProducts.length == 0 || orderedProducts.totalPrice == 0))" (click)="submitOrders()">Confirm</ion-button>
       </div>
     </ion-toolbar>
   </ion-footer>

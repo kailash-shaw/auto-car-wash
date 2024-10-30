@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ApiService } from 'src/app/services/api.service';
@@ -19,6 +19,7 @@ export class ProductRefreshmentComponent  implements OnInit {
   userInfo: any;
   currency: any;
   selectedProduct: any[] = [];
+  @Output() getOrderedProducts = new EventEmitter();
 
   constructor(
     private formBuilder: FormBuilder,
@@ -62,6 +63,7 @@ export class ProductRefreshmentComponent  implements OnInit {
         this.products = res.otherServices;
         this.products.map(item => {
           item.selectedQty = 1;
+          item.totalPrice = item.selectedQty * item.price;
         })
         this.currency = res.currency;
         //this.filteredProducts = res.otherServices;
@@ -71,9 +73,62 @@ export class ProductRefreshmentComponent  implements OnInit {
       });
   }
 
-  onSelectProduct(product: any){
+  onSelectProduct(product: any) {
     this.searchProducts = null;
-    this.selectedProduct.push(product);
+    this.filteredProducts = [];
+    this.searchResult = false;
+
+    let existingProdIndx = this.selectedProduct.findIndex(item => item.id == product.id);
+    if(existingProdIndx != -1){
+      this.selectedProduct[existingProdIndx].selectedQty += 1;
+    } else {
+      this.selectedProduct.push(product);
+    }
+
+  }
+
+  inCreaseProductQty(product: any){
+    product.selectedQty += 1;
+
+    if(product.selectedQty > product.quantity_in_stock){
+      product.selectedQty = product.quantity_in_stock
+    }
+
+    product.totalPrice = product.selectedQty * product.price;
+
+  }
+
+  deCreaseProductQty(product: any){
+    product.selectedQty -= 1;
+
+    if(product.selectedQty <= 0){
+      product.selectedQty = 0;
+    }
+
+    product.totalPrice = product.selectedQty * product.price;
+
+  }
+
+  getTotalPrice(){
+    let totalPrice: any = 0;
+    this.selectedProduct.map(item => {
+      totalPrice += item.totalPrice
+    })
+
+    this.getOrderedProducts.emit({totalPrice: totalPrice, orderedProducts: this.selectedProduct.filter(prod => prod.selectedQty > 0)})
+
+    return totalPrice;
+  }
+
+  deleteProduct(product: any){
+
+    let indx = this.selectedProduct.findIndex(selectdProduct => selectdProduct.id == product.id);
+
+    if(indx != -1){
+      this.selectedProduct.splice(indx, 1);
+      this.getTotalPrice();
+    }
+
   }
 
 }

@@ -18,3 +18,61 @@
     font-size: 13px;
     color: #818181;
   }
+
+  .details-content {
+    .details-box {
+      width: 100%;
+      min-height: 90px;
+      border-radius: 6px;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #dcedf2;
+  
+      .box-title {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        font-size: 14px;
+        font-weight: bold;
+  
+        .icon-cont {
+          display: flex;
+          align-items: center;
+        }
+      }
+  
+      .details-item-cont {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+  
+        .details-item {
+          display: flex;
+          align-items: center;
+        }
+      }
+    }
+  
+    .details-icon {
+      margin-right: 12px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .service-label {
+    font-size: 14px;
+  }
+  
+  .service-price {
+    text-align: right;
+  }
+  
+  .service-header {
+    font-weight: bold;
+  }

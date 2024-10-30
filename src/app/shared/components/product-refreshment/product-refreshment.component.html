@@ -12,10 +12,10 @@
     </ng-container>
   </ion-card>
 
-  <div style="position: absolute; top: 97px; left: 0; width: 100%;">
-    <ion-card style="background: #FFFFFF;" >
-      <ion-list *ngIf="filteredProducts.length>0">
-        <ion-item *ngFor="let product of filteredProducts;" (click)="onSelectProduct(product)">
+  <div style="position: absolute; top: 96px; left: 0; width: 100%; z-index: 100;">
+    <ion-card style="--background: #f2f2f2;" >
+      <ion-list *ngIf="filteredProducts.length>0" style="--background: #f2f2f2; padding: 0;" >
+        <ion-item *ngFor="let product of filteredProducts;" (click)="onSelectProduct(product)" style="--background: #f2f2f2;" >
           <ion-grid>
             <ion-row>
               <ion-col size="9"><ion-label>{{ product.service }}</ion-label></ion-col>
@@ -25,8 +25,8 @@
         </ion-item>
       </ion-list>
     
-      <ion-list *ngIf="searchResult">
-        <ion-item>
+      <ion-list *ngIf="searchResult" style="--background: #f2f2f2; padding: 0;">
+        <ion-item style="--background: #f2f2f2;">
           <ion-label>Not found</ion-label>
         </ion-item>
       </ion-list>
@@ -37,22 +37,57 @@
     <ion-list *ngIf="selectedProduct.length>0">
       <ion-item *ngFor="let product of selectedProduct;">
         <ion-grid>
-          <ion-row>
-            <ion-col size="7"><ion-label>{{ product.service }}</ion-label></ion-col>
-            <ion-col size="2">
-              <ion-item>
-                <ion-icon name="remove-circle" item-right></ion-icon>
-                <ion-input type="number" min="1" [value]="product.selectedQty"
-                  [(ngModel)]="product.selectedQty"></ion-input>
-                <ion-icon name="add-circle"></ion-icon>
-              </ion-item>
+          <ion-row style="margin-left: -10px; margin-right: -10px;">
+
+            <ion-col size="1">
+              <ion-button size="small" fill="clear" style="margin: -10px 0 0 -5px;" (click)="deleteProduct(product)">
+                <ion-icon slot="icon-only"name="trash-outline"></ion-icon>
+              </ion-button>
             </ion-col>
-            <ion-col size="2"><ion-label style="text-align: right;">{{ currency }} {{ product.price
-                }}</ion-label></ion-col>
+
+            <ion-col size="6"><ion-label style="font-size: 14px;">{{ product.service }}</ion-label></ion-col>
+            <ion-col size="3" style="margin-top: -5px;" *ngIf="product.qty_in_stock_applicable == 1">
+              <ion-row>
+                <ion-col size="3" style="padding: 0; text-align: right;">
+                  <ion-button size="small" fill="clear" style="margin: 0;" [disabled]="product.selectedQty == 0" (click)="deCreaseProductQty(product)">
+                    <ion-icon slot="icon-only" name="remove-circle" style="font-size: 22px;"></ion-icon>
+                  </ion-button>
+                </ion-col>
+                <ion-col size="6">
+                  <ion-label style="text-align: center; font-size: 14px;" >{{product.selectedQty}}</ion-label>
+                </ion-col>
+                <ion-col size="3 "style="padding: 0;">
+                  <ion-button size="small" fill="clear" style="margin: 0;" [disabled]="product.quantity_in_stock == product.selectedQty" (click)="inCreaseProductQty(product)">
+                    <ion-icon slot="icon-only" name="add-circle"  style="font-size: 22px;"></ion-icon>
+                  </ion-button>
+                </ion-col>
+              </ion-row>
+            </ion-col>
+
+            <ion-col size="3" style="margin-top: -5px;" *ngIf="product.qty_in_stock_applicable == 0"></ion-col>
+
+            <ion-col size="2"><ion-label style="text-align: right; font-size: 14px;">{{ currency }} {{ product.totalPrice }}</ion-label></ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-item>
+
+      <ion-item>
+        <ion-grid>
+          <ion-row style="margin-left: -10px; margin-right: -10px;">
+            <ion-col size="9">
+              <ion-label style="font-size: 16px; font-weight: bold; color: #1c9cea; text-align: right;">Total</ion-label>
+            </ion-col>
+
+            <ion-col size="3">
+              <ion-label style="font-size: 16px; font-weight: bold; color: #1c9cea; text-align: right;">{{currency}} {{getTotalPrice()}}</ion-label>
+            </ion-col>
           </ion-row>
         </ion-grid>
       </ion-item>
     </ion-list>
+
+
+
   </ion-card>
 
 </div>
