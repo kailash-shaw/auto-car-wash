@@ -31,7 +31,10 @@ export class TabsPage implements OnInit {
 
   initTab(){
     this.eventService.getObservable().subscribe((data: any) => {
-      this.isSubscriptionActive = data.isActive;
+      if(data.name == 'permissions'){
+        this.isSubscriptionActive = data.isActive;
+      }
+      
     })
   }
 

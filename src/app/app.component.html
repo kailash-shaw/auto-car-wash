@@ -53,6 +53,13 @@
                 <ion-label style="font-size: 13px;">Revenue Generated</ion-label>
               </ion-item>
             </ion-menu-toggle>
+
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/products-refreshments']" *ngIf="has_PRODUCT_REFRESHMENT">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/app-icons/other-products.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Products/Refreshments</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
   
             <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/contacts']">
               <ion-item class="menu-item" lines="none" detail="false">
@@ -103,6 +110,13 @@
               <ion-item class="menu-item" lines="none" detail="false">
                 <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
                 <ion-label style="font-size: 13px;">Revenue Generated</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+
+            <ion-menu-toggle auto-hide="false" *ngIf="has_PRODUCT_REFRESHMENT">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/app-icons/other-products.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Products/Refreshments</ion-label>
               </ion-item>
             </ion-menu-toggle>
   

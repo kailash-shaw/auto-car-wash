@@ -3,14 +3,16 @@ import { CommonModule } from '@angular/common';
 import { IonicModule } from '@ionic/angular';
 import { LogOutDirective } from './directives/log-out.directive';
 import { SafeHtmlPipe } from './pipes/safe-html.pipe';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { AccordianComponent } from './components/accordian/accordian.component';
 import { ImageViewerModalComponent } from './components/image-viewer-modal/image-viewer-modal.component';
+import { ProductRefreshmentComponent } from './components/product-refreshment/product-refreshment.component';
 
 @NgModule({
-  declarations: [LogOutDirective, SafeHtmlPipe, AccordianComponent, ImageViewerModalComponent],
+  declarations: [LogOutDirective, SafeHtmlPipe, AccordianComponent, ImageViewerModalComponent, ProductRefreshmentComponent],
 
-  imports: [CommonModule, IonicModule],
+  imports: [CommonModule, IonicModule, FormsModule, ReactiveFormsModule],
   // entryComponents: [ImageViewerComponent],
   exports: [
     LogOutDirective,
@@ -18,7 +20,10 @@ import { ImageViewerModalComponent } from './components/image-viewer-modal/image
     AccordianComponent,
     CommonModule,
     IonicModule,
-    ImageViewerModalComponent
+    ImageViewerModalComponent,
+    ProductRefreshmentComponent,
+    FormsModule, 
+    ReactiveFormsModule
   ],
 })
 export class SharedModule {}

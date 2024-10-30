@@ -133,6 +133,10 @@ const routes: Routes = [
       {
         path: 'daily-summary-report',
         loadChildren: () => import('../daily-summary-report/daily-summary-report.module').then( m => m.DailySummaryReportPageModule)
+      },
+      {
+        path: 'products-refreshments',
+        loadChildren: () => import('../products-refreshments/products-refreshments.module').then( m => m.ProductsRefreshmentsPageModule)
       }
     ],
   },
