@@ -57,6 +57,7 @@ export class CheckoutPage implements OnInit {
       this.washDetails.wash_type.sort((a:any, b:any) => a.price - b.price);
 
       this.washDetails.dob = resp['dob'];
+      this.washDetails.orderedProducts = JSON.parse(resp['orderedProducts']);
 
       if(this.washDetails.is_free_wash){
         if(this.washDetails.loyalty_type == 1){
@@ -174,14 +175,20 @@ export class CheckoutPage implements OnInit {
       dob: this.washDetails.dob
     }
 
-    console.log("params ", addwashparams)
+    //console.log("params ", addwashparams)
 
-   await this.api
+    await this.api
       .authApiPostData('cwo/add-car-wash', addwashparams, true)
       .then(async (res: any) => {
         if (res.success == true || res.success == 'true') {
           this.presentToast('Successfully added to queue');
-          this.router.navigate([`tabs/cars-queue`]);
+
+          if(this.washDetails.orderedProducts){
+            this.submitOrders(res.wash_id);
+          } else {
+            this.router.navigate([`tabs/cars-queue`]);
+          }
+          
         }
       },
       (err: any) => {
@@ -222,6 +229,42 @@ export class CheckoutPage implements OnInit {
     
   }
 
-  
+  async submitOrders(washId: any){
+
+
+    let _orderedProducts: any[] = [];
+
+    this.washDetails.orderedProducts.orderedProducts.map((prod: any) => {
+      _orderedProducts.push({
+        other_service_id: prod.id,
+        unit_price: prod.price,
+        quantity: prod.selectedQty,
+        total_price: prod.totalPrice
+      })
+    })
+
+    
+
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+      car_id: this.washDetails.car_id,
+      name: this.washDetails.driverName,
+      isd_code: this.washDetails.isd_code,
+      phone: this.washDetails.phone,
+      email: this.washDetails.driver_email,
+      wash_id: washId,
+      other_services: JSON.stringify(_orderedProducts),
+      total_amount: this.washDetails.orderedProducts.totalPrice
+    };
+
+
+    await this.api.authApiPostData('cwo/other-services/add', data, true).then(
+      async (res: any) => {
+        this.router.navigate([`tabs/cars-queue`]);
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      });
+    }
 
 }

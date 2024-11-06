@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewChildren, QueryList } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../services/api.service';
@@ -23,6 +23,14 @@ export class ProductsRefreshmentsPage implements OnInit {
   orderDetails: any[] = [];
   orderCurrency: any;
   paymentMode: any = 'cash';
+
+  per_page: any = 20;
+  total_viewed: any = 0;
+  totalCount: any = 0;
+
+  @ViewChildren('taptoconfirm') taptoconfirm: QueryList<IonSelect>;
+
+  revenueData: any = [];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -52,6 +60,17 @@ export class ProductsRefreshmentsPage implements OnInit {
 
   }
 
+  ionViewDidEnter(){
+    let userData: any = localStorage.getItem('userInfo');
+    this.userInfo = JSON.parse(userData);
+    this.selectedTab = 'products';
+    this.total_viewed = 0;
+    this.per_page = 5;
+    this.totalCount = 0;
+    this.paymentMode = 'cash';
+    
+  }
+
   openisdCodeSelect(){
     this.isdcodes.open();
   }
@@ -70,9 +89,9 @@ export class ProductsRefreshmentsPage implements OnInit {
     this.selectedTab = segment;
 
     if(segment == 'ordered'){
-      this.getOrders();
+      this.getOrders(false);
     } else if(segment == 'revenue'){
-
+      this.getRevenueList();
     }
   }
 
@@ -128,25 +147,105 @@ export class ProductsRefreshmentsPage implements OnInit {
       });
   }
 
-  async getOrders(){
+  async getOrders(isSamePage?:boolean){
     let data = {
       cwo_id: this.userInfo.cwo_id,
-      per_page: 10,
-      total_viewed: 0
+      per_page: isSamePage ? this.total_viewed : this.per_page,
+      total_viewed: this.total_viewed
     };
-
 
     await this.api.authApiPostData('cwo/other-services/servicesoldlist', data, true).then(
       async (res: any) => {
+        this.totalCount = res.count;
         this.orderCurrency = res.currency;
-        this.orderDetails = res.otherServiceList;
+        if(isSamePage){
+          this.orderDetails = res.otherServiceList;
+          this.total_viewed = res.otherServiceList.length;
+        } else {
+          this.orderDetails = [...this.orderDetails, ...res.otherServiceList];
+          this.total_viewed += res.otherServiceList.length;
+        }
         
-
-
       },
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)
       });
+  }
+
+  openConfirmPaymentOption(indx: any){
+    setTimeout(() => {
+      this.taptoconfirm.forEach((element, index) => {
+        if(index == indx){
+          element.open()
+        }
+      });
+    }, 500)
+  }
+
+  async confirmPayment(orderId: any){
+    let _url = 'cwo/other-services/payment-status-change';
+    let data = {
+      other_service_report_id: orderId,
+      payment_status:1,
+      payment_mode: this.paymentMode
+    }
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        await this.getOrders(true);
+        this.paymentMode = 'cash';
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
+  }
+
+  async getRevenueList() {
+    let apiurl = 'cwo/other-services/revenue';
+    let data = {
+      cwo_id: this.userInfo.cwo_id,
+    };
+    await this.api.authApiPostData(apiurl, data, true).then(
+      async (res: any) => {
+        this.revenueData = await res;
+        console.log('this.revenueData', this.revenueData);
+
+        let todayRevenueInCard = this.revenueData.todayRevenueInCard;
+        /* todayRevenueInCard = todayRevenueInCard.replace('R', ''); */
+
+        let todayRevenueInCash = this.revenueData.todayRevenueInCash;
+        /* todayRevenueInCash = todayRevenueInCash.replace('R', ''); */
+
+        let todayRevenueInContract = this.revenueData.todayRevenueInContract;
+
+        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard) + Number(todayRevenueInContract);
+
+        let monthToDateRevenueInCard = this.revenueData.monthToDateRevenueInCard;
+        /* monthToDateRevenueInCard = monthToDateRevenueInCard.replace('R', ''); */
+
+        let monthToDateRevenueInCash = this.revenueData.monthToDateRevenueInCash;
+        /* monthToDateRevenueInCash = monthToDateRevenueInCash.replace('R', ''); */
+
+        let monthToDateRevenueInContract = this.revenueData.monthToDateRevenueInContract;
+
+        this.revenueData.totalMonthToDateRevenue = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard) + Number(monthToDateRevenueInContract);
+
+        let yearToDateRevenueInCard = this.revenueData.yearToDateRevenueInCard;
+        /* yearToDateRevenueInCard = yearToDateRevenueInCard.replace('R', ''); */
+
+        let yearToDateRevenueInCash = this.revenueData.yearToDateRevenueInCash
+        /* yearToDateRevenueInCash = yearToDateRevenueInCash.replace('R', ''); */
+
+        let yearToDateRevenueInContract = this.revenueData.yearToDateRevenueInContract;
+
+        this.revenueData.totalYearToDateRevenue = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash) + Number(yearToDateRevenueInContract);
+                
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
   }
 
 }

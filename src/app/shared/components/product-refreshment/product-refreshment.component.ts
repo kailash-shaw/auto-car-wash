@@ -35,12 +35,22 @@ export class ProductRefreshmentComponent  implements OnInit {
     this.getProducts();
   }
 
+  resetProduct(){
+    this.addProducts = false;
+    this.searchProducts = "";
+    this.searchResult = false;
+    this.products = [];
+    this.filteredProducts = [];
+    this.selectedProduct = [];
+
+    this.getProducts();
+    
+  }
+
   filterItems(ev: any) {
     const val = ev.target.value;
     if (val.length >= 2) {
       this.filteredProducts = this.products.filter((d) => d.service.toLowerCase().includes(val));
-
-      console.log("filteredProducts ", this.filteredProducts);
 
       if (this.filteredProducts.length == 0) {
         this.searchResult = true;

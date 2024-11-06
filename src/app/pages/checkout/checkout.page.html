@@ -119,6 +119,71 @@
 		</ion-list>
 									
 	</ion-card>
+
+	<ng-container *ngIf="washDetails.orderedProducts">
+		<ion-card mode="md" style="background: #FFFFFF;" >
+			<ion-item lines="none">
+				<ion-label class="service-label service-header">Product(s)/Refreshment(s)</ion-label>
+			</ion-item>
+			
+			<ion-list>
+				<ion-item lines="full">
+					<ion-row style="width: 100%;">
+						<ion-col size="7" style="padding-left: 0;">
+							<ion-label class="service-label service-header">Product(s)</ion-label>
+						</ion-col>
+
+						<ion-col size="5" style="padding-right: 0;">
+							<ion-row>
+								<ion-col size="4" style="padding-left: 0;">
+									<ion-label class="service-label service-qty service-header" style="text-align: center;">Qty</ion-label>
+								</ion-col>
+
+								<ion-col size="8" style="padding-right: 0;">
+									<ion-label class="service-label service-price service-header">Price</ion-label>
+								</ion-col>
+							</ion-row>
+						</ion-col>
+					</ion-row>
+					
+				</ion-item>
+
+				<ng-container *ngFor="let orderedProduct of washDetails.orderedProducts.orderedProducts">
+					<ion-item >
+						<ion-row style="width: 100%;">
+							<ion-col size="7" style="padding-left: 0;">
+								<ion-label class="service-label">{{orderedProduct.service}}</ion-label>
+							</ion-col>
+							<ion-col size="5" style="padding-right: 0;">
+								<ion-row>
+									<ion-col size="4" style="padding-left: 0;">
+										<ion-label class="service-label service-qty" *ngIf="orderedProduct.qty_in_stock_applicable == 1">{{orderedProduct.selectedQty}}</ion-label>
+									</ion-col>
+									<ion-col size="8" style="padding-right: 0;">
+										<ion-label class="service-label service-price">R{{orderedProduct.totalPrice}}</ion-label>
+									</ion-col>
+								</ion-row>
+							</ion-col>
+						</ion-row>
+						
+					</ion-item>
+				</ng-container>			
+
+				<ion-item lines="none">
+					<ion-label class="service-label service-header">Total</ion-label>
+					<ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{washDetails.orderedProducts.totalPrice}}</ion-label>
+				</ion-item>
+
+			</ion-list>
+										
+		</ion-card>
+		<ion-card mode="md" style="background: #FFFFFF;" >
+			<ion-item lines="none">
+				<ion-label class="service-label service-header">Total</ion-label>
+				<ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{washDetails.orderedProducts.totalPrice + getTotalItem()}}</ion-label>
+			</ion-item>
+		</ion-card>
+	</ng-container>
 	
 </ion-content>
 

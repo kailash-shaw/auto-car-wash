@@ -6,6 +6,7 @@ import { IonicModule } from '@ionic/angular';
 
 import { WashTypePageRoutingModule } from './wash-type-routing.module';
 import { WashTypePage } from './wash-type.page';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   imports: [
@@ -14,6 +15,7 @@ import { WashTypePage } from './wash-type.page';
     IonicModule,
     WashTypePageRoutingModule,
     ReactiveFormsModule,
+    SharedModule
   ],
   declarations: [WashTypePage]
 })

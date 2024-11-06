@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { AlertController } from '@ionic/angular';
 import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HelperService } from '../../services/helper.service';
+import { ProductRefreshmentComponent } from 'src/app/shared/components/product-refreshment/product-refreshment.component';
 
 @Component({
   selector: 'app-wash-type',
@@ -43,6 +44,9 @@ export class WashTypePage implements OnInit {
   loyalty_type: any;
   no_of_paid_wash: any;
   dob: any;
+  orderedProducts: any;
+
+  @ViewChild('productRefreshment', {static: false}) productRefreshment:ProductRefreshmentComponent;
 
   constructor(
     public alertController: AlertController,
@@ -109,7 +113,11 @@ export class WashTypePage implements OnInit {
     this.maxDate = new Date().toISOString();
     this.searchedArr.map(washItem => {
       washItem.selected = false;
-    })
+    });
+
+    this.orderedProducts = null;
+
+    this.productRefreshment.resetProduct();
   }
 
   searchWash(evt: any) {
@@ -151,7 +159,8 @@ export class WashTypePage implements OnInit {
       discount_value_in_percentage: this.discount_value_in_percentage,
       loyalty_type: this.loyalty_type,
       no_of_paid_wash: this.no_of_paid_wash,
-      dob: this.dob
+      dob: this.dob,
+      orderedProducts: JSON.stringify(this.orderedProducts)
     };
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});
@@ -229,5 +238,9 @@ export class WashTypePage implements OnInit {
     }
 
     return true;
+  }
+
+  getOrderedProducts(_orderedProducts: any){
+    this.orderedProducts = _orderedProducts;
   }
 }
