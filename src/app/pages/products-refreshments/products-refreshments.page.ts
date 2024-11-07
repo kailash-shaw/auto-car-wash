@@ -65,7 +65,7 @@ export class ProductsRefreshmentsPage implements OnInit {
     this.userInfo = JSON.parse(userData);
     this.selectedTab = 'products';
     this.total_viewed = 0;
-    this.per_page = 5;
+    this.per_page = 20;
     this.totalCount = 0;
     this.paymentMode = 'cash';
     
