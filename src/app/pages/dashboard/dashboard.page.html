@@ -1,4 +1,4 @@
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="false">
   <div class="dashboard-content" >
     <div class="cwo-logo">
       <img [src]="userInfo?.cwo_logo" />
@@ -109,11 +109,21 @@
           <ion-ripple-effect></ion-ripple-effect>
         </div>
 
-        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('products-refreshments')" *ngIf="has_PRODUCT_REFRESHMENT">
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('products-refreshments/products')" *ngIf="has_PRODUCT_REFRESHMENT">
           <div class="dashboard-item">
             <div>Products/Refreshments</div>
             <div class="icon-cont" style="width: 36px;">
               <img src="../../../assets/app-icons/other-products.svg" width="100%"/>
+            </div>
+          </div>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div>
+
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('products-refreshments/revenue')" *ngIf="has_PRODUCT_REFRESHMENT">
+          <div class="dashboard-item">
+            <div>Revenue Generated (Other Products)</div>
+            <div class="icon-cont">
+              <img src="../../../assets/app-icons/revenue.svg" />
             </div>
           </div>
           <ion-ripple-effect></ion-ripple-effect>

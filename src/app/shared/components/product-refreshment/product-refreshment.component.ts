@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, Input } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ApiService } from 'src/app/services/api.service';
@@ -20,6 +20,7 @@ export class ProductRefreshmentComponent  implements OnInit {
   currency: any;
   selectedProduct: any[] = [];
   @Output() getOrderedProducts = new EventEmitter();
+  @Input() hideAddCheckbox:boolean = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -32,6 +33,7 @@ export class ProductRefreshmentComponent  implements OnInit {
   ngOnInit() {
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
+    this.addProducts = this.hideAddCheckbox;
     this.getProducts();
   }
 

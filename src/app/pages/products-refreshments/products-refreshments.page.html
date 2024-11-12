@@ -68,7 +68,7 @@
       </ion-card-content>
     </ion-card>
 
-    <app-product-refreshment (getOrderedProducts)="getOrderedProducts($event)"></app-product-refreshment>
+    <app-product-refreshment (getOrderedProducts)="getOrderedProducts($event)" [hideAddCheckbox]="true"></app-product-refreshment>
 
     
 
@@ -98,16 +98,21 @@
         <div style="margin-top: 10px; margin-bottom: 15px">
           <ion-list style="background: transparent;">
             <ion-item lines="full" style="--background: transparent;">
-              <ion-label class="service-label service-header">Product(s)</ion-label>
+              <!-- <ion-label class="service-label service-header">Product(s)</ion-label>
               <ion-label class="service-label service-price service-header">Qty</ion-label>
-              <ion-label class="service-label service-price service-header">Price</ion-label>
+              <ion-label class="service-label service-price service-header">Price</ion-label> -->
+
+              <div class="service-label service-header" style="width: 60%;">Product(s)</div>
+              <div class="service-label service-price service-header" style="width: 15%; text-align: center;">Qty</div>
+              <div class="service-label service-price service-header" style="width: 25%; text-align: right;">Price</div>
+
             </ion-item>
   
             <ng-container *ngFor="let serviceItem of order.services;">
               <ion-item style="--background: transparent;">
-                <ion-label class="service-label">{{serviceItem.service}}</ion-label>
-                <ion-label class="service-label service-price" >{{serviceItem.quantity}}</ion-label>
-                <ion-label class="service-label service-price" >{{orderCurrency}} {{serviceItem.total_price}}</ion-label>
+                <div class="service-label" style="width: 60%;">{{serviceItem.service}}</div>
+                <div class="service-label service-price" style="width: 15%; text-align: center;">{{serviceItem.qty_in_stock_applicable == 1 ? serviceItem.quantity : ''}}</div>
+                <div class="service-label service-price" style="width: 25%; text-align: right;">{{orderCurrency}} {{serviceItem.total_price}}</div>
               </ion-item>
             </ng-container>
                   
@@ -143,12 +148,9 @@
           <ion-select-option [value]="'cash'" >Cash</ion-select-option>
           <ion-select-option [value]="'card'" >Card/Swipe</ion-select-option>
         </ion-select>
-      </div>
+      </div>  
   
-      
-  
-  
-      <div class="details-box" *ngIf="orderDetails.length == 0;">
+      <div class="details-box" *ngIf="noOrder">
         <div class="box-title">
           <div>No data found.</div>
   
@@ -156,7 +158,7 @@
       </div>
     </div>
   </ng-container>
-  <ng-container *ngIf="selectedTab == 'revenue'">
+  <ng-container *ngIf="selectedTab == 'revenue' && revenueData">
     <div class="revenue-content">
       <div class="revenue-box today">
         <div class="box-title">

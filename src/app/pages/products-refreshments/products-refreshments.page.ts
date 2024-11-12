@@ -30,7 +30,8 @@ export class ProductsRefreshmentsPage implements OnInit {
 
   @ViewChildren('taptoconfirm') taptoconfirm: QueryList<IonSelect>;
 
-  revenueData: any = [];
+  revenueData: any;
+  noOrder:boolean = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -43,7 +44,7 @@ export class ProductsRefreshmentsPage implements OnInit {
   ngOnInit() {
 
     let userData: any = localStorage.getItem('userInfo');
-    this.userInfo = JSON.parse(userData);
+    this.userInfo = JSON.parse(userData);    
 
     this.informationForm = this.formBuilder.group({
       name: [''],
@@ -57,18 +58,21 @@ export class ProductsRefreshmentsPage implements OnInit {
     })
 
     this.isdCodeItem = this.informationForm.value.isdcode;
-
   }
 
   ionViewDidEnter(){
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
-    this.selectedTab = 'products';
+    this.selectedTab = null;
     this.total_viewed = 0;
     this.per_page = 20;
     this.totalCount = 0;
     this.paymentMode = 'cash';
-    
+    this.noOrder = false;
+    this.orderedProducts = null;
+
+    let _selectedTab = this.route.snapshot.paramMap.get('section');
+    this.tabChanged(_selectedTab)
   }
 
   openisdCodeSelect(){
@@ -84,15 +88,25 @@ export class ProductsRefreshmentsPage implements OnInit {
   }
 
   tabChanged(segment: any){
-    console.log(segment)
 
-    this.selectedTab = segment;
+    this.selectedTab = '';
+    this.orderDetails = [];
+    this.revenueData = null;
 
-    if(segment == 'ordered'){
-      this.getOrders(false);
-    } else if(segment == 'revenue'){
-      this.getRevenueList();
-    }
+    setTimeout(() => {
+      this.selectedTab = segment;
+      if (segment == 'ordered') {
+        this.router.navigate(['tabs//products-refreshments/ordered']);
+        this.getOrders(false);
+      } else if (segment == 'revenue') {
+        this.router.navigate(['tabs//products-refreshments/revenue']);
+        this.getRevenueList();
+      } else if (segment == 'products') {
+        this.router.navigate(['tabs//products-refreshments/products']);
+      }
+    }, 500)
+
+    
   }
 
   getOrderedProducts(_orderedProducts: any){
@@ -148,10 +162,17 @@ export class ProductsRefreshmentsPage implements OnInit {
   }
 
   async getOrders(isSamePage?:boolean){
+
+    let isPagePageViewed = this.total_viewed - this.per_page;
+
+    if(isPagePageViewed < 0){
+      isPagePageViewed = 0;
+    }
+
     let data = {
       cwo_id: this.userInfo.cwo_id,
       per_page: isSamePage ? this.total_viewed : this.per_page,
-      total_viewed: this.total_viewed
+      total_viewed: isSamePage ? isPagePageViewed : this.total_viewed
     };
 
     await this.api.authApiPostData('cwo/other-services/servicesoldlist', data, true).then(
@@ -164,6 +185,12 @@ export class ProductsRefreshmentsPage implements OnInit {
         } else {
           this.orderDetails = [...this.orderDetails, ...res.otherServiceList];
           this.total_viewed += res.otherServiceList.length;
+        }
+
+        if(this.orderDetails.length > 0) {
+          this.noOrder = false;
+        } else {
+          this.noOrder = true;
         }
         
       },
@@ -194,6 +221,7 @@ export class ProductsRefreshmentsPage implements OnInit {
       async (res: any) => {
         await this.getOrders(true);
         this.paymentMode = 'cash';
+        this.noOrder = false;
       },
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)
@@ -247,5 +275,11 @@ export class ProductsRefreshmentsPage implements OnInit {
       }
     );
   }
+
+  /* navigateToPage(toPage: any) {
+    setTimeout(() => {
+      this.router.navigate(['tabs/' + `${toPage}`]);
+    }, 500);
+  } */
 
 }

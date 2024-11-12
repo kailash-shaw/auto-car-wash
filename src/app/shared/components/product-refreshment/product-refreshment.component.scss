@@ -34,3 +34,13 @@
     z-index: 1;
     border: 1px solid #A5A5a5;
   }
+
+.product-row {
+  display: flex;
+  width: 100%;
+
+  .product-item {
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+}

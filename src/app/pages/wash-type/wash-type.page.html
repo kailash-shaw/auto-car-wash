@@ -80,7 +80,7 @@
     </ion-card-header>
   </ion-card>
 
-  <app-product-refreshment (getOrderedProducts)="getOrderedProducts($event)" #productRefreshment></app-product-refreshment>
+  <app-product-refreshment (getOrderedProducts)="getOrderedProducts($event)" #productRefreshment [hideAddCheckbox]="false"></app-product-refreshment>
 
   <div class="search-bar-cont">
     <ion-searchbar mode="ios" placeholder="Search wash type" class="washtype-search-bar"

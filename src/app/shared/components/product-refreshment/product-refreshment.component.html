@@ -2,7 +2,8 @@
   <ion-card style="background: #FFFFFF;">
     <ion-card-header>
       <ion-card-title style="font-size: 16px; font-weight: bold;">
-        <ion-checkbox labelPlacement="end" [(ngModel)]="addProducts">Add Products / Refreshments</ion-checkbox>
+        <ion-checkbox labelPlacement="end" [(ngModel)]="addProducts" *ngIf="!hideAddCheckbox">Add Products / Refreshments</ion-checkbox>
+        <ion-label *ngIf="hideAddCheckbox">Products / Refreshments</ion-label>
       </ion-card-title>
     </ion-card-header>
   
@@ -36,7 +37,7 @@
   <ion-card style="background: #FFFFFF;" *ngIf="selectedProduct.length > 0">
     <ion-list *ngIf="selectedProduct.length>0">
       <ion-item *ngFor="let product of selectedProduct;">
-        <ion-grid>
+        <!-- <ion-grid>
           <ion-row style="margin-left: -10px; margin-right: -10px;">
 
             <ion-col size="1">
@@ -68,7 +69,33 @@
 
             <ion-col size="2"><ion-label style="text-align: right; font-size: 14px;">{{ currency }} {{ product.totalPrice }}</ion-label></ion-col>
           </ion-row>
-        </ion-grid>
+        </ion-grid> -->
+
+        <div class="product-row">
+          <div class="product-item" style="width: 10%;">
+            <ion-button size="small" fill="clear" style="margin: -10px 0 0 -5px;" (click)="deleteProduct(product)">
+              <ion-icon slot="icon-only"name="trash-outline"></ion-icon>
+            </ion-button>
+          </div>
+          <div class="product-item" style="width: 48%; padding-right: 3px;">{{ product.service }}</div>
+          <div class="product-item" style="width: 25%; padding-left: 2px; padding-right: 2px; display: flex;">
+            <ng-container *ngIf="product.qty_in_stock_applicable == 1">
+              <div style="width: 35%;">
+                <ion-button size="small" fill="clear" style="margin-top: -8px;" [disabled]="product.selectedQty == 0" (click)="deCreaseProductQty(product)">
+                  <ion-icon slot="icon-only" name="remove-circle" style="font-size: 22px;"></ion-icon>
+                </ion-button>
+              </div>
+              <div style="width: 30%; text-align: center;">{{product.selectedQty}}</div>
+              <div style="width: 35%;">
+                <ion-button size="small" fill="clear" style="margin-top: -8px;" [disabled]="product.quantity_in_stock == product.selectedQty" (click)="inCreaseProductQty(product)">
+                  <ion-icon slot="icon-only" name="add-circle"  style="font-size: 22px;"></ion-icon>
+                </ion-button>
+              </div>
+            </ng-container>
+          </div>
+          <div class="product-item" style="width: 17%; text-align: right;">{{ currency }} {{ product.totalPrice }}</div>
+        </div>
+
       </ion-item>
 
       <ion-item>

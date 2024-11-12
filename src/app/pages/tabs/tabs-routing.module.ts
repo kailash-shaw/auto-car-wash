@@ -135,7 +135,7 @@ const routes: Routes = [
         loadChildren: () => import('../daily-summary-report/daily-summary-report.module').then( m => m.DailySummaryReportPageModule)
       },
       {
-        path: 'products-refreshments',
+        path: 'products-refreshments/:section',
         loadChildren: () => import('../products-refreshments/products-refreshments.module').then( m => m.ProductsRefreshmentsPageModule)
       }
     ],

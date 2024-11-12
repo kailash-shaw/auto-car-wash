@@ -54,10 +54,17 @@
               </ion-item>
             </ion-menu-toggle>
 
-            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/products-refreshments']" *ngIf="has_PRODUCT_REFRESHMENT">
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/products-refreshments/products']" *ngIf="has_PRODUCT_REFRESHMENT">
               <ion-item class="menu-item" lines="none" detail="false">
                 <ion-icon slot="start" src="../assets/app-icons/other-products.svg"></ion-icon>
                 <ion-label style="font-size: 13px;">Products/Refreshments</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/products-refreshments/revenue']" *ngIf="has_PRODUCT_REFRESHMENT">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/menu-icons/revenue.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">Revenue Generated (Other Products)</ion-label>
               </ion-item>
             </ion-menu-toggle>
   
