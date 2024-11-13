@@ -9,7 +9,7 @@
   
     <ng-container *ngIf="addProducts">
         <ion-searchbar placeholder="Select your product..." [(ngModel)]="searchProducts" mode="md" show-clear-button="focus" class="search-bar"
-          (ionInput)="filterItems($event)" spellcheck="true" debounce="500" ></ion-searchbar>
+          (ionInput)="filterItems($event)" spellcheck="true" debounce="500" (ionFocus)="onFocusSearch()" (ionBlur)="onBlurSearch()"></ion-searchbar>
     </ng-container>
   </ion-card>
 

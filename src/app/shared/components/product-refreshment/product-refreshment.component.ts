@@ -61,7 +61,7 @@ export class ProductRefreshmentComponent  implements OnInit {
       }
       
     } else {
-      this.filteredProducts = [];
+      this.filteredProducts = this.products;
       this.searchResult = false;
     }
   }
@@ -94,6 +94,7 @@ export class ProductRefreshmentComponent  implements OnInit {
     if(existingProdIndx != -1){
       this.selectedProduct[existingProdIndx].selectedQty += 1;
     } else {
+      product.selectedQty = 1;
       this.selectedProduct.push(product);
     }
 
@@ -140,6 +141,19 @@ export class ProductRefreshmentComponent  implements OnInit {
       this.selectedProduct.splice(indx, 1);
       this.getTotalPrice();
     }
+
+  }
+
+  onFocusSearch(){
+    this.filteredProducts = this.products;
+  }
+
+  onBlurSearch() {
+    setTimeout(() => {
+      this.searchProducts = null;
+      this.filteredProducts = [];
+      this.searchResult = false;
+    }, 800)
 
   }
 
