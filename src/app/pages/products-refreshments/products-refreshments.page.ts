@@ -302,7 +302,26 @@ export class ProductsRefreshmentsPage implements OnInit {
     await prompt.present();
   }
 
-  confirmCanelWash(orderId: any){
+  async confirmCanelWash(orderId: any){
+
+    let url: any = 'cwo/other-services/cancel';
+
+    let _url = 'cwo/other-services/payment-status-change';
+    let data = {
+      other_service_report_id: orderId,
+      payment_status:1,
+      payment_mode: this.paymentMode
+    }
+
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        await this.getOrders(true);
+        this.noOrder = false;
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
 
   }
 
