@@ -60,6 +60,27 @@
           
         </div>
       </div>
+      
+      <div class="details-item-cont" *ngIf="car.make">
+        <div class="details-item" style="align-items: flex-start;">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Make:</span> {{ car.make }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont" *ngIf="car.car_model">
+        <div class="details-item" style="align-items: flex-start;">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Model:</span> {{ car.car_model }}</div>
+        </div>
+      </div>
+
+      <div class="details-item-cont" *ngIf="car.vehicle_color">
+        <div class="details-item" style="align-items: flex-start;">
+          <ion-icon slot="icon-only" src="../../../assets/app-icons/washtype-icon.svg"></ion-icon>
+          <div style="margin-left: 10px;"><span style="font-weight: bold;">Vehicle Color:</span> {{ car.vehicle_color }}</div>
+        </div>
+      </div>
 
       <div class="details-item-cont">
         <div class="details-item" style="align-items: flex-start;">

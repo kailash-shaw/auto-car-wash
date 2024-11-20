@@ -97,6 +97,7 @@ export class ManualEntryPage implements OnInit {
       cleaners: [''],
       isdcode: [''],
       vehicle_color: [''],
+      car_model: ['']
     });
   }
 
@@ -152,6 +153,7 @@ export class ManualEntryPage implements OnInit {
     };
 
     let make = data.make;
+    let car_model = data.car_model;
 
     if (this.carDetails) {
       carData.car_id = this.carDetails.id;
@@ -165,6 +167,7 @@ export class ManualEntryPage implements OnInit {
       carData.driver_email = data.email;
       carData.vehicle_color = data.vehicle_color;
       carData.dob = this.birthDate;
+      carData.car_model  = car_model.toUpperCase();
 
       this.addCarOwner(carData);
     } else {
@@ -243,7 +246,8 @@ export class ManualEntryPage implements OnInit {
           email: this.ownerDetails && this.ownerDetails.email ? this.ownerDetails.email : '',
           make: this.ownerDetails && this.ownerDetails.make ? this.ownerDetails.make : '',
           isdcode: this.ownerDetails && this.ownerDetails.isd_code ? `+${this.ownerDetails.isd_code}` : '+27',
-          vehicle_color: this.carDetails && this.carDetails.vehicle_color ? this.carDetails.vehicle_color : ''
+          vehicle_color: this.carDetails && this.carDetails.vehicle_color ? this.carDetails.vehicle_color : '',
+          car_model: this.carDetails && this.carDetails.car_model ? this.carDetails.car_model : ''
         });
 
     

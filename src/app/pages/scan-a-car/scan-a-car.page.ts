@@ -90,7 +90,9 @@ export class ScanACarPage implements OnInit {
       vin: [''],
       name: [''],
       licence_expiry: [''],
-      vehicle_color: ['']
+      vehicle_color: [''],
+      car_model: ['']
+
     });
 
     this.imageData = {
@@ -153,7 +155,8 @@ export class ScanACarPage implements OnInit {
           engine_num: barcodeDataSTArray[13],
           vin: barcodeDataSTArray[12],
           licence_expiry: barcodeDataSTArray[14],
-          vehicle_color: barcodeDataSTArray[11]
+          vehicle_color: barcodeDataSTArray[11],
+          car_model: barcodeDataSTArray[10]
         });
 
         /* await this.bodyTypeArr.filter(async (item) => {
@@ -227,7 +230,8 @@ export class ScanACarPage implements OnInit {
             engine_num: this.carDetails.engine_no,
             vin: this.carDetails.vin,
             licence_expiry: this.carDetails.license_expiry_date,
-            vehicle_color : this.carDetails.vehicle_color
+            vehicle_color : this.carDetails.vehicle_color,
+            car_model: this.carDetails.car_model
           });
         }
       },
@@ -417,6 +421,7 @@ export class ScanACarPage implements OnInit {
             imgData.append('vin', values.vin);
             imgData.append('license_expiry_date', values.licence_expiry);
             imgData.append('vehicle_color ', values.vehicle_color);
+            imgData.append('car_model ', values.car_model);
           };
 
           reader.readAsArrayBuffer(file);
@@ -535,7 +540,6 @@ export class ScanACarPage implements OnInit {
     let data: any = {};
     data.car_registration_no = values.regn_no;
     data.control_no = values.control_no;
-    data.car_model = values.make;
     data.keytag = values.keytag;
     data.make = values.make;
     data.body_type_id = values.btype;
@@ -544,6 +548,7 @@ export class ScanACarPage implements OnInit {
     data.vin = values.vin;
     data.license_expiry_date = values.licence_expiry;
     data.vehicle_color = values.vehicle_color;
+    data.car_model = values.car_model;
 
     console.log("scan ", data);
 
