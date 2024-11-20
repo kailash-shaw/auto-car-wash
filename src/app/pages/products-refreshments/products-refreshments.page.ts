@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { phoneNumbers } from '../phone-numbers/phone-numbers';
-import { IonSelect } from '@ionic/angular';
+import { IonSelect, AlertController } from '@ionic/angular';
 import { HelperService } from '../../services/helper.service';
 
 @Component({
@@ -38,7 +38,8 @@ export class ProductsRefreshmentsPage implements OnInit {
     private api: ApiService,
     private router: Router,
     private route: ActivatedRoute,
-    private helperService: HelperService
+    private helperService: HelperService,
+    public alertCtrl: AlertController,
   ) { }
 
   ngOnInit() {
@@ -276,10 +277,33 @@ export class ProductsRefreshmentsPage implements OnInit {
     );
   }
 
-  /* navigateToPage(toPage: any) {
-    setTimeout(() => {
-      this.router.navigate(['tabs/' + `${toPage}`]);
-    }, 500);
-  } */
+  async cancelOrder(order: any){
+    const prompt = await this.alertCtrl.create({
+      header: 'Are you sure want to cancel this order?',
+      buttons: [
+        {
+          text: 'No',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (data) => {},
+        },
+        {
+          text: 'Yes',
+          handler: async (data) => {
+
+            await this.confirmCanelWash(order.id);     
+
+          }
+        },
+      ],
+
+      backdropDismiss: false,
+    });
+    await prompt.present();
+  }
+
+  confirmCanelWash(orderId: any){
+
+  }
 
 }

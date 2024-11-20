@@ -103,9 +103,13 @@ export class ProductRefreshmentComponent  implements OnInit {
   inCreaseProductQty(product: any){
     product.selectedQty += 1;
 
-    if(product.selectedQty > product.quantity_in_stock){
-      product.selectedQty = product.quantity_in_stock
+    if(product.quantity_in_stock){
+      if(product.selectedQty > product.quantity_in_stock){
+        product.selectedQty = product.quantity_in_stock
+      }
     }
+
+    
 
     product.totalPrice = product.selectedQty * product.price;
 

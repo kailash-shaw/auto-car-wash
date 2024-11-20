@@ -2,8 +2,8 @@
   <ion-card style="background: #FFFFFF;">
     <ion-card-header>
       <ion-card-title style="font-size: 16px; font-weight: bold;">
-        <ion-checkbox labelPlacement="end" [(ngModel)]="addProducts" *ngIf="!hideAddCheckbox">Add Products / Refreshments</ion-checkbox>
-        <ion-label *ngIf="hideAddCheckbox">Products / Refreshments</ion-label>
+        <ion-checkbox labelPlacement="end" [(ngModel)]="addProducts" *ngIf="!hideAddCheckbox">Add Other Products/Services</ion-checkbox>
+        <ion-label *ngIf="hideAddCheckbox">Other Products/Services</ion-label>
       </ion-card-title>
     </ion-card-header>
   
@@ -87,9 +87,18 @@
               </div>
               <div style="width: 30%; text-align: center;">{{product.selectedQty}}</div>
               <div style="width: 35%;">
-                <ion-button size="small" fill="clear" style="margin-top: -8px;" [disabled]="product.quantity_in_stock == product.selectedQty" (click)="inCreaseProductQty(product)">
-                  <ion-icon slot="icon-only" name="add-circle"  style="font-size: 22px;"></ion-icon>
-                </ion-button>
+                <ng-container *ngIf="product.quantity_in_stock">
+                  <ion-button size="small" fill="clear" style="margin-top: -8px;" [disabled]="product.quantity_in_stock == product.selectedQty" (click)="inCreaseProductQty(product)">
+                    <ion-icon slot="icon-only" name="add-circle"  style="font-size: 22px;"></ion-icon>
+                  </ion-button>
+                </ng-container>
+
+                <ng-container *ngIf="!product.quantity_in_stock">
+                  <ion-button size="small" fill="clear" style="margin-top: -8px;" (click)="inCreaseProductQty(product)">
+                    <ion-icon slot="icon-only" name="add-circle"  style="font-size: 22px;"></ion-icon>
+                  </ion-button>
+                </ng-container>
+                
               </div>
             </ng-container>
           </div>

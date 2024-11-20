@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/dashboard"></ion-back-button>
     </ion-buttons>
-    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Products / Refreshments</ion-title>
+    <ion-title mode="md" style="padding-left: 0; font-size: 18px;">Other Products/Services</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -134,8 +134,10 @@
           </div>
         </div>
           
-        <div style="display: flex; justify-content: flex-end; align-items: flex-end; margin-top: 15px;">
-          
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 15px;">
+          <div>
+            <ion-button (click)="cancelOrder(order)" [disabled]="order.payment_status_id > 0">Cancel</ion-button>
+          </div>
           <div>
             <ion-label class="item-label-info">Has he/she Paid?</ion-label>
             <div style="display: flex; align-items: center; justify-content: flex-end;">
@@ -147,6 +149,7 @@
         <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="paymentMode" (ionChange)="confirmPayment(order.id)">
           <ion-select-option [value]="'cash'" >Cash</ion-select-option>
           <ion-select-option [value]="'card'" >Card/Swipe</ion-select-option>
+          <ion-select-option [value]="'contract'" >Contract/EFT</ion-select-option>
         </ion-select>
       </div>  
   
@@ -192,6 +195,20 @@
   
           <div class="revenue-item">
             <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.todayRevenueInCard)?revenueData.todayRevenueInCard:0 }}</div>
+          </div>
+        </div>
+        
+        <div class="revenue-item-cont">
+          <div class="revenue-item">
+            <div class="revenue-icon">
+              <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+              <ion-icon name="document-text-outline"></ion-icon>
+            </div>
+            <div>Contract</div>
+          </div>
+  
+          <div class="revenue-item">
+            <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.todayRevenueInContract)?revenueData.todayRevenueInContract:0 }}</div>
           </div>
         </div>
     
@@ -242,6 +259,20 @@
             <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.monthToDateRevenueInCard)?revenueData.monthToDateRevenueInCard:0 }}</div>
           </div>
         </div>
+
+        <div class="revenue-item-cont">
+          <div class="revenue-item">
+            <div class="revenue-icon">
+              <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+              <ion-icon name="document-text-outline"></ion-icon>
+            </div>
+            <div>Contract</div>
+          </div>
+  
+          <div class="revenue-item">
+            <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.monthToDateRevenueInContract)?revenueData.monthToDateRevenueInContract:0 }}</div>
+          </div>
+        </div>
     
         <div class="revenue-item-cont">
           <div class="revenue-item">
@@ -289,6 +320,20 @@
   
           <div class="revenue-item">
             <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.yearToDateRevenueInCard)?revenueData.yearToDateRevenueInCard:0 }}</div>
+          </div>
+        </div>
+
+        <div class="revenue-item-cont">
+          <div class="revenue-item">
+            <div class="revenue-icon">
+              <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+              <ion-icon name="document-text-outline"></ion-icon>
+            </div>
+            <div>Contract</div>
+          </div>
+  
+          <div class="revenue-item">
+            <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.yearToDateRevenueInContract)?revenueData.yearToDateRevenueInContract:0 }}</div>
           </div>
         </div>
     
