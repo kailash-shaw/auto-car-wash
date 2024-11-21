@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { phoneNumbers } from '../phone-numbers/phone-numbers';
-import { IonSelect, AlertController } from '@ionic/angular';
+import { IonSelect, AlertController, ToastController } from '@ionic/angular';
 import { HelperService } from '../../services/helper.service';
 
 @Component({
@@ -33,6 +33,15 @@ export class ProductsRefreshmentsPage implements OnInit {
   revenueData: any;
   noOrder:boolean = false;
 
+  alertInputs = [
+    {
+      placeholder: 'Enter 4 digit code',
+      attributes: {
+        maxlength: 4,
+      }
+    }
+  ]
+
   constructor(
     private formBuilder: FormBuilder,
     private api: ApiService,
@@ -40,6 +49,7 @@ export class ProductsRefreshmentsPage implements OnInit {
     private route: ActivatedRoute,
     private helperService: HelperService,
     public alertCtrl: AlertController,
+    public toastCtrl: ToastController,
   ) { }
 
   ngOnInit() {
@@ -291,11 +301,21 @@ export class ProductsRefreshmentsPage implements OnInit {
           text: 'Yes',
           handler: async (data) => {
 
-            await this.confirmCanelWash(order.id);     
+            console.log(data)
+
+            if(data[0].length == 4){
+              //await await this.confirmCanelWash(order.id);
+            } else {
+              this.presentToast('Please add 4 digit code')
+            }
+
+                 
 
           }
         },
       ],
+
+      inputs: this.alertInputs,
 
       backdropDismiss: false,
     });
@@ -306,12 +326,11 @@ export class ProductsRefreshmentsPage implements OnInit {
 
     let url: any = 'cwo/other-services/cancel';
 
-    let _url = 'cwo/other-services/payment-status-change';
     let data = {
       other_service_report_id: orderId
     }
 
-    await this.api.authApiPostData(_url, data, true).then(
+    await this.api.authApiPostData(url, data, true).then(
       async (res: any) => {
         await this.getOrders(true);
         this.noOrder = false;
@@ -321,6 +340,16 @@ export class ProductsRefreshmentsPage implements OnInit {
       }
     );
 
+  }
+
+  async presentToast(msg:any) {
+    const toast = await this.toastCtrl.create({
+      message: msg,
+      duration: 3000,
+      position: 'bottom',
+    });
+
+    await toast.present();
   }
 
 }
