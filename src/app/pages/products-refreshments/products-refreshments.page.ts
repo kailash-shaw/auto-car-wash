@@ -304,7 +304,7 @@ export class ProductsRefreshmentsPage implements OnInit {
             console.log(data)
 
             if(data[0].length == 4){
-              //await await this.confirmCanelWash(order.id);
+              await this.confirmCanelWash(order.id, data[0]);
             } else {
               this.presentToast('Please add 4 digit code')
             }
@@ -322,18 +322,27 @@ export class ProductsRefreshmentsPage implements OnInit {
     await prompt.present();
   }
 
-  async confirmCanelWash(orderId: any){
+  async confirmCanelWash(orderId: any, passwocod: any){
 
     let url: any = 'cwo/other-services/cancel';
 
     let data = {
-      other_service_report_id: orderId
+      other_service_report_id: orderId,
+      cwo_id: this.userInfo.cwo_id,
+      code:passwocod
     }
+
+    //console.log("data ", data);
 
     await this.api.authApiPostData(url, data, true).then(
       async (res: any) => {
-        await this.getOrders(true);
-        this.noOrder = false;
+        if(res.success == 1){
+          await this.getOrders(true);
+          this.noOrder = false;
+        }
+
+        this.presentToast(res.message)
+        
       },
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)
