@@ -36,7 +36,7 @@ export class DashboardPage implements OnInit {
   has_DAILY_SUMMARY_REPORT:boolean = false;
   has_PRODUCT_REFRESHMENT:boolean = false;
 
-  private appVersion: any = '1.4.7';
+  private appVersion: any = '1.5.1';
   appUpdateNotificationMsg: any = "";
 
   constructor(
