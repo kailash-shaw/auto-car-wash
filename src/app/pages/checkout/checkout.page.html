@@ -81,7 +81,7 @@
 			<ng-container *ngFor="let washItem of washDetails.wash_type">
 				<ion-item >
 					<ion-label class="service-label">{{washItem.name}}</ion-label>
-					<ion-label class="service-label service-price" *ngIf="!washItem.is_free_wash">R{{washItem.price}}</ion-label>
+					<ion-label class="service-label service-price" *ngIf="!washItem.is_free_wash">{{washDetails?.currency}}{{washItem.price}}</ion-label>
 					<ion-label class="service-label service-price" *ngIf="washItem.is_free_wash">Free Wash</ion-label>
 				</ion-item>
 			</ng-container>
@@ -100,20 +100,20 @@
 			<ng-container *ngFor="let extra of washDetails.extras">
 				<ion-item >
 					<ion-label class="service-label">{{extra.optional_extra}}</ion-label>
-					<ion-label class="service-label service-price">R{{extra.price}}</ion-label>
+					<ion-label class="service-label service-price">{{washDetails.currency}}{{extra.price}}</ion-label>
 				</ion-item>
 			</ng-container>
 
 			<ng-container *ngIf="washDetails.is_free_wash && washDetails.loyalty_type == 2">
 				<ion-item >
 					<ion-label class="service-label">Discount ({{washDetails.discount_value_in_percentage}}%)</ion-label>
-					<ion-label class="service-label service-price">R{{calculateDiscount()}}</ion-label>
+					<ion-label class="service-label service-price">{{washDetails.currency}}{{calculateDiscount()}}</ion-label>
 				</ion-item>
 			</ng-container>
 
 			<ion-item lines="none">
 				<ion-label class="service-label service-header">Total</ion-label>
-				<ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{getTotalItem()}}</ion-label>
+				<ion-label class="service-label service-price service-header" style="font-size: 16px;" >{{washDetails.currency}}{{getTotalItem()}}</ion-label>
 			</ion-item>
 
 		</ion-list>
@@ -160,7 +160,7 @@
 										<ion-label class="service-label service-qty" *ngIf="orderedProduct.qty_in_stock_applicable == 1">{{orderedProduct.selectedQty}}</ion-label>
 									</ion-col>
 									<ion-col size="8" style="padding-right: 0;">
-										<ion-label class="service-label service-price">R{{orderedProduct.totalPrice}}</ion-label>
+										<ion-label class="service-label service-price">{{washDetails.currency}}{{orderedProduct.totalPrice}}</ion-label>
 									</ion-col>
 								</ion-row>
 							</ion-col>
@@ -171,7 +171,7 @@
 
 				<ion-item lines="none">
 					<ion-label class="service-label service-header">Total</ion-label>
-					<ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{washDetails.orderedProducts.totalPrice}}</ion-label>
+					<ion-label class="service-label service-price service-header" style="font-size: 16px;" >{{washDetails.currency}}{{washDetails.orderedProducts.totalPrice}}</ion-label>
 				</ion-item>
 
 			</ion-list>
@@ -180,7 +180,7 @@
 		<ion-card mode="md" style="background: #FFFFFF;" >
 			<ion-item lines="none">
 				<ion-label class="service-label service-header">Total</ion-label>
-				<ion-label class="service-label service-price service-header" style="font-size: 16px;" >R{{washDetails.orderedProducts.totalPrice + getTotalItem()}}</ion-label>
+				<ion-label class="service-label service-price service-header" style="font-size: 16px;" >{{washDetails.currency}}{{washDetails.orderedProducts.totalPrice + getTotalItem()}}</ion-label>
 			</ion-item>
 		</ion-card>
 	</ng-container>

@@ -99,7 +99,7 @@
           <ion-label class="list-item-label" >
             <div class="item-elem wash-name">{{item.wash_name}}</div>
             <ion-item *ngFor="let body of item.bodyTypes;" lines="none" style="--background: transparent">
-              <div class="item-elem"><span class="item-elem-label">Price:</span> R{{body.price}} </div>
+              <div class="item-elem"><span class="item-elem-label">Price:</span> {{currency}}{{body.price}} </div>
             </ion-item>
 
           </ion-label>

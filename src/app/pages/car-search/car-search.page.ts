@@ -39,6 +39,8 @@ export class CarSearchPage implements OnInit {
   @ViewChildren('taptoconfirm') taptoconfirm: QueryList<IonSelect>;
   private BASE_URL = environment.printurl;
 
+  currency: any = 'R';
+
   constructor(
     private router: Router,
     private api: ApiService,
@@ -79,6 +81,7 @@ export class CarSearchPage implements OnInit {
     };
     await this.api.authApiPostData(`${this.url}`, data, true).then(
       async (res: any) => {
+        this.currency = await res.currency;
         this.carDetails = await res.carList;
         // this.carsInQueueCount = await res.carsInQueueCount;
 

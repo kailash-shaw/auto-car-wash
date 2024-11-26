@@ -43,6 +43,7 @@ export class WashCompletedPage implements OnInit {
   @ViewChildren('taptoconfirm') taptoconfirm: QueryList<IonSelect>;
 
   private BASE_URL = environment.printurl;
+  currency: any = 'R';
 
   constructor(
     private router: Router,
@@ -80,6 +81,7 @@ export class WashCompletedPage implements OnInit {
       async (resp: any) => {
 
         let res = JSON.parse(JSON.stringify(resp));
+        this.currency = res.currency;
         res.carsCompleted = resp.carsCompleted;
 
         this.carDetails = res.carsCompleted;

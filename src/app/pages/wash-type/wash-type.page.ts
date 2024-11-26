@@ -47,6 +47,7 @@ export class WashTypePage implements OnInit {
   orderedProducts: any;
 
   @ViewChild('productRefreshment', {static: false}) productRefreshment:ProductRefreshmentComponent;
+  currency: any = 'R';
 
   constructor(
     public alertController: AlertController,
@@ -160,7 +161,8 @@ export class WashTypePage implements OnInit {
       loyalty_type: this.loyalty_type,
       no_of_paid_wash: this.no_of_paid_wash,
       dob: this.dob,
-      orderedProducts: JSON.stringify(this.orderedProducts)
+      orderedProducts: JSON.stringify(this.orderedProducts),
+      currency: this.currency
     };
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});
@@ -175,7 +177,7 @@ export class WashTypePage implements OnInit {
       .then(async (res: any) => {
 
         if (res.success) {
-
+          this.currency = res.currency;
           this.washTypeArr = res.washCategories;
           this.washTypeArr.map((item) => {
             if (item.body_types) {

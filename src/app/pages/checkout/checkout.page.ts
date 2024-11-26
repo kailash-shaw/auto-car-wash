@@ -58,6 +58,7 @@ export class CheckoutPage implements OnInit {
 
       this.washDetails.dob = resp['dob'];
       this.washDetails.orderedProducts = JSON.parse(resp['orderedProducts']);
+      this.washDetails.currency = resp['currency'];
 
       if(this.washDetails.is_free_wash){
         if(this.washDetails.loyalty_type == 1){
@@ -172,10 +173,11 @@ export class CheckoutPage implements OnInit {
       discount_value_in_percentage: this.washDetails.discount_value_in_percentage,
       loyalty_type: this.washDetails.loyalty_type,
       no_of_paid_wash: this.washDetails.no_of_paid_wash,
-      dob: this.washDetails.dob
+      dob: this.washDetails.dob,
+      user_id: this.userInfo.user_id
     }
 
-    //console.log("params ", addwashparams)
+    console.log("params ", addwashparams)
 
     await this.api
       .authApiPostData('cwo/add-car-wash', addwashparams, true)

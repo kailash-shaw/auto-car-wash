@@ -48,6 +48,8 @@ export class CarsQueuePage implements OnInit {
 
   private BASE_URL = environment.printurl;
 
+  currency: any = 'R';
+
   constructor(
     private router: Router,
     private api: ApiService,
@@ -83,6 +85,7 @@ export class CarsQueuePage implements OnInit {
       async (resp: any) => {
 
         let res = JSON.parse(JSON.stringify(resp));
+        this.currency = res.currency;
         res.carsInQueueList = resp.carsInQueueList;
 
         this.carDetails = res.carsInQueueList;

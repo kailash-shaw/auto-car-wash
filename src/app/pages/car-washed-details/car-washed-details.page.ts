@@ -23,6 +23,8 @@ export class CarWashedDetailsPage implements OnInit {
 
   private BASE_URL = environment.printurl;
 
+  currency: any = 'R';
+
   constructor(
     private router: Router,
     private api: ApiService,
@@ -56,6 +58,7 @@ export class CarWashedDetailsPage implements OnInit {
       .authApiPostData(`${this.url}/${this.urlTypeName}`, data, true)
       .then(
         async (res: any) => {
+          this.currency = await res.currency;
           this.carDetails = await res.carWashedList;
         },
         (err) => {
