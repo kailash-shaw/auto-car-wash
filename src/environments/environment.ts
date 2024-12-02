@@ -4,8 +4,8 @@
 
 export const environment = {
   production: false,
-  /* url: 'https://autoclick.karmickdev.com/public/api/', */
-  url: 'https://autoclickpartnersapp.com/api/',
+  url: 'https://autoclick.karmickdev.com/public/api/',
+  /* url: 'https://autoclickpartnersapp.com/api/', */
 
   /* paymenturl: 'https://autoclick.karmickdev.com/public/payment/renew?account_no=', */
   paymenturl: 'https://autoclickpartnersapp.com/payment/renew?account_no=',

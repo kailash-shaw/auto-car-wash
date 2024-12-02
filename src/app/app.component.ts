@@ -35,7 +35,7 @@ export class AppComponent {
   has_REVENUE_GENERATED:boolean = false;
   has_DAILY_SUMMARY_REPORT:boolean = false;
   has_PRODUCT_REFRESHMENT:boolean = false;
-
+  has_PREBOOKING:boolean = false;
   hasSubscription:boolean = false;
 
   constructor(
@@ -87,11 +87,17 @@ export class AppComponent {
         this.hasSubscription = data.isActive;
       }
 
+      
+
       if(data.name == 'productrefreshment'){
-        this.has_PRODUCT_REFRESHMENT = data.status
+        this.has_PRODUCT_REFRESHMENT = data.status;
       }
 
-      
+      if(data.name == 'prebooking'){
+        this.has_PREBOOKING = data.status;
+      }
+
+      console.log("data ", this.has_PREBOOKING);
 
     })
 

@@ -35,6 +35,7 @@ export class DashboardPage implements OnInit {
   has_REVENUE_GENERATED:boolean = false;
   has_DAILY_SUMMARY_REPORT:boolean = false;
   has_PRODUCT_REFRESHMENT:boolean = false;
+  has_PREBOOKING:Boolean = false;
 
   private appVersion: any = '1.5.1';
   appUpdateNotificationMsg: any = "";
@@ -225,10 +226,16 @@ export class DashboardPage implements OnInit {
     await this.api.authApiPostData(_apiURL, data, true).then(
       async (res: any) => {
         this.has_PRODUCT_REFRESHMENT = res.otherServiceStatus;
+        this.has_PREBOOKING = res.allow_prebooking == 1 ? true : false;
 
         this.eventService.publishData({
           name: 'productrefreshment',
           status: this.has_PRODUCT_REFRESHMENT
+        });
+
+        this.eventService.publishData({
+          name: 'prebooking',
+          status: this.has_PREBOOKING
         });
       }
     )

@@ -129,6 +129,16 @@
           <ion-ripple-effect></ion-ripple-effect>
         </div>
 
+        <div class="dashboard-elem ion-activatable ripple-parent" (click)="navigateToPage('my-bookings')" *ngIf="has_PREBOOKING">
+          <div class="dashboard-item">
+            <div>My Bookings</div>
+            <div class="icon-cont">
+              <img src="../../../assets/app-icons/calendar-check.svg" width="30px"/>
+            </div>
+          </div>
+          <ion-ripple-effect></ion-ripple-effect>
+        </div>
+
       </div>
     
     </ng-container>

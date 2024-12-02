@@ -67,6 +67,13 @@
                 <ion-label style="font-size: 13px;">Revenue Generated (Other Products)</ion-label>
               </ion-item>
             </ion-menu-toggle>
+
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/my-bookings']" *ngIf="has_PREBOOKING">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/app-icons/calendar-check.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">My Bookings</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
   
             <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/contacts']">
               <ion-item class="menu-item" lines="none" detail="false">
@@ -124,6 +131,13 @@
               <ion-item class="menu-item" lines="none" detail="false">
                 <ion-icon slot="start" src="../assets/app-icons/other-products.svg"></ion-icon>
                 <ion-label style="font-size: 13px;">Other Products/Services</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+
+            <ion-menu-toggle auto-hide="false" [routerLink]="['/tabs/my-bookings']" *ngIf="has_PREBOOKING">
+              <ion-item class="menu-item" lines="none" detail="false">
+                <ion-icon slot="start" src="../assets/app-icons/calendar-check.svg"></ion-icon>
+                <ion-label style="font-size: 13px;">My Bookings</ion-label>
               </ion-item>
             </ion-menu-toggle>
   
