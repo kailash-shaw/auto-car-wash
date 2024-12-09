@@ -40,6 +40,8 @@ export class RegistrationPage implements OnInit {
   phoneNumbers = phoneNumbers;
   @ViewChild('isdcodes', { static: false }) isdcodes: IonSelect;
 
+  prebookingTypes: any[]=[];
+
   constructor(
     private helperService: HelperService,
     private formBuilder: FormBuilder,
@@ -53,7 +55,8 @@ export class RegistrationPage implements OnInit {
     this.validationsForm = this.formBuilder.group({
       cwo_name: ['', Validators.required],
       cwo_company:  ['', Validators.required],
-      allow_prebooking:  [true],
+      mobilecarwash:  [''],
+      drivetoyou: [''],
       cwo_email: ['', [Validators.required, Validators.pattern('^[a-z]+[a-z0-9._]+@[a-z]+.[a-z.]{2,5}$')]],
       cwo_phone: ['', [Validators.required]],
       isdcode: ['', Validators.required],
@@ -65,9 +68,11 @@ export class RegistrationPage implements OnInit {
   async ionViewDidEnter() {
     this.validationsForm.reset();
     this.validationsForm.patchValue({
-      isdcode: '+27',
-      allow_prebooking: true
-    })
+      isdcode: '+27'
+    });
+
+
+    this.getPrebookingTypes();
   }
 
   goToPage(page: any) {
@@ -90,6 +95,16 @@ export class RegistrationPage implements OnInit {
 
       let formValue = this.validationsForm.value;
 
+      let prebooking_types: any[]=[];
+
+      let _prebooking_types = this.prebookingTypes.filter(item => item.checked );
+
+      this.prebookingTypes.map(item => {
+        if(item.checked){
+          prebooking_types.push({"prebooking_type_id": item.id})
+        }
+      })
+
       let _apiURL: any = 'cwo/app/registration';
       let data: any = {
         cwo_name: formValue.cwo_name,
@@ -98,8 +113,9 @@ export class RegistrationPage implements OnInit {
         cwo_isd: formValue.isdcode,
         cwo_phone: formValue.cwo_phone,
         password: formValue.password,
-        allow_prebooking: formValue.allow_prebooking ? 1 : 0,
-        address: formValue.address_line_1
+        address: formValue.address_line_1,
+        prebooking_types: prebooking_types
+
     }
 
       await this.api.authApiPostData(_apiURL, data, true).then(
@@ -126,5 +142,34 @@ export class RegistrationPage implements OnInit {
     });
 
     await toast.present();
+  }
+
+  async getPrebookingTypes(){
+    this.prebookingTypes = [];
+    let _url = 'cwo/app/all-prebooking-types';
+
+    await this.api.authApiPostData(_url, null, true).then(
+      (res: any) => {
+        if(res.success){
+          this.prebookingTypes = res.prebookingTypes;
+          this.prebookingTypes.map(item => {
+            item.checked = false;
+          })
+        }
+
+        
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      })
+
+  }
+
+  checkPrebookingOptions(evt: any){
+    let chkbox = evt.detail;
+    let selectedChkBox = this.prebookingTypes.find(item => item.id == chkbox.value);
+    if(selectedChkBox){
+      selectedChkBox.checked = chkbox.checked;
+    }
   }
 }

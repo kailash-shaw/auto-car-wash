@@ -200,7 +200,7 @@
           <ion-textarea formControlName="address_line_1"></ion-textarea>
         </ion-item>
 
-        <div class="validation-errors ion-text-left add-err">
+        <div class="validation-errors ion-text-left add-err" style="margin-bottom: 30px;">
           <ng-container *ngFor="let validation of validationMessages.address_line_1">
             <div class="error-message"
               *ngIf="validationsForm.get('address_line_1').hasError(validation.type) && (validationsForm.get('address_line_1').dirty ||
@@ -210,9 +210,18 @@
           </ng-container>
         </div>
 
-        <ion-item class="form-item" style="margin-top: 30px;" lines="none">
-          <ion-checkbox labelPlacement="start" formControlName="allow_prebooking">Allow Pre-booking</ion-checkbox>
+        <ng-container *ngFor="let prebookingItem of prebookingTypes">
+          <ion-item class="form-item" lines="none" style="margin-bottom: 0;">
+            <ion-checkbox labelPlacement="start" [value]="prebookingItem.id" (ionChange)="checkPrebookingOptions($event)">{{prebookingItem.type_text}}</ion-checkbox>
+          </ion-item>
+        </ng-container>
+
+        <!-- <ion-item class="form-item" style="margin-top: 30px; margin-bottom: 0;" lines="none">
+          <ion-checkbox labelPlacement="start" formControlName="mobilecarwash">Do you offer mobile carwash services?</ion-checkbox>
         </ion-item>
+        <ion-item class="form-item" style="margin-bottom: 30px; margin-top: 0;" lines="none">
+          <ion-checkbox labelPlacement="start" formControlName="drivetoyou">Can clients prebook and drive to you?</ion-checkbox>
+        </ion-item> -->
        
 
       </div>
