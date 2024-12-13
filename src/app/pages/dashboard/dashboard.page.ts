@@ -11,6 +11,8 @@ import {
   InAppBrowserOptions,
 } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
+import { FirebaseX } from '@awesome-cordova-plugins/firebase-x/ngx';
+
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.page.html',
@@ -39,6 +41,7 @@ export class DashboardPage implements OnInit {
 
   private appVersion: any = '1.5.1';
   appUpdateNotificationMsg: any = "";
+  fcm_token: any;
 
   constructor(
     private router: Router,
@@ -49,6 +52,7 @@ export class DashboardPage implements OnInit {
     private platform: Platform,
     private alertController: AlertController,
     private iab: InAppBrowser,
+    private firebaseX:FirebaseX
   ) {
 
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe((event) => {
@@ -60,7 +64,9 @@ export class DashboardPage implements OnInit {
 
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    
+  }
 
   /* ionViewDidEnter() {
     this.onInit();
@@ -76,6 +82,7 @@ export class DashboardPage implements OnInit {
     this.searchResult = false;
     this.getPermissions();
     this.getProductRefreshmentStatus();
+    
   }
 
   navigateToPage(toPage: any) {
@@ -175,6 +182,8 @@ export class DashboardPage implements OnInit {
         if(this.appVersion != _appVersion){
           this.openUpdateAlert(res.version_notification_message)
         }
+
+        this.generatePushToken();
                
       },
       (err) => {
@@ -240,5 +249,37 @@ export class DashboardPage implements OnInit {
       }
     )
 
+  }
+
+  async generatePushToken(){
+
+    let _apiurl = 'cwo/user/update-fcm';
+
+    if(this.platform.is('android')){
+      this.firebaseX.getToken().then(_token => {
+        let payload = {
+          user_id: this.userInfo.user_id,
+          fcm_token: _token
+        }
+
+       this.fcm_token = _token;
+
+        //alert(JSON.stringify(_token));
+
+        this.api.authApiPostData(_apiurl, payload, false).then((res: any) => {})
+
+      })
+    } else {
+      this.firebaseX.getAPNSToken().then(_token => {
+        
+        let payload = {
+          user_id: this.userInfo.user_id,
+          fcm_token: _token
+        }
+
+        this.api.postApiData(_apiurl, payload, false).then((res: any) => {})
+
+      })
+    }
   }
 }

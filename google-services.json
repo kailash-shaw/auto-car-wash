@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "627214666928",
+    "project_id": "autoclick-bo",
+    "storage_bucket": "autoclick-bo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:627214666928:android:7d843981bcd3039aea3f75",
+        "android_client_info": {
+          "package_name": "com.autoclickcarwash.bo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJ1SAenA3jcZxNjOAjGZprVC_4iwjPvOE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

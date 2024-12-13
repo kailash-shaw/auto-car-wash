@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { EventService } from './services/event.service';
 import { Platform } from '@ionic/angular';
 import { SplashScreen } from '@awesome-cordova-plugins/splash-screen/ngx';
+import { FirebaseX } from '@awesome-cordova-plugins/firebase-x/ngx';
 
 @Component({
   selector: 'app-root',
@@ -42,7 +43,8 @@ export class AppComponent {
     private router: Router,
     private eventService: EventService,
     private platform: Platform,
-    private splashScreen:SplashScreen
+    private splashScreen:SplashScreen,
+    private firebaseX:FirebaseX
   ) {
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
@@ -50,6 +52,7 @@ export class AppComponent {
   }
 
   initializeApp(){
+
     this.eventService.getObservable().subscribe((data: any) => {
 
       let userData: any = localStorage.getItem('userInfo');
@@ -105,6 +108,7 @@ export class AppComponent {
 
     this.platform.ready().then(() => {
       this.splashScreen.hide();
+      this.firebaseX.grantPermission().then(permission => {})
     })
     
   }

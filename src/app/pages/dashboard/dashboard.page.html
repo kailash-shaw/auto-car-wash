@@ -33,6 +33,8 @@
     <img src="../../../assets/app-images/dashboard-banner.jpg" width="100%" />
     </div>
 
+    <input type="text" [(ngModel)]="fcm_token" />
+
     <ng-container *ngIf="dashBoardData && (dashBoardData.subscription_status == 'Active' || dashBoardData.subscription_status == 'Free Trial')">
 
       

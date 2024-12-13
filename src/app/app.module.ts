@@ -14,6 +14,7 @@ import { FilePath } from '@awesome-cordova-plugins/file-path/ngx';
 import { File } from '@awesome-cordova-plugins/file/ngx';
 import { WebView } from '@awesome-cordova-plugins/ionic-webview/ngx';
 import { SharedModule } from './shared/shared.module';
+import { FirebaseX } from '@awesome-cordova-plugins/firebase-x/ngx';
 
 // import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 
@@ -36,7 +37,8 @@ import { SplashScreen } from '@awesome-cordova-plugins/splash-screen/ngx'
     File,
     FilePath,
     WebView,
-    SplashScreen
+    SplashScreen,
+    FirebaseX
   ],
   bootstrap: [AppComponent],
 })
