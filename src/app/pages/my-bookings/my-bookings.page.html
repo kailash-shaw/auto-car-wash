@@ -45,20 +45,28 @@
         </div>
       </div>
 
-      <div class="details-item-cont" *ngIf="car.date_washed || car.time_washed">
+      <div class="details-item-cont" >
         <div class="details-item">
-          <ng-container *ngIf="car.date_washed">
+          <ng-container *ngIf="car.date_time">
               <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
-            <div style="margin-left: 10px; margin-right: 6px;">{{ car.date_washed }} |</div>
+            <div style="margin-left: 10px; margin-right: 6px;">{{ car.date_time | date: 'dd/MM/yyyy' }} | {{ car.date_time | date: 'HH:mm a' }}</div>
           </ng-container>
 
-          <ng-container *ngIf="car.time_washed">
+          <!-- <ng-container *ngIf="car.date_time">
             <ion-icon slot="icon-only" src="../../../assets/app-icons/calnder2-icon.svg"></ion-icon>
             <div style="margin-left: 10px;">{{ car.time_washed }}</div>
-          </ng-container>
+          </ng-container> -->
 
         </div>
-      </div>      
+      </div>
+
+      <div class="details-item-cont" style="border-top: 1px solid #cccccc; border-bottom: 1px solid #cccccc; padding: 10px 0; flex-direction: column; align-items: center;" *ngIf="car.prebooking_type_id == 1">
+        <div style="font-weight: bold;">Location:</div>
+
+        <div class="details-item" style="margin-top: 10px; text-align: center;"> {{car.address}} </div>
+
+        <ion-button fill="solid" style="--background: #1c9cea" mode="md" size="small" (click)="navigateThere(car)" style="margin-top: 10px">Go there</ion-button>
+      </div>
 
       <div class="details-item-cont" *ngIf="car.make">
         <div class="details-item" style="align-items: flex-start;">
@@ -170,15 +178,14 @@
 
       <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
         <ion-button style="--background: #f00; --color: #FFFFFF;" (click)="cancelPrebooking(car)">Decline</ion-button>
-        <ion-button *ngIf="car.status_id==1" (click)="confirmWash(car)">Accept</ion-button>
-        <ion-button style="--background: green; --color: #FFFFFF;" *ngIf="car.status_id==2" (click)="startWash(car)">Start Wash</ion-button>
+        <ion-button *ngIf="car.status_id==6" (click)="confirmWash(car)">Accept</ion-button>
+        <ion-button style="--background: green; --color: #FFFFFF;" *ngIf="car.status_id==7" (click)="startWash(car)">Start Wash</ion-button>
       </div>
     </div>
 
     <div class="details-box" *ngIf="noBooking">
-      <div class="box-title">
-        <div>No data found.</div>
-
+      <div class="box-title" style="font-weight: normal; font-size: 16px;">
+        <div>No booking found.</div>
       </div>
     </div>
   </div>

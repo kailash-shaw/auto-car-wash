@@ -5,8 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 import { InAppBrowser } from '@awesome-cordova-plugins/in-app-browser/ngx';
 import { MyBookingsPageRoutingModule } from './my-bookings-routing.module';
+import { LaunchNavigator } from '@awesome-cordova-plugins/launch-navigator/ngx';
 
 import { MyBookingsPage } from './my-bookings.page';
+
 
 @NgModule({
   imports: [
@@ -16,6 +18,6 @@ import { MyBookingsPage } from './my-bookings.page';
     MyBookingsPageRoutingModule
   ],
   declarations: [MyBookingsPage],
-  providers: [InAppBrowser]
+  providers: [InAppBrowser, LaunchNavigator]
 })
 export class MyBookingsPageModule {}

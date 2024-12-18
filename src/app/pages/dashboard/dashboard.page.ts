@@ -256,6 +256,7 @@ export class DashboardPage implements OnInit {
     let _apiurl = 'cwo/user/update-fcm';
 
     if(this.platform.is('android')){
+      
       this.firebaseX.getToken().then(_token => {
         let payload = {
           user_id: this.userInfo.user_id,

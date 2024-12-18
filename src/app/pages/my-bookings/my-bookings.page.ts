@@ -10,6 +10,7 @@ import {
 } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 import { ImageViewerModalComponent } from 'src/app/shared/components/image-viewer-modal/image-viewer-modal.component';
+import { LaunchNavigator } from '@awesome-cordova-plugins/launch-navigator/ngx';
 
 @Component({
   selector: 'app-my-bookings',
@@ -42,7 +43,8 @@ export class MyBookingsPage implements OnInit {
     private helperService: HelperService,
     private iab: InAppBrowser,
     private platform:Platform,
-    private modalCtrl: ModalController
+    private modalCtrl: ModalController,
+    private launchNavigator: LaunchNavigator,
   ) { }
 
   ngOnInit() {
@@ -103,7 +105,7 @@ export class MyBookingsPage implements OnInit {
 
     await this.api.authApiPostData(_url, data, true).then(
       (resp: any) => {
-        washItem.status_id = 2;
+        washItem.status_id = 7;
       }
     )
   }
@@ -165,7 +167,7 @@ export class MyBookingsPage implements OnInit {
   }
 
   async confirmCanelPrebooking(washItem: any, code: any){
-    let _url = "cwo/prebooking/start";
+    let _url = "cwo/prebooking/decline";
 
     let data = {
       prebooking_id: washItem.id,
@@ -179,6 +181,15 @@ export class MyBookingsPage implements OnInit {
         this.getMyBookings();
       }
     )
+  }
+
+  navigateThere(carWashCenterItem: any){        
+    if(this.platform.is("android")){
+      this.launchNavigator.navigate([carWashCenterItem.lat, carWashCenterItem.long], {app: this.launchNavigator.APP.GOOGLE_MAPS})
+
+    } else if(this.platform.is('ios')){
+      this.launchNavigator.navigate([carWashCenterItem.lat, carWashCenterItem.long])
+    }
   }
 
   
