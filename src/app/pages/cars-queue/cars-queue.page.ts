@@ -174,14 +174,20 @@ export class CarsQueuePage implements OnInit {
         'payment_mode': 'cash '
       }
 
+      let status_id = carItem.status_id;
+
+      console.log("status_id", status_id)
+
       await this.api.authApiPostData(_url, data, true).then(
         async (res: any) => {
 
           let _url = 'wash-status/change';
           let data = {
             wash_id: carItem.id,
-            status: 3,
+            status: status_id,
           }
+
+          console.log("data", data);
 
           await this.api.authApiPostData(_url, data, true).then(
             async (res: any) => {
