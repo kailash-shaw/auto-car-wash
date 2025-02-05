@@ -8,9 +8,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AccordianComponent } from './components/accordian/accordian.component';
 import { ImageViewerModalComponent } from './components/image-viewer-modal/image-viewer-modal.component';
 import { ProductRefreshmentComponent } from './components/product-refreshment/product-refreshment.component';
+import { SplitPaymentModalComponent } from './components/split-payment-modal/split-payment-modal.component';
 
 @NgModule({
-  declarations: [LogOutDirective, SafeHtmlPipe, AccordianComponent, ImageViewerModalComponent, ProductRefreshmentComponent],
+  declarations: [LogOutDirective, SafeHtmlPipe, AccordianComponent, ImageViewerModalComponent, ProductRefreshmentComponent, SplitPaymentModalComponent],
 
   imports: [CommonModule, IonicModule, FormsModule, ReactiveFormsModule],
   // entryComponents: [ImageViewerComponent],
@@ -23,7 +24,8 @@ import { ProductRefreshmentComponent } from './components/product-refreshment/pr
     ImageViewerModalComponent,
     ProductRefreshmentComponent,
     FormsModule, 
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    SplitPaymentModalComponent
   ],
 })
 export class SharedModule {}

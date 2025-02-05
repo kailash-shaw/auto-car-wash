@@ -1,0 +1,23 @@
+<div class="modal-cont">
+  <h5>Split Payment</h5>
+  <div class="input-area">
+    <div class="input-area-colmn" style="padding-right: 5px;">
+      <ion-item style="width: 100%;">
+        <ion-label position="stacked" style="font-size: 18px;">Cash</ion-label>
+        <ion-input type="text" required></ion-input>
+      </ion-item>
+    </div>
+
+    <div class="input-area-colmn" style="padding-left: 5px;">
+      <ion-item style="width: 100%;">
+        <ion-label position="stacked" style="font-size: 18px;">Card</ion-label>
+        <ion-input type="text" required></ion-input>
+      </ion-item>
+    </div>
+  </div>
+  <div
+    style="display: flex; justify-content: flex-end; margin-top: 16px; padding-bottom: 10px;">
+    <ion-button fill="clear" (click)="closeModal(false)">Cancel</ion-button>
+    <ion-button fill="solid" (click)="closeModal(true)">Submit</ion-button>
+  </div>
+</div>

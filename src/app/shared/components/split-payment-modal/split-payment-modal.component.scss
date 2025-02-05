@@ -1,0 +1,15 @@
+.modal-cont {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 15px;
+}
+
+.input-area {
+    display: flex;
+    justify-content: space-between;
+
+    .input-area-colmn {
+        width: 50%;
+        box-sizing: border-box;
+    }
+}

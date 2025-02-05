@@ -180,6 +180,7 @@ export class ScanACarPage implements OnInit {
 
         var data = {
           car_registration_no: this.carInformationForm.value.regn_no,
+          cwo_id: this.userInfo.cwo_id
         };
 
         await this.api.authApiPostData(`car/manual-entry`, data, true).then(
@@ -212,6 +213,7 @@ export class ScanACarPage implements OnInit {
   async getCarData(val: any) {
     var data = {
       car_registration_no: val,
+      cwo_id: this.userInfo.cwo_id
     };
 
     await this.api.authApiPostData(`car/manual-entry`, data, true).then(
@@ -422,6 +424,7 @@ export class ScanACarPage implements OnInit {
             imgData.append('license_expiry_date', values.licence_expiry);
             imgData.append('vehicle_color ', values.vehicle_color);
             imgData.append('car_model ', values.car_model);
+            imgData.append('cwo_id', this.userInfo.cwo_id);
           };
 
           reader.readAsArrayBuffer(file);
@@ -549,6 +552,7 @@ export class ScanACarPage implements OnInit {
     data.license_expiry_date = values.licence_expiry;
     data.vehicle_color = values.vehicle_color;
     data.car_model = values.car_model;
+    data.cwo_id = this.userInfo.cwo_id;
 
     console.log("scan ", data);
 
