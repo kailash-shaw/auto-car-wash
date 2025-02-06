@@ -161,6 +161,9 @@
   <div class="dashboard-footer-row">
     Subscription &nbsp;<span [ngClass]="{'active' : (dashBoardData.subscription_status != 'Inactive'), 'in-active': dashBoardData.subscription_status == 'Inactive'}">{{dashBoardData.subscription_status}}</span>, Until {{dashBoardData.subscription_end_date | date: 'MMM-d-y'}}. 
   </div>
+
+  <div class="invoice-btn" *ngIf="dashBoardData.is_bill_generated" (click)="downloadInvoice(dashBoardData.invoice_download_link)">Click here to download the invoice</div>
+
   <ion-button size="small" fill="outline" (click)="navigateToPayNow()" style="margin-top: 10px;">Pay Now!</ion-button>
   
 </ion-footer>

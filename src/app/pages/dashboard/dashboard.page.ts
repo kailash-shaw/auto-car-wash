@@ -136,6 +136,7 @@ export class DashboardPage implements OnInit {
       async (res: any) => {
 
         this.dashBoardData = res;
+        
 
         let userPermissions = res.userPermissions;
         if(userPermissions.length > 0){
@@ -282,5 +283,9 @@ export class DashboardPage implements OnInit {
 
       })
     }
+  }
+
+  downloadInvoice(invoice_download_link: any){
+    window.location.href = invoice_download_link
   }
 }
