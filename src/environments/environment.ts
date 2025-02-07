@@ -7,8 +7,8 @@ export const environment = {
   url: 'https://autoclick.karmickdev.com/public/api/',
   /* url: 'https://autoclickpartnersapp.com/api/', */
 
-  paymenturl: 'https://autoclick.karmickdev.com/public/payment/renew?account_no=',
-  /* paymenturl: 'https://autoclickpartnersapp.com/payment/renew?account_no=', */
+  /* paymenturl: 'https://autoclick.karmickdev.com/public/payment/renew?account_no=', */
+  paymenturl: 'https://autoclickpartnersapp.com/payment/renew?account_no=',
 
   printurl: 'https://autoclick.karmickdev.com/wash-details/print?wash_id=',
   /* printurl: 'https://autoclickpartnersapp.com/wash-details/print?wash_id=', */

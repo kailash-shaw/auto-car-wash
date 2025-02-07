@@ -150,6 +150,7 @@ export class ManualEntryPage implements OnInit {
     let carData: any = {
       car_registration_no: regn_no.toUpperCase(),
       body_type_id: data.btype,
+      cwo_id: this.userInfo.cwo_id
     };
 
     let make = data.make;
@@ -163,7 +164,6 @@ export class ManualEntryPage implements OnInit {
       carData.make = make.toUpperCase();
       carData.keytag = data.keytag;
       carData.isd_code = data.isdcode;
-      carData.cwo_id = this.userInfo.cwo_id;
       carData.driver_email = data.email;
       carData.vehicle_color = data.vehicle_color;
       carData.dob = this.birthDate;
@@ -268,6 +268,7 @@ export class ManualEntryPage implements OnInit {
       let carData: any = {
         car_registration_no: regn_no.toUpperCase(),
         body_type_id: null,
+        cwo_id: this.userInfo.cwo_id
       };
 
       this.getCarData(carData);

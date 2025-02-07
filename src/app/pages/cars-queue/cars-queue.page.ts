@@ -10,6 +10,7 @@ import {
 } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 import { ImageViewerModalComponent } from 'src/app/shared/components/image-viewer-modal/image-viewer-modal.component';
+import { SplitPaymentModalComponent } from 'src/app/shared/components/split-payment-modal/split-payment-modal.component';
 
 @Component({
   selector: 'app-cars-queue',
@@ -240,8 +241,8 @@ export class CarsQueuePage implements OnInit {
     );
   }
 
-  async confirmPayment(washId: any){
-    let _url = 'payment-status/change';
+  async confirmPayment(car: any){
+    /* let _url = 'payment-status/change';
     let data = {
       'wash_id': washId,
       'payment_status': 1,
@@ -255,7 +256,11 @@ export class CarsQueuePage implements OnInit {
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)
       }
-    );
+    ); */
+
+    if(this.paymentMode == 'split'){
+      this.openSplitPayModalCtrl(car)
+    }
   }
 
   async cancelWash(wash: any){
@@ -462,5 +467,18 @@ export class CarsQueuePage implements OnInit {
 
   calculateDiscount(quueItem: any){
     return quueItem.wash_amount * (quueItem.discount_value_in_percentage/100);
+  }
+
+  async openSplitPayModalCtrl(car:any){
+    const imageModal = await this.modalCtrl.create({
+      component: SplitPaymentModalComponent,
+      id: 'splitpaymentwmodal',
+      backdropDismiss: false,
+      componentProps: {
+        car: car
+      }
+    })
+
+    await imageModal.present();
   }
 }
