@@ -242,14 +242,24 @@ export class CarsQueuePage implements OnInit {
   }
 
   async confirmPayment(car: any){
-    /* let _url = 'payment-status/change';
+    /*  */
+
+    if(this.paymentMode == 'split'){
+      this.openSplitPayModalCtrl(car)
+    } else {
+      this.makePayment(car);
+    }
+  }
+
+  async makePayment(car: any){
+    let _url = 'payment-status/change';
     let data = {
-      'wash_id': washId,
+      'wash_id': 1,
       'payment_status': 1,
       'payment_mode': this.paymentMode
     }
 
-    await this.api.authApiPostData(_url, data, true).then(
+    /* await this.api.authApiPostData(_url, data, true).then(
       async (res: any) => {
         await this.getRevenueList();
       },
@@ -257,10 +267,6 @@ export class CarsQueuePage implements OnInit {
         this.helperService.showErrorToast(this.helperService.networkError().error)
       }
     ); */
-
-    if(this.paymentMode == 'split'){
-      this.openSplitPayModalCtrl(car)
-    }
   }
 
   async cancelWash(wash: any){
@@ -470,15 +476,22 @@ export class CarsQueuePage implements OnInit {
   }
 
   async openSplitPayModalCtrl(car:any){
-    const imageModal = await this.modalCtrl.create({
+    const splitModal = await this.modalCtrl.create({
       component: SplitPaymentModalComponent,
       id: 'splitpaymentwmodal',
       backdropDismiss: false,
       componentProps: {
-        car: car
+        car: car,
+        currency: this.currency
       }
     })
 
-    await imageModal.present();
+    splitModal.onDidDismiss().then(modalData => {
+      if(modalData.data){
+        this.makePayment(car);
+      }
+    })
+
+    await splitModal.present();
   }
 }
