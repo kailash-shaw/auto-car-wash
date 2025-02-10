@@ -54,13 +54,29 @@
             <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
             <ion-icon name="document-text-outline"></ion-icon>
           </div>
-          <div>Contract</div>
+          <div>Account/Contract</div>
         </div>
 
         <div class="revenue-item">
           <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.todayRevenueInContract)?revenueData.todayRevenueInContract:0 }}</div>
         </div>
       </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+          <div>Contract/EFT</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.todayRevenueInEft)?revenueData.todayRevenueInEft:0 }}</div>
+        </div>
+      </div>
+
+
 
       <div class="revenue-item-cont">
         <div class="revenue-item">
@@ -116,11 +132,25 @@
             <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
             <ion-icon name="document-text-outline"></ion-icon>
           </div>
-          <div>Contract</div>
+          <div>Account/Contract</div>
         </div>
 
         <div class="revenue-item">
           <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.monthToDateRevenueInContract)?revenueData.monthToDateRevenueInContract:0 }}</div>
+        </div>
+      </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+          <div>Contract/EFT</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.monthToDateRevenueInEft)?revenueData.monthToDateRevenueInEft:0 }}</div>
         </div>
       </div>
 
@@ -179,11 +209,25 @@
             <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
             <ion-icon name="document-text-outline"></ion-icon>
           </div>
-          <div>Contract</div>
+          <div>Account/Contract</div>
         </div>
 
         <div class="revenue-item">
           <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.yearToDateRevenueInContract)?revenueData.yearToDateRevenueInContract:0 }}</div>
+        </div>
+      </div>
+
+      <div class="revenue-item-cont">
+        <div class="revenue-item">
+          <div class="revenue-icon">
+            <!-- <img src="../../../assets/app-icons/cash-icon.svg" /> -->
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+          <div>Contract/EFT</div>
+        </div>
+
+        <div class="revenue-item">
+          <div>{{revenueData.currency ? revenueData.currency : 'R'}}{{ (revenueData.yearToDateRevenueInEft)?revenueData.yearToDateRevenueInEft:0 }}</div>
         </div>
       </div>
 

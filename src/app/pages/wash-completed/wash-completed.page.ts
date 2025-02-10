@@ -10,6 +10,7 @@ import {
 } from '@awesome-cordova-plugins/in-app-browser/ngx';
 
 import { ImageViewerModalComponent } from 'src/app/shared/components/image-viewer-modal/image-viewer-modal.component';
+import { SplitPaymentModalComponent } from 'src/app/shared/components/split-payment-modal/split-payment-modal.component';
 
 @Component({
   selector: 'app-wash-completed',
@@ -230,12 +231,37 @@ export class WashCompletedPage implements OnInit {
     );
   }
 
-  async confirmPayment(washId: any){
+  async confirmPayment(washItem: any){
+
+    if(this.paymentMode == 'cash'){
+      washItem.cash_amount = washItem.total_amount;
+      washItem.card_amount = 0;
+      this.makePayment(washItem);
+    } else if(this.paymentMode == 'card'){
+      washItem.cash_amount = 0;
+      washItem.card_amount = washItem.total_amount;
+      this.makePayment(washItem);
+    } else if(this.paymentMode == 'contract'){
+      washItem.cash_amount = 0;
+      washItem.card_amount = 0;
+      this.makePayment(washItem);
+    } else if(this.paymentMode == 'eft'){
+      washItem.cash_amount = 0;
+      washItem.card_amount = 0;
+      this.makePayment(washItem);
+    } else if(this.paymentMode == 'split'){
+      this.openSplitPayModalCtrl(washItem)
+    }
+  }
+
+  async makePayment(washItem: any){
     let _url = 'payment-status/change';
     let data = {
-      'wash_id': washId,
+      'wash_id': washItem.id,
       'payment_status': 1,
-      'payment_mode': this.paymentMode
+      'payment_mode': this.paymentMode,
+      'card_amount': washItem.card_amount,
+      'cash_amount': washItem.cash_amount
     }
 
     await this.api.authApiPostData(_url, data, true).then(
@@ -452,6 +478,31 @@ export class WashCompletedPage implements OnInit {
 
   calculateDiscount(quueItem: any){
     return quueItem.wash_amount * (quueItem.discount_value_in_percentage/100);
+  }
+
+  async openSplitPayModalCtrl(washItem:any){
+    const splitModal = await this.modalCtrl.create({
+      component: SplitPaymentModalComponent,
+      id: 'splitpaymentwmodal',
+      backdropDismiss: false,
+      componentProps: {
+        washItem: washItem,
+        currency: this.currency
+      }
+    })
+
+    splitModal.onDidDismiss().then(modalData => {
+      if(modalData.data){
+
+        let splitAmount = modalData.data;
+        washItem.cash_amount = splitAmount.cash_amount;
+        washItem.card_amount = splitAmount.card_amount;
+
+        this.makePayment(washItem);
+      }
+    })
+
+    await splitModal.present();
   }
 
 }

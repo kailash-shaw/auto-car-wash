@@ -9,7 +9,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 })
 export class SplitPaymentModalComponent  implements OnInit {
   splitPaymentForm: FormGroup;
-  @Input() car: any;
+  @Input() washItem: any;
   @Input() currency: any;
 
   constructor(
@@ -23,7 +23,6 @@ export class SplitPaymentModalComponent  implements OnInit {
       card_amount: ['', Validators.required]
     });
 
-    console.log("car ", this.car);
   }
 
   closeModal(hasData:boolean){
@@ -40,7 +39,7 @@ export class SplitPaymentModalComponent  implements OnInit {
   calculateAmout(evt: any, inputFieldName: any){
 
     let enteredAmout: any = evt.target.value;
-    let total_amount = this.car.total_amount;
+    let total_amount = this.washItem.total_amount;
 
     if(enteredAmout > total_amount){
       enteredAmout = total_amount;

@@ -44,37 +44,30 @@ export class RevenueGeneratedPage implements OnInit {
     await this.api.authApiPostData(`${this.url}`, data, true).then(
       async (res: any) => {
         this.revenueData = await res;
-        console.log('this.revenueData', this.revenueData);
-
         let todayRevenueInCard = this.revenueData.todayRevenueInCard;
-        /* todayRevenueInCard = todayRevenueInCard.replace('R', ''); */
-
         let todayRevenueInCash = this.revenueData.todayRevenueInCash;
-        /* todayRevenueInCash = todayRevenueInCash.replace('R', ''); */
-
         let todayRevenueInContract = this.revenueData.todayRevenueInContract;
+        let todayRevenueInEft = this.revenueData.todayRevenueInEft;
 
-        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard) + Number(todayRevenueInContract);
+        console.log(" todayRevenueInEFT ", todayRevenueInEft)
+
+        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard) + Number(todayRevenueInContract) + Number(todayRevenueInContract) + Number(todayRevenueInEft);
+
+        console.log("totalTodayRevenue ", this.revenueData.totalTodayRevenue);
 
         let monthToDateRevenueInCard = this.revenueData.monthToDateRevenueInCard;
-        /* monthToDateRevenueInCard = monthToDateRevenueInCard.replace('R', ''); */
-
         let monthToDateRevenueInCash = this.revenueData.monthToDateRevenueInCash;
-        /* monthToDateRevenueInCash = monthToDateRevenueInCash.replace('R', ''); */
-
         let monthToDateRevenueInContract = this.revenueData.monthToDateRevenueInContract;
+        let monthToDateRevenueInEFT = this.revenueData.monthToDateRevenueInEft;
 
-        this.revenueData.totalMonthToDateRevenue = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard) + Number(monthToDateRevenueInContract);
+        this.revenueData.totalMonthToDateRevenue = Number(monthToDateRevenueInCash) + Number(monthToDateRevenueInCard) + Number(monthToDateRevenueInContract) + Number(monthToDateRevenueInEFT);
 
         let yearToDateRevenueInCard = this.revenueData.yearToDateRevenueInCard;
-        /* yearToDateRevenueInCard = yearToDateRevenueInCard.replace('R', ''); */
-
         let yearToDateRevenueInCash = this.revenueData.yearToDateRevenueInCash
-        /* yearToDateRevenueInCash = yearToDateRevenueInCash.replace('R', ''); */
-
         let yearToDateRevenueInContract = this.revenueData.yearToDateRevenueInContract;
+        let yearToDateRevenueInEFT = this.revenueData.yearToDateRevenueInEft;
 
-        this.revenueData.totalYearToDateRevenue = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash) + Number(yearToDateRevenueInContract);
+        this.revenueData.totalYearToDateRevenue = Number(yearToDateRevenueInCard) + Number(yearToDateRevenueInCash) + Number(yearToDateRevenueInContract) + Number(yearToDateRevenueInEFT);
                 
       },
       (err) => {

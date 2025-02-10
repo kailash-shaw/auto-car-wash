@@ -240,10 +240,12 @@
         </div>
       </div>
 
-      <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="paymentMode" (ionChange)="confirmPayment(car.id)">
+      <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="paymentMode" (ionChange)="confirmPayment(car)">
         <ion-select-option [value]="'cash'" >Cash</ion-select-option>
         <ion-select-option [value]="'card'" >Card/Swipe</ion-select-option>
-        <ion-select-option [value]="'contract'" >Contract/EFT</ion-select-option>
+        <ion-select-option [value]="'eft'" >Contract/EFT</ion-select-option>
+        <ion-select-option [value]="'contract'" >Account/Contract</ion-select-option>
+        <ion-select-option [value]="'split'" >Split Pay</ion-select-option>
       </ion-select>
     </div>
 
