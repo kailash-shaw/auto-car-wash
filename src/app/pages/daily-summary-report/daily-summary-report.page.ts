@@ -41,7 +41,7 @@ export class DailySummaryReportPage implements OnInit {
       async (res: any) => {
         this.revenueData = await res;
 
-        this.revenueData.totalTodayRevenue = Number(this.revenueData.todayRevenueInCash) + Number(this.revenueData.todayRevenueInCard) + Number(this.revenueData.todayRevenueInContract);
+        this.revenueData.totalTodayRevenue = Number(this.revenueData.todayRevenueInCash) + Number(this.revenueData.todayRevenueInCard) + Number(this.revenueData.todayRevenueInContract) + Number(this.revenueData.todayRevenueInEft);
         
       },
       (err) => {
