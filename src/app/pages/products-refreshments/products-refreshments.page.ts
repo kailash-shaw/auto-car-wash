@@ -41,7 +41,9 @@ export class ProductsRefreshmentsPage implements OnInit {
         maxlength: 4,
       }
     }
-  ]
+  ];
+
+  paymentMethods: any[]=[];
 
   constructor(
     private formBuilder: FormBuilder,
@@ -71,6 +73,7 @@ export class ProductsRefreshmentsPage implements OnInit {
     })
 
     this.isdCodeItem = this.informationForm.value.isdcode;
+    this.getPaymentMethods();
   }
 
   ionViewDidEnter(){
@@ -451,6 +454,21 @@ export class ProductsRefreshmentsPage implements OnInit {
     })
 
     await splitModal.present();
+  }
+
+  async getPaymentMethods(){
+    let _url = 'cwo/payment-methods';
+    
+
+    await this.api.authApiPostData(_url, false).then(
+      async (res: any) => {
+        this.paymentMethods = res.paymentMethods;
+        this.paymentMode = this.paymentMethods[0].value
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
   }
 
 }

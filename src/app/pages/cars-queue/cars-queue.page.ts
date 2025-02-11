@@ -50,6 +50,7 @@ export class CarsQueuePage implements OnInit {
   private BASE_URL = environment.printurl;
 
   currency: any = 'R';
+  paymentMethods: any[] = [];
 
   constructor(
     private router: Router,
@@ -74,6 +75,7 @@ export class CarsQueuePage implements OnInit {
     let userData: any = localStorage.getItem('userInfo');
     this.userInfo = JSON.parse(userData);
 
+    this.getPaymentMethods();
     /***:- Load Jobs Data -:***/
     await this.getRevenueList();
   }
@@ -513,5 +515,20 @@ export class CarsQueuePage implements OnInit {
     })
 
     await splitModal.present();
+  }
+
+  async getPaymentMethods(){
+    let _url = 'cwo/payment-methods';
+    
+
+    await this.api.authApiPostData(_url, false).then(
+      async (res: any) => {
+        this.paymentMethods = res.paymentMethods;
+        this.paymentMode = this.paymentMethods[0].value
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
   }
 }

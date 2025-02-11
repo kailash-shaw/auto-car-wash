@@ -217,11 +217,17 @@
       </div>
 
       <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="paymentMode" (ionChange)="confirmPayment(car)">
-        <ion-select-option [value]="'cash'" >Cash</ion-select-option>
+        <!-- <ion-select-option [value]="'cash'" >Cash</ion-select-option>
         <ion-select-option [value]="'card'" >Card/Swipe</ion-select-option>
         <ion-select-option [value]="'eft'" >Contract/EFT</ion-select-option>
         <ion-select-option [value]="'contract'" >Account/Contract</ion-select-option>
-        <ion-select-option [value]="'split'" >Split Pay</ion-select-option>
+        <ion-select-option [value]="'split'" >Split Pay</ion-select-option> -->
+
+        <ng-container *ngFor="let option of paymentMethods">
+          <ion-select-option [value]="option.value" >{{option.name}}</ion-select-option>
+        </ng-container>
+
+
       </ion-select>
     </div>
 
