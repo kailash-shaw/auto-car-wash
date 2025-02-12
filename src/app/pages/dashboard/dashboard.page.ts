@@ -39,7 +39,7 @@ export class DashboardPage implements OnInit {
   has_PRODUCT_REFRESHMENT:boolean = false;
   has_PREBOOKING:Boolean = false;
 
-  private appVersion: any = '1.7.0';
+  private appVersion: any = '1.7.1';
   appUpdateNotificationMsg: any = "";
   fcm_token: any;
 
@@ -235,7 +235,7 @@ export class DashboardPage implements OnInit {
 
     await this.api.authApiPostData(_apiURL, data, true).then(
       async (res: any) => {
-        this.has_PRODUCT_REFRESHMENT = res.otherServiceStatus;
+        this.has_PRODUCT_REFRESHMENT = res.otherServiceStatus == 1 ? true : false;
         this.has_PREBOOKING = res.allow_prebooking == 1 ? true : false;
 
         this.eventService.publishData({
