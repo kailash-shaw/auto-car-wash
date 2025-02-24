@@ -1,0 +1,37 @@
+.modal-cont {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 15px;
+}
+
+.input-area {
+    /* display: flex;
+    justify-content: space-between; */
+
+    margin-top: 45px;
+
+    .input-area-colmn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.regn-num {
+    font-size: 14px;
+}
+
+.amount-label {
+    color: #1c9cea;
+    font-weight: bold;
+    text-align: right;
+}
+
+.label-width {
+    max-width: 70% !important;
+    min-width: 70% !important;
+}
+
+.value-width {
+    max-width: 30% !important;
+    min-width: 30% !important;
+}

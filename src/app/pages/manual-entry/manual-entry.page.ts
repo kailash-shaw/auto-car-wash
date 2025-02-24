@@ -179,6 +179,7 @@ export class ManualEntryPage implements OnInit {
 
     let _carData: any = carData;
     _carData.is_phone_check = 1;
+    _carData.is_new_loyalty = 1;
 
     await this.api.authApiPostData(`add-driver-details`, _carData, true).then(
       async (resp: any) => {
@@ -205,7 +206,9 @@ export class ManualEntryPage implements OnInit {
                 discount_value_in_percentage: resp.discount_value_in_percentage,
                 loyalty_type: resp.loyalty_type,
                 no_of_paid_wash: resp.no_of_paid_wash,
-                dob: this.birthDate
+                dob: this.birthDate,
+                loyalty_to_zar: resp.loyalty_to_zar,
+                total_loyalty_points: resp.total_loyalty_points
               }
 
               this.router.navigate(['/tabs/wash-type'], {queryParams: params});

@@ -45,6 +45,8 @@ export class WashTypePage implements OnInit {
   no_of_paid_wash: any;
   dob: any;
   orderedProducts: any;
+  loyalty_to_zar: any;
+  total_loyalty_points: any;
 
   @ViewChild('productRefreshment', {static: false}) productRefreshment:ProductRefreshmentComponent;
   currency: any = 'R';
@@ -89,8 +91,10 @@ export class WashTypePage implements OnInit {
       this.loyalty_type = carInfo['loyalty_type'];
       this.no_of_paid_wash = carInfo['no_of_paid_wash'];
       this.dob = carInfo['dob'];
+      this.loyalty_to_zar = carInfo['loyalty_to_zar'];
+      this.total_loyalty_points = carInfo['total_loyalty_points'];
 
-      console.log(resp)
+      console.log("carInfo: ", resp)
       
       this.getWashType();
     })
@@ -162,7 +166,9 @@ export class WashTypePage implements OnInit {
       no_of_paid_wash: this.no_of_paid_wash,
       dob: this.dob,
       orderedProducts: JSON.stringify(this.orderedProducts),
-      currency: this.currency
+      currency: this.currency,
+      loyalty_to_zar: this.loyalty_to_zar,
+      total_loyalty_points: this.total_loyalty_points
     };
 
     this.router.navigate([`tabs/checkout`], {queryParams: params});

@@ -1,0 +1,49 @@
+<div class="modal-cont">
+  <h5>Redeem Loyalty Points</h5>
+  <div class="regn-num">Registration number</div>
+  <div class="regn-num amount-label" style="margin-bottom: 10px; text-align: left;">{{washDetails.carDetails.car_registration_no}}</div>
+
+  <ion-item >
+    <ion-label class="regn-num label-width">Bill Amount:</ion-label>
+    <ion-label class="regn-num amount-label value-width">{{washDetails.currency}}{{totalAmount}}</ion-label>
+  </ion-item>
+
+  <ion-item >
+    <ion-label class="regn-num label-width">Loyalty Points:</ion-label>
+    <ion-label class="regn-num amount-label value-width">{{washDetails.total_loyalty_points}}</ion-label>
+  </ion-item>
+
+  <ion-item >
+    <ion-label class="regn-num label-width">Maximum Discount Amount:</ion-label>
+    <ion-label class="regn-num amount-label value-width">{{washDetails.currency}}{{calculateLoyaltyValue()}}</ion-label>
+  </ion-item>
+
+
+ <!--  <div class="regn-num">Bill Amount: <span class="regn-num amount-label">{{washDetails.currency}}{{totalAmount}}</span></div>
+  <div class="regn-num">Loyalty Points: <span class="regn-num amount-label">{{washDetails.total_loyalty_points}}</span></div>
+  <div class="regn-num">Maximum Discount Amount: <span class="regn-num amount-label">{{washDetails.currency}}{{calculateLoyaltyValue()}}</span></div> -->
+
+  <form [formGroup]="loyaltyForm">
+    <div class="input-area">
+
+      <div class="input-area-colmn" style="padding-right: 5px;">
+        <ion-item style="width: 100%;">
+          <ion-label position="stacked" style="font-size: 20px; font-weight: 500;">Points to Redeem</ion-label>
+          <ion-input type="number" required style="font-size: 20px;" formControlName="loyalty_points" (keyup)="calculateAmout($event, 'points')"></ion-input>
+        </ion-item>
+      </div>
+
+      <div class="input-area-colmn" style="padding-left: 5px;">
+        <ion-item style="width: 100%;">
+          <ion-label position="stacked" style="font-size: 20px; font-weight: 500;">Amount to Redeem ({{washDetails.currency}})</ion-label>
+          <ion-input type="number" required style="font-size: 20px;" formControlName="redmmed_amount" (keyup)="calculateAmout($event, 'amnt')"></ion-input>
+        </ion-item>
+      </div>
+    </div>
+    <div
+      style="display: flex; justify-content: flex-end; margin-top: 16px; padding-bottom: 10px;">
+      <ion-button fill="clear" (click)="closeModal(false)">Cancel</ion-button>
+      <ion-button fill="solid" (click)="closeModal(true)" [disabled]="!loyaltyForm.valid">Submit</ion-button>
+    </div>
+  </form>
+</div>

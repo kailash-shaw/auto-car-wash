@@ -98,9 +98,16 @@
 
           <ion-label class="list-item-label" >
             <div class="item-elem wash-name">{{item.wash_name}}</div>
-            <ion-item *ngFor="let body of item.bodyTypes;" lines="none" style="--background: transparent">
+
+            <ng-container *ngFor="let body of item.bodyTypes;">
               <div class="item-elem"><span class="item-elem-label">Price:</span> {{currency}}{{body.price}} </div>
-            </ion-item>
+            </ng-container>
+            
+            <!-- <ion-item *ngFor="let body of item.bodyTypes;" lines="none" style="--background: transparent">
+              <div class="item-elem"><span class="item-elem-label">Price:</span> {{currency}}{{body.price}} </div>
+            </ion-item> -->
+
+            <div class="free-wash-label" *ngIf="item.eligible_for_free_wash == 1 && loyalty_type == 1">Free Wash</div>
 
           </ion-label>
 

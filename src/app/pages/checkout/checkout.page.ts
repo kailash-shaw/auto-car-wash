@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
-import { AlertController, ToastController  } from '@ionic/angular';
+import { AlertController, ModalController, ToastController  } from '@ionic/angular';
 import { HelperService } from '../../services/helper.service';
+import { LoyaltyModalComponent } from './loyalty-modal/loyalty-modal.component';
 
 @Component({
   selector: 'app-checkout',
@@ -20,7 +21,8 @@ export class CheckoutPage implements OnInit {
     public api: ApiService,
     private route: ActivatedRoute,
     public toastCtrl: ToastController,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private modalCtrl:ModalController
   ) { 
     /* let carInfo: any = this.router.getCurrentNavigation()?.extras;
     this.washDetails = carInfo.queryParams;
@@ -60,6 +62,9 @@ export class CheckoutPage implements OnInit {
       this.washDetails.orderedProducts = JSON.parse(resp['orderedProducts']);
       this.washDetails.currency = resp['currency'];
 
+      this.washDetails.loyalty_to_zar = resp['loyalty_to_zar'];
+      this.washDetails.total_loyalty_points = resp['total_loyalty_points'];
+
       if(this.washDetails.is_free_wash){
         if(this.washDetails.loyalty_type == 1){
           this.washDetails.wash_type.map((washType: any, indx:Number) => {
@@ -74,6 +79,9 @@ export class CheckoutPage implements OnInit {
         }
         
       }
+
+      this.washDetails.redeemed_loyalty_points = resp['total_loyalty_points'];
+      
 
       console.log("ownerDetails: ", this.washDetails)
 
@@ -117,9 +125,31 @@ export class CheckoutPage implements OnInit {
 
     if(this.washDetails.loyalty_type == 1){
       totalPrice = washTypePrice + addOnPrice;
-    } else {
+    } else if(this.washDetails.loyalty_type == 2) {
       totalPrice = (washTypePrice + addOnPrice) - this.calculateDiscount();
+    } else {
+      totalPrice = (washTypePrice + addOnPrice) - this.calculateLoyaltyValue();
     }
+
+    return totalPrice
+
+  }
+
+  getTotalPriceBeforeRedeemLoyalty(){
+
+    let washTypePrice = 0;
+    let addOnPrice = 0;
+    let totalPrice = 0;
+
+    this.washDetails.wash_type.map((item: any) => {
+      washTypePrice += Number(item.price);
+    })
+
+    this.washDetails.extras.map((item:any) => {
+      addOnPrice += Number(item.price);
+    })
+
+    totalPrice = (washTypePrice + addOnPrice);
 
     return totalPrice
 
@@ -174,7 +204,11 @@ export class CheckoutPage implements OnInit {
       loyalty_type: this.washDetails.loyalty_type,
       no_of_paid_wash: this.washDetails.no_of_paid_wash,
       dob: this.washDetails.dob,
-      user_id: this.userInfo.user_id
+      user_id: this.userInfo.user_id,
+      is_new_loyalty:1,
+      total_loyalty_points:this.washDetails.total_loyalty_points,
+      used_loyalty_point: this.washDetails.redeemed_loyalty_points,
+      used_zar_value: this.calculateLoyaltyValue()
     }
 
     console.log("params ", addwashparams)
@@ -268,5 +302,35 @@ export class CheckoutPage implements OnInit {
         this.helperService.showErrorToast(this.helperService.networkError().error)
       });
     }
+
+  calculateLoyaltyValue(){
+    let discountValue: any = Number(this.washDetails.redeemed_loyalty_points * this.washDetails.loyalty_to_zar).toFixed(2);
+    return discountValue;
+  }
+
+  async openLoaltyModalCtrl(){
+
+    const loyaltyModal = await this.modalCtrl.create({
+      component: LoyaltyModalComponent,
+      id: 'splitpaymentwmodal',
+      backdropDismiss: false,
+      componentProps: {
+        washDetails: this.washDetails,
+        totalAmount: this.getTotalPriceBeforeRedeemLoyalty()
+      }
+    })
+
+    loyaltyModal.onDidDismiss().then(modalData => {
+      if(modalData.data){
+
+        let localtyData = modalData.data;
+
+        this.washDetails.redeemed_loyalty_points = localtyData.loyalty_points
+        
+      }
+    })
+
+    await loyaltyModal.present();
+  }
 
 }
