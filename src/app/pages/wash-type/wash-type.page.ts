@@ -94,7 +94,8 @@ export class WashTypePage implements OnInit {
       this.loyalty_to_zar = carInfo['loyalty_to_zar'];
       this.total_loyalty_points = carInfo['total_loyalty_points'];
 
-      console.log("carInfo: ", resp)
+      console.log("carInfo: ", resp);
+      console.log("is_free_wash ", this.is_free_wash);
       
       this.getWashType();
     })
@@ -140,8 +141,15 @@ export class WashTypePage implements OnInit {
    let washTypes:any[] = [];
     let selectedWashType = this.searchedArr.filter((item: any) => item.selected);
 
+    console.log(selectedWashType)
+
     selectedWashType.map(washType => {
-      let selectedWashItem = {'id': washType.id, 'name': washType.wash_name, 'price': washType.bodyTypes[0].price};
+      let selectedWashItem = {
+        'id': washType.id, 
+        'name': washType.wash_name, 
+        'price': washType.bodyTypes[0].price, 
+        'eligible_for_free_wash': washType.eligible_for_free_wash == 0 ? false : true
+      };
       washTypes.push(selectedWashItem);
     })
 

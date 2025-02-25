@@ -81,8 +81,8 @@
 			<ng-container *ngFor="let washItem of washDetails.wash_type">
 				<ion-item >
 					<ion-label class="service-label">{{washItem.name}}</ion-label>
-					<ion-label class="service-label service-price" *ngIf="!washItem.is_free_wash">{{washDetails?.currency}}{{washItem.price}}</ion-label>
-					<ion-label class="service-label service-price" *ngIf="washItem.is_free_wash">Free Wash</ion-label>
+					<ion-label class="service-label service-price" *ngIf="!washItem.eligible_for_free_wash">{{washDetails?.currency}}{{washItem.price}}</ion-label>
+					<ion-label class="service-label service-price" *ngIf="washItem.eligible_for_free_wash">Free Wash</ion-label>
 				</ion-item>
 			</ng-container>
 

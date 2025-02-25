@@ -65,18 +65,39 @@ export class CheckoutPage implements OnInit {
       this.washDetails.loyalty_to_zar = resp['loyalty_to_zar'];
       this.washDetails.total_loyalty_points = resp['total_loyalty_points'];
 
-      if(this.washDetails.is_free_wash){
-        if(this.washDetails.loyalty_type == 1){
-          this.washDetails.wash_type.map((washType: any, indx:Number) => {
-            if(indx == 0){
-              washType.is_free_wash = true;
+      
+      if(this.washDetails.loyalty_type == 1){
+
+        if (this.washDetails.is_free_wash == true) {
+
+          let elgibleForFreeWash = this.washDetails.wash_type.filter((item: any) => item.eligible_for_free_wash);
+          let notElgibleForFreeWash = this.washDetails.wash_type.filter((item: any) => !item.eligible_for_free_wash);
+
+          elgibleForFreeWash.sort((a: any, b: any) => a.price - b.price);
+
+          elgibleForFreeWash.map((washType: any, indx: Number) => {
+            if (indx == 0) {
+              washType.eligible_for_free_wash = true;
             } else {
-              washType.is_free_wash = false;
+              washType.eligible_for_free_wash = false;
             }
           })
-        } else {
 
+          notElgibleForFreeWash.sort((a: any, b: any) => a.price - b.price);
+
+          this.washDetails.wash_type = [...elgibleForFreeWash, ...notElgibleForFreeWash]
+
+
+          
+
+
+        } else {
+          this.washDetails.wash_type.map((washType: any) => {
+            washType.eligible_for_free_wash = false;
+          })
         }
+
+        console.log("wash_type checkout", this.washDetails.wash_type);
         
       }
 
@@ -108,7 +129,7 @@ export class CheckoutPage implements OnInit {
     let totalPrice = 0;
 
     this.washDetails.wash_type.map((item: any) => {
-      if(item.is_free_wash){
+      if(item.eligible_for_free_wash){
         if(this.washDetails.loyalty_type == 1){
           washTypePrice += 0;
         } else {
@@ -123,12 +144,12 @@ export class CheckoutPage implements OnInit {
       addOnPrice += Number(item.price);
     })
 
-    if(this.washDetails.loyalty_type == 1){
-      totalPrice = washTypePrice + addOnPrice;
+    if(this.washDetails.loyalty_type == 3){
+      totalPrice = (washTypePrice + addOnPrice) - this.calculateLoyaltyValue();
     } else if(this.washDetails.loyalty_type == 2) {
       totalPrice = (washTypePrice + addOnPrice) - this.calculateDiscount();
     } else {
-      totalPrice = (washTypePrice + addOnPrice) - this.calculateLoyaltyValue();
+      totalPrice = washTypePrice + addOnPrice;
     }
 
     return totalPrice
@@ -178,7 +199,7 @@ export class CheckoutPage implements OnInit {
       })
     }
 
-    let free_wash_type = this.washDetails.wash_type.find((washItem: any) => washItem.is_free_wash);
+    let free_wash_type = this.washDetails.wash_type.find((washItem: any) => washItem.eligible_for_free_wash);
     let free_wash_type_id = null;
     if(free_wash_type){
       free_wash_type_id = free_wash_type.id;
