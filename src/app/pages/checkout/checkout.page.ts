@@ -96,9 +96,11 @@ export class CheckoutPage implements OnInit {
             washType.eligible_for_free_wash = false;
           })
         }
-
-        console.log("wash_type checkout", this.washDetails.wash_type);
         
+      } else if(this.washDetails.loyalty_type == 2){
+        this.washDetails.wash_type.map((washType: any) => {
+          washType.eligible_for_free_wash = false;
+        })
       }
 
       this.washDetails.redeemed_loyalty_points = resp['total_loyalty_points'];
@@ -147,7 +149,12 @@ export class CheckoutPage implements OnInit {
     if(this.washDetails.loyalty_type == 3){
       totalPrice = (washTypePrice + addOnPrice) - this.calculateLoyaltyValue();
     } else if(this.washDetails.loyalty_type == 2) {
-      totalPrice = (washTypePrice + addOnPrice) - this.calculateDiscount();
+      if(this.washDetails.is_free_wash){
+        totalPrice = (washTypePrice + addOnPrice) - this.calculateDiscount();
+      } else {
+        totalPrice = (washTypePrice + addOnPrice);
+      }
+      
     } else {
       totalPrice = washTypePrice + addOnPrice;
     }
@@ -205,6 +212,34 @@ export class CheckoutPage implements OnInit {
       free_wash_type_id = free_wash_type.id;
     }
 
+    let isFreeWash = false;
+    let loyaltyType;
+
+    if(this.washDetails.loyalty_type == 1){
+      if(free_wash_type_id){
+        isFreeWash = this.washDetails.is_free_wash;
+        loyaltyType = this.washDetails.loyalty_type;
+      } else {
+        isFreeWash = false;
+        loyaltyType = '';
+      }
+    } else {
+      isFreeWash = this.washDetails.is_free_wash;
+
+      if(this.washDetails.loyalty_type == 3){
+        if(this.washDetails.redeemed_loyalty_points == 0){
+          loyaltyType = '';
+        } else {
+          loyaltyType = this.washDetails.loyalty_type;
+        }
+        
+      } else {
+        loyaltyType = this.washDetails.loyalty_type;
+      }
+
+      
+    }
+
     let addwashparams: any = {
       car_id: this.washDetails.car_id,
       /* wash_type_id: this.washDetails.wash_type.id, */
@@ -215,14 +250,14 @@ export class CheckoutPage implements OnInit {
       driver_name: this.washDetails.driverName,
       driver_isd_code: this.washDetails.isd_code,
       driver_phone: this.washDetails.phone,
-      is_free_wash: this.washDetails.is_free_wash,
+      is_free_wash: isFreeWash,
       driver_email: this.washDetails.driver_email,
       cwo_id: this.userInfo.cwo_id,
       wash_types: JSON.stringify(wash_types),
       free_wash_type_id: free_wash_type_id,
       image: this.washDetails.image,
       discount_value_in_percentage: this.washDetails.discount_value_in_percentage,
-      loyalty_type: this.washDetails.loyalty_type,
+      loyalty_type: loyaltyType,
       no_of_paid_wash: this.washDetails.no_of_paid_wash,
       dob: this.washDetails.dob,
       user_id: this.userInfo.user_id,
@@ -250,7 +285,7 @@ export class CheckoutPage implements OnInit {
       },
       (err: any) => {
         this.helperService.showErrorToast(this.helperService.networkError().error);
-      });
+    });
   }
 
   async presentToast(msg:any) {

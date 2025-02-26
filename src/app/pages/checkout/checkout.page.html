@@ -79,11 +79,19 @@
 			</ion-item>
 
 			<ng-container *ngFor="let washItem of washDetails.wash_type">
-				<ion-item >
+
+				<ion-item *ngIf="!washDetails.is_free_wash || (washDetails.is_free_wash && washDetails.loyalty_type == 2)">
+					<ion-label class="service-label">{{washItem.name}}</ion-label>
+					<ion-label class="service-label service-price">{{washDetails?.currency}}{{washItem.price}}</ion-label>
+				</ion-item>
+
+				<ion-item *ngIf="washDetails.is_free_wash && washDetails.loyalty_type == 1">
 					<ion-label class="service-label">{{washItem.name}}</ion-label>
 					<ion-label class="service-label service-price" *ngIf="!washItem.eligible_for_free_wash">{{washDetails?.currency}}{{washItem.price}}</ion-label>
 					<ion-label class="service-label service-price" *ngIf="washItem.eligible_for_free_wash">Free Wash</ion-label>
 				</ion-item>
+
+				
 			</ng-container>
 
 			
@@ -111,7 +119,7 @@
 				</ion-item>
 			</ng-container>
 
-			<ng-container *ngIf="!washDetails.is_free_wash && washDetails.loyalty_type == 3">
+			<ng-container *ngIf="!washDetails.is_free_wash && washDetails.loyalty_type == 3 && washDetails.total_loyalty_points > 0">
 				<ion-item lines="none">
 					<ion-label class="service-label" style="min-width: 70% !important; max-width: 70% !important;">
 						<div style="font-size: 12px;">Total Loyalty Points ({{washDetails.total_loyalty_points}})</div>

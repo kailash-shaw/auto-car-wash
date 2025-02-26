@@ -36,7 +36,7 @@ export class LoyaltyModalComponent  implements OnInit {
   }
 
   calculateLoyaltyValue(){
-    let discountValue: any = Number(this.washDetails.total_loyalty_points * this.washDetails.loyalty_to_zar).toFixed(0);
+    let discountValue: any = Number(this.washDetails.total_loyalty_points * this.washDetails.loyalty_to_zar).toFixed(2);
     return discountValue;
   }
 
@@ -66,7 +66,7 @@ export class LoyaltyModalComponent  implements OnInit {
       }
 
       this.loyaltyForm.patchValue({
-        loyalty_points: Number(enteredValue/this.washDetails.loyalty_to_zar),
+        loyalty_points: Math.round(enteredValue/this.washDetails.loyalty_to_zar),
         redmmed_amount: enteredValue
       })
     }

@@ -112,9 +112,11 @@ export class CarsQueuePage implements OnInit {
       carItem.status_id = carItem.previousStatusId;
     });
 
+    console.log("carItem ", carItem);
+
     if(carItem.payment_status_id == 0){
       if(carItem.is_free_wash){
-        if(carItem.extras.length > 0){
+        if(carItem.extras.length > 0 || carItem.wash_types.length > 1){
           const prompt = await this.alertCtrl.create({
             header: 'Remember to confirm payment if you haven’t.',
             buttons: [
@@ -168,7 +170,7 @@ export class CarsQueuePage implements OnInit {
 
   async changeStatus(carItem: any){
 
-    if(carItem.is_free_wash && carItem.extras.length == 0){
+    if(carItem.is_free_wash && (carItem.extras.length == 0)){
 
       let _url = 'payment-status/change';
       let data = {
@@ -189,8 +191,6 @@ export class CarsQueuePage implements OnInit {
             wash_id: carItem.id,
             status: status_id,
           }
-
-          console.log("data", data);
 
           await this.api.authApiPostData(_url, data, true).then(
             async (res: any) => {

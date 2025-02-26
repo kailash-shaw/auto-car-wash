@@ -93,9 +93,6 @@ export class WashTypePage implements OnInit {
       this.dob = carInfo['dob'];
       this.loyalty_to_zar = carInfo['loyalty_to_zar'];
       this.total_loyalty_points = carInfo['total_loyalty_points'];
-
-      console.log("carInfo: ", resp);
-      console.log("is_free_wash ", this.is_free_wash);
       
       this.getWashType();
     })

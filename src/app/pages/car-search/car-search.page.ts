@@ -107,7 +107,7 @@ export class CarSearchPage implements OnInit {
 
     if(carItem.payment_status_id == 0){
       if(carItem.is_free_wash){
-        if(carItem.extras.length > 0){
+        if(carItem.extras.length > 0 || carItem.wash_types.length > 1){
           const prompt = await this.alertCtrl.create({
             header: 'Remember to confirm payment if you haven’t.',
             buttons: [
