@@ -16,6 +16,8 @@ export class CheckoutPage implements OnInit {
   userInfo: any;
   dob: any;
 
+  availLoyaltyPoints:boolean = false;
+
   constructor(
     private router: Router,
     public api: ApiService,
@@ -147,7 +149,12 @@ export class CheckoutPage implements OnInit {
     })
 
     if(this.washDetails.loyalty_type == 3){
-      totalPrice = (washTypePrice + addOnPrice) - this.calculateLoyaltyValue();
+      if(this.availLoyaltyPoints){
+        totalPrice = (washTypePrice + addOnPrice) - this.calculateLoyaltyValue();
+      } else {
+        totalPrice = (washTypePrice + addOnPrice);
+      }
+      
     } else if(this.washDetails.loyalty_type == 2) {
       if(this.washDetails.is_free_wash){
         totalPrice = (washTypePrice + addOnPrice) - this.calculateDiscount();
@@ -275,6 +282,8 @@ export class CheckoutPage implements OnInit {
         if (res.success == true || res.success == 'true') {
           this.presentToast('Successfully added to queue');
 
+          this.availLoyaltyPoints = false;
+
           if(this.washDetails.orderedProducts){
             this.submitOrders(res.wash_id);
           } else {
@@ -381,7 +390,9 @@ export class CheckoutPage implements OnInit {
 
         let localtyData = modalData.data;
 
-        this.washDetails.redeemed_loyalty_points = localtyData.loyalty_points
+        this.washDetails.redeemed_loyalty_points = localtyData.loyalty_points;
+
+        this.availLoyaltyPoints = true;
         
       }
     })

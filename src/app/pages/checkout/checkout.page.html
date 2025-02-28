@@ -120,7 +120,7 @@
 			</ng-container>
 
 			<ng-container *ngIf="!washDetails.is_free_wash && washDetails.loyalty_type == 3 && washDetails.total_loyalty_points > 0">
-				<ion-item lines="none">
+				<ion-item lines="none" *ngIf="availLoyaltyPoints">
 					<ion-label class="service-label" style="min-width: 70% !important; max-width: 70% !important;">
 						<div style="font-size: 12px;">Total Loyalty Points ({{washDetails.total_loyalty_points}})</div>
 						<div>Redeemed Points ({{washDetails.redeemed_loyalty_points}})</div>
@@ -130,7 +130,7 @@
 				</ion-item>
 
 				<ion-item >
-					<ion-button size="small" color="primary" fill="solid" (click)="openLoaltyModalCtrl()">Redeem Points Partially</ion-button>
+					<ion-button size="small" color="primary" fill="solid" (click)="openLoaltyModalCtrl()">Redeem Loyalty Points</ion-button>
 				</ion-item>
 			</ng-container>
 
