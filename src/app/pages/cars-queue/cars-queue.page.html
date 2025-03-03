@@ -21,18 +21,33 @@
         <div class="icon-cont">
           <ng-container *ngIf="getCall(car)">
             <a href="tel:{{ getCall(car) }}">
-              <ion-button fill="clear" shape="round">
-                <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon>
+              <ion-button fill="clear" shape="round" size="small">
+                <!-- <ion-icon slot="icon-only" src="../../../assets/app-icons/phone-icon.svg"></ion-icon> -->
+                <ion-icon slot="icon-only" name="call-outline" style="color: #1c9cea; font-size: 20px;"></ion-icon>
               </ion-button>
             </a>
           </ng-container>
           
-          <ion-button fill="clear" shape="round" (click)="printWash(car)">
-            <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon>
+          <ion-button fill="clear" shape="round" size="small" (click)="printWash(car)">
+            <!-- <ion-icon slot="icon-only" src="../../../assets/app-icons/printer-icon.svg"></ion-icon> -->
+            <ion-icon slot="icon-only" name="print-outline" style="color: #ff0000; font-size: 20px;"></ion-icon>
           </ion-button>
 
-          <ion-button fill="clear" shape="round" (click)="openModalCtrl(car)" *ngIf="car.image">
-            <ion-icon slot="icon-only" name="image-outline" style="color: #1c9cea;"></ion-icon>
+          <ng-container *ngIf="getWhatsapp(car)">
+            <a href="https://api.whatsapp.com/send?phone={{ getWhatsapp(car) }}">
+              <ion-button fill="clear" shape="round" size="small">
+                <ion-icon slot="icon-only" name="logo-whatsapp" style="color: #25D366; font-size: 20px;"></ion-icon>
+              </ion-button>
+            </a>
+            
+          </ng-container>
+
+          <ion-button fill="clear" shape="round" size="small" (click)="shareReceipt(car)">
+            <ion-icon slot="icon-only" name="share-outline" style="color: #666; font-size: 20px;"></ion-icon>
+          </ion-button>
+
+          <ion-button fill="clear" shape="round" size="small" (click)="openModalCtrl(car)" *ngIf="car.image">
+            <ion-icon slot="icon-only" name="image-outline" style="color: #1c9cea; font-size: 20px;"></ion-icon>
           </ion-button>
         </div>
 

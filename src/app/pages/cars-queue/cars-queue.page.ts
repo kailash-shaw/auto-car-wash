@@ -531,4 +531,15 @@ export class CarsQueuePage implements OnInit {
       }
     );
   }
+
+  getWhatsapp(washItem: any){
+    if(washItem.co_phone){
+      return washItem.co_phone
+    }
+    return null
+  }
+
+  shareReceipt(washItem: any){
+    
+  }
 }
