@@ -231,10 +231,14 @@ export class DashboardPage implements OnInit {
 
   async getProductRefreshmentStatus(){
     let _apiURL: any = 'cwo/other-services/status';
-    let data: any = {'cwo_id': this.userInfo.cwo_id};
+    let data: any = {'cwo_id': this.userInfo.cwo_id, 'is_new_loyalty': 1};
 
     await this.api.authApiPostData(_apiURL, data, true).then(
       async (res: any) => {
+
+        console.log("cwo/other-services/status: ", res);
+
+
         this.has_PRODUCT_REFRESHMENT = res.otherServiceStatus == 1 ? true : false;
         this.has_PREBOOKING = res.allow_prebooking == 1 ? true : false;
 
@@ -246,6 +250,11 @@ export class DashboardPage implements OnInit {
         this.eventService.publishData({
           name: 'prebooking',
           status: this.has_PREBOOKING
+        });
+
+        this.eventService.publishData({
+          name: 'loyalty',
+          status: res.loyalty_type
         });
       }
     )

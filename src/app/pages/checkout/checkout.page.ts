@@ -105,7 +105,7 @@ export class CheckoutPage implements OnInit {
         })
       }
 
-      this.washDetails.redeemed_loyalty_points = resp['total_loyalty_points'];
+      this.washDetails.redeemed_loyalty_points = 0;
       
 
       console.log("ownerDetails: ", this.washDetails)
@@ -276,7 +276,7 @@ export class CheckoutPage implements OnInit {
 
     console.log("params ", addwashparams)
 
-    await this.api
+   await this.api
       .authApiPostData('cwo/add-car-wash', addwashparams, true)
       .then(async (res: any) => {
         if (res.success == true || res.success == 'true') {
@@ -399,5 +399,12 @@ export class CheckoutPage implements OnInit {
 
     await loyaltyModal.present();
   }
+
+  calculateMaxDiscount(){
+    let discountValue: any = Number(this.washDetails.total_loyalty_points * this.washDetails.loyalty_to_zar).toFixed(2);
+    return discountValue;
+  }
+
+
 
 }

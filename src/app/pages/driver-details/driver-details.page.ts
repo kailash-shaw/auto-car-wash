@@ -41,6 +41,8 @@ export class DriverDetailsPage implements OnInit {
   no_of_paid_wash:any;
   birthDate: any;
   maxDate: any;
+  loyalty_to_zar: any;
+  total_loyalty_points: any;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -106,7 +108,8 @@ export class DriverDetailsPage implements OnInit {
       isd_code: _carData.isdcode,
       cwo_id: this.userInfo.cwo_id,
       is_phone_check: 1,
-      dob: this.birthDate
+      dob: this.birthDate,
+      is_new_loyalty: 1
     };
 
     console.log("carData ", carData);
@@ -120,6 +123,8 @@ export class DriverDetailsPage implements OnInit {
           this.discount_value_in_percentage = res.discount_value_in_percentage;
           this.loyalty_type = res.loyalty_type;
           this.no_of_paid_wash = res.no_of_paid_wash;
+          this.loyalty_to_zar = res.loyalty_to_zar;
+          this.total_loyalty_points = res.total_loyalty_points;
 
           await this.getCarData({
             car_registration_no: this.car_registration_no,
@@ -164,7 +169,9 @@ export class DriverDetailsPage implements OnInit {
                 discount_value_in_percentage: this.discount_value_in_percentage,
                 loyalty_type: this.loyalty_type,
                 no_of_paid_wash: this.no_of_paid_wash,
-                dob: this.birthDate
+                dob: this.birthDate,
+                loyalty_to_zar: this.loyalty_to_zar,
+                total_loyalty_points: this.total_loyalty_points
               }
 
               console.log("params ", params);

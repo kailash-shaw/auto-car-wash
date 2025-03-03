@@ -54,6 +54,8 @@
             </ion-select>
             
           </ion-item>
+
+          <div class="error-msg" style="width: 100%;" *ngIf="informationForm.controls['phone'].errors">Please enter a valid phone number.</div>
   
           <ion-item>
             <ion-label position="stacked">Email</ion-label>
@@ -63,10 +65,18 @@
   
           <div class="error-msg" *ngIf="informationForm.controls['email'].errors">Please enter a valid email.
           </div>
+
+          <div style="text-align: center; margin-top: 5px;" *ngIf="enableLoyaltyProgram">
+            <ion-button style="margin-top: 15px; margin-bottom: 15px;" [disabled]="!informationForm.valid">Submit</ion-button>
+          </div>
+
+          
   
         </form>
       </ion-card-content>
     </ion-card>
+
+    <div class="info-loyalty" *ngIf="enableLoyaltyProgram">Please fillup and submit the above form to participate in Loyalty Program</div>
 
     <app-product-refreshment (getOrderedProducts)="getOrderedProducts($event)" [hideAddCheckbox]="true"></app-product-refreshment>
 

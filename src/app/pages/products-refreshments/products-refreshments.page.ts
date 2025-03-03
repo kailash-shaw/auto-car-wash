@@ -6,6 +6,7 @@ import { phoneNumbers } from '../phone-numbers/phone-numbers';
 import { IonSelect, AlertController, ToastController, ModalController } from '@ionic/angular';
 import { HelperService } from '../../services/helper.service';
 import { SplitPaymentModalComponent } from 'src/app/shared/components/split-payment-modal/split-payment-modal.component';
+import { EventService } from 'src/app/services/event.service';
 
 @Component({
   selector: 'app-products-refreshments',
@@ -44,6 +45,7 @@ export class ProductsRefreshmentsPage implements OnInit {
   ];
 
   paymentMethods: any[]=[];
+  enableLoyaltyProgram:boolean = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -53,13 +55,16 @@ export class ProductsRefreshmentsPage implements OnInit {
     private helperService: HelperService,
     public alertCtrl: AlertController,
     public toastCtrl: ToastController,
-    private modalCtrl: ModalController
-  ) { }
+    private modalCtrl: ModalController,
+    private eventService: EventService
+  ) { 
+    this.initialize();
+  }
 
   ngOnInit() {
 
     let userData: any = localStorage.getItem('userInfo');
-    this.userInfo = JSON.parse(userData);    
+    this.userInfo = JSON.parse(userData);
 
     this.informationForm = this.formBuilder.group({
       name: [''],
@@ -67,6 +72,8 @@ export class ProductsRefreshmentsPage implements OnInit {
       isdcode: [''],
       email: ['', [Validators.email]]
     });
+
+    
 
     this.informationForm.patchValue({
       isdcode: '+27'
@@ -470,5 +477,29 @@ export class ProductsRefreshmentsPage implements OnInit {
       }
     );
   }
+
+  initialize(){
+    this.eventService.getObservable().subscribe((data: any) => {
+      if(data.name == 'loyalty'){
+        if(data.status == 3){
+          this.enableLoyaltyProgram = true;
+
+          if(this.informationForm){
+            this.informationForm.controls['phone'].setValidators(Validators.required);
+            this.informationForm.controls['phone'].updateValueAndValidity();
+          }    
+
+        } else {
+          this.enableLoyaltyProgram = false;
+        }
+        
+      }
+    })
+  }
+
+  getLoyaltyPoints(){
+    
+  }
+
 
 }

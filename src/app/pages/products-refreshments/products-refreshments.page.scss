@@ -7,7 +7,7 @@
 .error-msg {
     color: red;
     font-size: 12px;
-    padding: 5px 15px;
+    padding: 5px;
     text-align: right;
   }
   
@@ -132,4 +132,13 @@
     .ytd {
         background: #DEFFE7;
     }
+}
+
+.info-loyalty {
+  font-size: 14px;
+  font-weight: 500;
+  font-style: italic;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  padding: 0 15px;
 }
