@@ -46,6 +46,7 @@ export class ProductsRefreshmentsPage implements OnInit {
 
   paymentMethods: any[]=[];
   enableLoyaltyProgram:boolean = false;
+  userLoyaltyPoints: any;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -80,6 +81,7 @@ export class ProductsRefreshmentsPage implements OnInit {
     })
 
     this.isdCodeItem = this.informationForm.value.isdcode;
+    this.getLoyaltyType();
     this.getPaymentMethods();
   }
 
@@ -151,6 +153,8 @@ export class ProductsRefreshmentsPage implements OnInit {
       })
     })
 
+    let discountValue: any = Number(this.orderedProducts.loyaltyPoints.redeemed_loyalty_points * this.orderedProducts.loyaltyPoints.loyalty_to_zar).toFixed(2);
+
     let data = {
       cwo_id: this.userInfo.cwo_id,
       car_id: '',
@@ -160,8 +164,15 @@ export class ProductsRefreshmentsPage implements OnInit {
       email: formValue.email,
       wash_id: '',
       other_services: JSON.stringify(_orderedProducts),
-      total_amount: this.orderedProducts.totalPrice
+      total_amount: this.orderedProducts.totalPrice,
+      is_new_loyalty: 1,
+      loyalty_type: this.orderedProducts.loyaltyPoints.loyalty_type,
+      total_loyalty_points: this.orderedProducts.loyaltyPoints.total_loyalty_points,
+      used_loyalty_point: this.orderedProducts.loyaltyPoints.redeemed_loyalty_points,
+      used_zar_value: discountValue
     };
+
+    console.log("data ", data);
 
 
     await this.api.authApiPostData('cwo/other-services/add', data, true).then(
@@ -307,11 +318,7 @@ export class ProductsRefreshmentsPage implements OnInit {
         this.helperService.showErrorToast(this.helperService.networkError().error)
       }
     );
-
-    
   }
-
-
 
   async getRevenueList() {
     let apiurl = 'cwo/other-services/revenue';
@@ -466,8 +473,7 @@ export class ProductsRefreshmentsPage implements OnInit {
   async getPaymentMethods(){
     let _url = 'cwo/payment-methods';
     
-
-    await this.api.authApiPostData(_url, false).then(
+    await this.api.authApiPostData(_url, null, false).then(
       async (res: any) => {
         this.paymentMethods = res.paymentMethods;
         this.paymentMode = this.paymentMethods[0].value
@@ -492,13 +498,68 @@ export class ProductsRefreshmentsPage implements OnInit {
         } else {
           this.enableLoyaltyProgram = false;
         }
-        
       }
+
+      this.userLoyaltyPoints = null;
+      this.informationForm.reset();
+      this.informationForm.patchValue({
+        isdcode: '+27'
+      })
+      this.isdCodeItem = this.informationForm.value.isdcode;
     })
   }
 
-  getLoyaltyPoints(){
+  async getLoyaltyPoints(){
+    let _url = 'cwo/other-services/get-loyalty';
+    let data: any = {
+      'cwo_id': this.userInfo.cwo_id, 
+      'isd_code': this.informationForm.value.isdcode,
+      'phone': this.informationForm.value.phone
+    };
     
+    await this.api.authApiPostData(_url, data, true).then(
+      async (res: any) => {
+        this.userLoyaltyPoints = res;
+
+        let formValue = this.informationForm.value;
+
+        this.userLoyaltyPoints.phone = `${formValue.isdcode}${formValue.phone}`
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
+  }
+
+  async getLoyaltyType(){
+    let _apiURL: any = 'cwo/other-services/status';
+    let data: any = {'cwo_id': this.userInfo.cwo_id, 'is_new_loyalty': 1};
+
+    this.userLoyaltyPoints = null;
+    this.informationForm.reset();
+    this.informationForm.patchValue({
+      isdcode: '+27'
+    })
+    this.isdCodeItem = this.informationForm.value.isdcode;
+
+    await this.api.authApiPostData(_apiURL, data, true).then(
+      async (res: any) => {
+        if(res.loyalty_type == 3){
+          this.enableLoyaltyProgram = true;
+          if(this.informationForm){
+            this.informationForm.controls['phone'].setValidators(Validators.required);
+            this.informationForm.controls['phone'].updateValueAndValidity();
+          }    
+        } else {
+          this.enableLoyaltyProgram = false;
+        }
+      }
+    )
+  }
+
+  calculateMaxDiscount(){
+    let discountValue: any = Number(this.userLoyaltyPoints.total_loyalty_points * this.userLoyaltyPoints.loyalty_to_zar).toFixed(2);
+    return discountValue;
   }
 
 

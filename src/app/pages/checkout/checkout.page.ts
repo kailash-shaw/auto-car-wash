@@ -3,7 +3,7 @@ import { ActivatedRoute, ActivationEnd, Router } from '@angular/router';
 import { ApiService } from '../../services/api.service';
 import { AlertController, ModalController, ToastController  } from '@ionic/angular';
 import { HelperService } from '../../services/helper.service';
-import { LoyaltyModalComponent } from './loyalty-modal/loyalty-modal.component';
+import { LoyaltyModalComponent } from '../../shared/components/loyalty-modal/loyalty-modal.component';
 
 @Component({
   selector: 'app-checkout',
@@ -381,7 +381,8 @@ export class CheckoutPage implements OnInit {
       backdropDismiss: false,
       componentProps: {
         washDetails: this.washDetails,
-        totalAmount: this.getTotalPriceBeforeRedeemLoyalty()
+        totalAmount: this.getTotalPriceBeforeRedeemLoyalty(),
+        isOtherProduct: false
       }
     })
 

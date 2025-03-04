@@ -67,7 +67,7 @@
           </div>
 
           <div style="text-align: center; margin-top: 5px;" *ngIf="enableLoyaltyProgram">
-            <ion-button style="margin-top: 15px; margin-bottom: 15px;" [disabled]="!informationForm.valid">Submit</ion-button>
+            <ion-button style="margin-top: 15px; margin-bottom: 15px;" [disabled]="!informationForm.valid" (click)="getLoyaltyPoints()">Submit</ion-button>
           </div>
 
           
@@ -78,7 +78,12 @@
 
     <div class="info-loyalty" *ngIf="enableLoyaltyProgram">Please fillup and submit the above form to participate in Loyalty Program</div>
 
-    <app-product-refreshment (getOrderedProducts)="getOrderedProducts($event)" [hideAddCheckbox]="true"></app-product-refreshment>
+    <div class="info-loyalty" *ngIf="userLoyaltyPoints" style="font-style: normal;">
+      <div style="font-size: 14px;">Total Loyalty Points: {{userLoyaltyPoints.total_loyalty_points}}</div>
+      <div style="font-size: 14px;">Maximum Discount Amount: {{userLoyaltyPoints.currency}}{{calculateMaxDiscount()}}</div>
+    </div>
+
+    <app-product-refreshment (getOrderedProducts)="getOrderedProducts($event)" [hideAddCheckbox]="true" [loyaltyPoints]="userLoyaltyPoints"></app-product-refreshment>
 
     
 
@@ -124,8 +129,13 @@
                 <div class="service-label service-price" style="width: 15%; text-align: center;">{{serviceItem.qty_in_stock_applicable == 1 ? serviceItem.quantity : ''}}</div>
                 <div class="service-label service-price" style="width: 25%; text-align: right;">{{orderCurrency}} {{serviceItem.total_price}}</div>
               </ion-item>
+
             </ng-container>
-                  
+            
+            <ion-item lines="full" *ngIf="order.loyalty_type == 3 && order.used_loyalty_to_zar > 0"  style="--background: transparent;">
+              <ion-label class="service-label">Loyalty Points ({{order.used_loyalty_point}})</ion-label>
+              <ion-label class="service-label service-price">(-){{currency}}{{order.used_loyalty_to_zar}}</ion-label>
+            </ion-item>
             
       
             <ion-item lines="none">

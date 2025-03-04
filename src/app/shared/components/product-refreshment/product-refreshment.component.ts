@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ApiService } from 'src/app/services/api.service';
 import { HelperService } from 'src/app/services/helper.service';
+import { LoyaltyModalComponent } from '../loyalty-modal/loyalty-modal.component';
+import { AlertController, ModalController, ToastController  } from '@ionic/angular';
 
 @Component({
   selector: 'app-product-refreshment',
@@ -21,13 +23,16 @@ export class ProductRefreshmentComponent  implements OnInit {
   selectedProduct: any[] = [];
   @Output() getOrderedProducts = new EventEmitter();
   @Input() hideAddCheckbox:boolean = false;
+  @Input() loyaltyPoints: any;
+  availLoyaltyPoints:boolean = false;
 
   constructor(
     private formBuilder: FormBuilder,
     private api: ApiService,
     private router: Router,
     private route: ActivatedRoute,
-    private helperService: HelperService
+    private helperService: HelperService,
+    private modalCtrl:ModalController
   ) { }
 
   ngOnInit() {
@@ -109,8 +114,6 @@ export class ProductRefreshmentComponent  implements OnInit {
       }
     }
 
-    
-
     product.totalPrice = product.selectedQty * product.price;
 
   }
@@ -131,8 +134,11 @@ export class ProductRefreshmentComponent  implements OnInit {
     this.selectedProduct.map(item => {
       totalPrice += item.totalPrice
     })
+    if(totalPrice > 0){
+      totalPrice = totalPrice - this.calculateLoyaltyValue();
+    }
 
-    this.getOrderedProducts.emit({totalPrice: totalPrice, orderedProducts: this.selectedProduct.filter(prod => prod.selectedQty > 0)})
+    this.getOrderedProducts.emit({totalPrice: totalPrice, orderedProducts: this.selectedProduct.filter(prod => prod.selectedQty > 0), loyaltyPoints: this.loyaltyPoints})
 
     return totalPrice;
   }
@@ -159,6 +165,50 @@ export class ProductRefreshmentComponent  implements OnInit {
       this.searchResult = false;
     }, 800)
 
+  }
+
+  async openLoaltyModalCtrl(){
+
+    this.loyaltyPoints.redeemed_loyalty_points = 0;
+
+
+    const loyaltyModal = await this.modalCtrl.create({
+      component: LoyaltyModalComponent,
+      id: 'splitpaymentwmodal',
+      backdropDismiss: false,
+      componentProps: {
+        washDetails: this.loyaltyPoints,
+        totalAmount: this.getTotalPriceBeforeLoyalty(),
+        isOtherProduct: true
+      }
+    })
+
+    loyaltyModal.onDidDismiss().then((modalData: any) => {
+      if(modalData.data){
+        let loyaltyData = modalData.data;
+        this.loyaltyPoints.redeemed_loyalty_points = loyaltyData.loyalty_points;
+        this.availLoyaltyPoints = true;
+      }
+    })
+
+    await loyaltyModal.present();
+  }
+
+  getTotalPriceBeforeLoyalty(){
+    let totalPrice: any = 0;
+    this.selectedProduct.map(item => {
+      totalPrice += item.totalPrice
+    })
+
+    return totalPrice;
+  }
+
+  calculateLoyaltyValue(){
+    let discountValue: any = 0;
+    if(this.loyaltyPoints && this.loyaltyPoints.redeemed_loyalty_points >= 0){
+      discountValue = Number(this.loyaltyPoints.redeemed_loyalty_points * this.loyaltyPoints.loyalty_to_zar).toFixed(2);
+    }
+    return discountValue;
   }
 
 }

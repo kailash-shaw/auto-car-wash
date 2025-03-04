@@ -1,7 +1,7 @@
 <div class="modal-cont">
   <h5>Redeem Loyalty Points</h5>
-  <div class="regn-num">Registration number</div>
-  <div class="regn-num amount-label" style="margin-bottom: 10px; text-align: left;">{{washDetails.carDetails.car_registration_no}}</div>
+  <div class="regn-num">{{isOtherProduct ? 'Phone Number' : 'Registration number'}}</div>
+  <div class="regn-num amount-label" style="margin-bottom: 10px; text-align: left;">{{isOtherProduct ? washDetails.phone : washDetails.carDetails.car_registration_no}}</div>
 
   <ion-item >
     <ion-label class="regn-num label-width">Bill Amount:</ion-label>

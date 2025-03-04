@@ -7,7 +7,6 @@ import { IonicModule } from '@ionic/angular';
 import { CheckoutPageRoutingModule } from './checkout-routing.module';
 
 import { CheckoutPage } from './checkout.page';
-import { LoyaltyModalComponent } from './loyalty-modal/loyalty-modal.component'
 
 @NgModule({
   imports: [
@@ -17,6 +16,6 @@ import { LoyaltyModalComponent } from './loyalty-modal/loyalty-modal.component'
     IonicModule,
     CheckoutPageRoutingModule
   ],
-  declarations: [CheckoutPage, LoyaltyModalComponent]
+  declarations: [CheckoutPage]
 })
 export class CheckoutPageModule {}

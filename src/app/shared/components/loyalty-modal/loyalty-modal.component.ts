@@ -11,6 +11,7 @@ export class LoyaltyModalComponent  implements OnInit {
   loyaltyForm: FormGroup;
   @Input() washDetails: any;
   @Input() totalAmount: any;
+  @Input() isOtherProduct:boolean = false;
 
   constructor(
     private modalCtrl: ModalController,

@@ -236,9 +236,6 @@ export class DashboardPage implements OnInit {
     await this.api.authApiPostData(_apiURL, data, true).then(
       async (res: any) => {
 
-        console.log("cwo/other-services/status: ", res);
-
-
         this.has_PRODUCT_REFRESHMENT = res.otherServiceStatus == 1 ? true : false;
         this.has_PREBOOKING = res.allow_prebooking == 1 ? true : false;
 
