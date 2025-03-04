@@ -540,4 +540,25 @@ export class CarSearchPage implements OnInit {
       }
     );
   }
+
+  getWhatsapp(washItem: any){
+    if(washItem.co_phone){
+      return washItem.co_phone
+    }
+    return null
+  }
+
+  async shareReceipt(washItem: any){
+    let url = 'cwo/email-receipt';
+    let data = {wash_id: washItem.id};
+    await this.api.authApiPostData(url, data, false).then(
+      async (resp: any) => {
+        this.presentToast(resp.message)
+
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
+  }
 }

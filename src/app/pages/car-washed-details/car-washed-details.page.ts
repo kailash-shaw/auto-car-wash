@@ -7,7 +7,7 @@ import {
   InAppBrowser,
   InAppBrowserOptions,
 } from '@awesome-cordova-plugins/in-app-browser/ngx';
-import { Platform } from '@ionic/angular';
+import { Platform, ToastController } from '@ionic/angular';
 
 @Component({
   selector: 'app-car-washed-details',
@@ -31,7 +31,8 @@ export class CarWashedDetailsPage implements OnInit {
     public route: ActivatedRoute,
     private helperService: HelperService,
     private iab: InAppBrowser,
-    private platform:Platform
+    private platform:Platform,
+    private toastCtrl:ToastController
   ) {}
 
   ngOnInit() {}
@@ -100,5 +101,36 @@ export class CarWashedDetailsPage implements OnInit {
 
   calculateDiscount(quueItem: any){
     return quueItem.wash_amount * (quueItem.discount_value_in_percentage/100);
+  }
+
+  getWhatsapp(washItem: any){
+    if(washItem.co_phone){
+      return washItem.co_phone
+    }
+    return null
+  }
+
+  async shareReceipt(washItem: any){
+    let url = 'cwo/email-receipt';
+    let data = {wash_id: washItem.id};
+    await this.api.authApiPostData(url, data, false).then(
+      async (resp: any) => {
+        this.presentToast(resp.message)
+
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
+  }
+
+  async presentToast(msg:any) {
+    const toast = await this.toastCtrl.create({
+      message: msg,
+      duration: 3000,
+      position: 'bottom',
+    });
+
+    await toast.present();
   }
 }

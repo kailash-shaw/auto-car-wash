@@ -539,7 +539,17 @@ export class CarsQueuePage implements OnInit {
     return null
   }
 
-  shareReceipt(washItem: any){
-    
+  async shareReceipt(washItem: any){
+    let url = 'cwo/email-receipt';
+    let data = {wash_id: washItem.id};
+    await this.api.authApiPostData(url, data, false).then(
+      async (resp: any) => {
+        this.presentToast(resp.message)
+
+      },
+      (err) => {
+        this.helperService.showErrorToast(this.helperService.networkError().error)
+      }
+    );
   }
 }

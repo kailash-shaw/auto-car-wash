@@ -72,8 +72,7 @@ export class CheckoutPage implements OnInit {
 
         if (this.washDetails.is_free_wash == true) {
 
-          let elgibleForFreeWash = this.washDetails.wash_type.filter((item: any) => item.eligible_for_free_wash);
-          let notElgibleForFreeWash = this.washDetails.wash_type.filter((item: any) => !item.eligible_for_free_wash);
+          let elgibleForFreeWash = this.washDetails.wash_type;
 
           elgibleForFreeWash.sort((a: any, b: any) => a.price - b.price);
 
@@ -85,12 +84,8 @@ export class CheckoutPage implements OnInit {
             }
           })
 
-          notElgibleForFreeWash.sort((a: any, b: any) => a.price - b.price);
 
-          this.washDetails.wash_type = [...elgibleForFreeWash, ...notElgibleForFreeWash]
-
-
-          
+          this.washDetails.wash_type = elgibleForFreeWash;          
 
 
         } else {
