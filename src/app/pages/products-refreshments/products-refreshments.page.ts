@@ -153,7 +153,11 @@ export class ProductsRefreshmentsPage implements OnInit {
       })
     })
 
-    let discountValue: any = Number(this.orderedProducts.loyaltyPoints.redeemed_loyalty_points * this.orderedProducts.loyaltyPoints.loyalty_to_zar).toFixed(2);
+    let discountValue: any = 0;
+
+    if(this.orderedProducts.loyaltyPoints){
+      discountValue = Number(this.orderedProducts.loyaltyPoints.redeemed_loyalty_points * this.orderedProducts.loyaltyPoints.loyalty_to_zar).toFixed(2);
+    }
 
     let data = {
       cwo_id: this.userInfo.cwo_id,
@@ -166,9 +170,9 @@ export class ProductsRefreshmentsPage implements OnInit {
       other_services: JSON.stringify(_orderedProducts),
       total_amount: this.orderedProducts.totalPrice,
       is_new_loyalty: 1,
-      loyalty_type: this.orderedProducts.loyaltyPoints.loyalty_type,
-      total_loyalty_points: this.orderedProducts.loyaltyPoints.total_loyalty_points,
-      used_loyalty_point: this.orderedProducts.loyaltyPoints.redeemed_loyalty_points,
+      loyalty_type: this.orderedProducts.loyaltyPoints ? this.orderedProducts.loyaltyPoints.loyalty_type : '',
+      total_loyalty_points: this.orderedProducts.loyaltyPoints ? this.orderedProducts.loyaltyPoints.total_loyalty_points : 0,
+      used_loyalty_point: this.orderedProducts.loyaltyPoints ? this.orderedProducts.loyaltyPoints.redeemed_loyalty_points : 0,
       used_zar_value: discountValue
     };
 

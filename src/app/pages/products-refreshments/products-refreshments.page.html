@@ -55,7 +55,7 @@
             
           </ion-item>
 
-          <div class="error-msg" style="width: 100%;" *ngIf="informationForm.controls['phone'].errors">Please enter a valid phone number.</div>
+          <div class="error-msg" style="width: 100%;" *ngIf="enableLoyaltyProgram && informationForm.controls['phone'].errors">Please enter a valid phone number.</div>
   
           <ion-item>
             <ion-label position="stacked">Email</ion-label>
