@@ -155,8 +155,14 @@ export class ProductsRefreshmentsPage implements OnInit {
 
     let discountValue: any = 0;
 
+
     if(this.orderedProducts.loyaltyPoints){
-      discountValue = Number(this.orderedProducts.loyaltyPoints.redeemed_loyalty_points * this.orderedProducts.loyaltyPoints.loyalty_to_zar).toFixed(2);
+      if(this.orderedProducts.loyaltyPoints.redeemed_loyalty_points){
+        discountValue = Number(this.orderedProducts.loyaltyPoints.redeemed_loyalty_points * this.orderedProducts.loyaltyPoints.loyalty_to_zar).toFixed(2);
+      } else {
+        this.orderedProducts.loyaltyPoints.redeemed_loyalty_points = 0;
+      }
+      
     }
 
     let data = {
@@ -168,7 +174,7 @@ export class ProductsRefreshmentsPage implements OnInit {
       email: formValue.email,
       wash_id: '',
       other_services: JSON.stringify(_orderedProducts),
-      total_amount: this.orderedProducts.totalPrice,
+      total_amount: this.orderedProducts.priceAfterDiscount,
       is_new_loyalty: 1,
       loyalty_type: this.orderedProducts.loyaltyPoints ? this.orderedProducts.loyaltyPoints.loyalty_type : '',
       total_loyalty_points: this.orderedProducts.loyaltyPoints ? this.orderedProducts.loyaltyPoints.total_loyalty_points : 0,
@@ -520,14 +526,19 @@ export class ProductsRefreshmentsPage implements OnInit {
       'isd_code': this.informationForm.value.isdcode,
       'phone': this.informationForm.value.phone
     };
+
+    let formValue = this.informationForm.value;
     
     await this.api.authApiPostData(_url, data, true).then(
       async (res: any) => {
         this.userLoyaltyPoints = res;
 
-        let formValue = this.informationForm.value;
-
         this.userLoyaltyPoints.phone = `${formValue.isdcode}${formValue.phone}`
+
+        this.informationForm.reset();
+        this.informationForm.patchValue({
+          isdcode: '+27'
+        })
       },
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)

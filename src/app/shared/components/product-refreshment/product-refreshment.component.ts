@@ -131,16 +131,22 @@ export class ProductRefreshmentComponent  implements OnInit {
 
   getTotalPrice(){
     let totalPrice: any = 0;
+    let priceAfterDiscount: any = 0;
     this.selectedProduct.map(item => {
       totalPrice += item.totalPrice
     })
     if(totalPrice > 0){
-      totalPrice = totalPrice - this.calculateLoyaltyValue();
+      priceAfterDiscount = totalPrice - this.calculateLoyaltyValue();
     }
 
-    this.getOrderedProducts.emit({totalPrice: totalPrice, orderedProducts: this.selectedProduct.filter(prod => prod.selectedQty > 0), loyaltyPoints: this.loyaltyPoints})
+    this.getOrderedProducts.emit({
+      totalPrice: totalPrice,
+      priceAfterDiscount: priceAfterDiscount, 
+      orderedProducts: this.selectedProduct.filter(prod => prod.selectedQty > 0), 
+      loyaltyPoints: this.loyaltyPoints
+    })
 
-    return totalPrice;
+    return {totalPrice, priceAfterDiscount};
   }
 
   deleteProduct(product: any){

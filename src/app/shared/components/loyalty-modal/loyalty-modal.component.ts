@@ -38,6 +38,11 @@ export class LoyaltyModalComponent  implements OnInit {
 
   calculateLoyaltyValue(){
     let discountValue: any = Number(this.washDetails.total_loyalty_points * this.washDetails.loyalty_to_zar).toFixed(2);
+
+    if(discountValue >= this.totalAmount){
+      discountValue = this.totalAmount;
+    }
+
     return discountValue;
   }
 

@@ -107,7 +107,7 @@
 
       </ion-item>
 
-      <ng-container *ngIf="loyaltyPoints && loyaltyPoints.loyalty_type == 3 && loyaltyPoints.total_loyalty_points > 0 && getTotalPrice() > 0">
+      <ng-container *ngIf="loyaltyPoints && loyaltyPoints.loyalty_type == 3 && loyaltyPoints.total_loyalty_points > 0 && getTotalPrice().totalPrice > 0">
 				<ion-item lines="none" *ngIf="availLoyaltyPoints">
 					<ion-label class="service-label" style="min-width: 70% !important; max-width: 70% !important;">
 						<div style="font-size: 12px;">Total Loyalty Points ({{loyaltyPoints.total_loyalty_points}})</div>
@@ -130,7 +130,7 @@
             </ion-col>
 
             <ion-col size="3">
-              <ion-label style="font-size: 16px; font-weight: bold; color: #1c9cea; text-align: right;">{{currency}} {{getTotalPrice()}}</ion-label>
+              <ion-label style="font-size: 16px; font-weight: bold; color: #1c9cea; text-align: right;">{{currency}} {{getTotalPrice().priceAfterDiscount}}</ion-label>
             </ion-col>
           </ion-row>
         </ion-grid>
