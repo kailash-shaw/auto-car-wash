@@ -136,7 +136,8 @@ export class ProductRefreshmentComponent  implements OnInit {
       totalPrice += item.totalPrice
     })
     if(totalPrice > 0){
-      priceAfterDiscount = totalPrice - this.calculateLoyaltyValue();
+
+      priceAfterDiscount = totalPrice - this.calculateLoyaltyValue(totalPrice);
     }
 
     this.getOrderedProducts.emit({
@@ -209,11 +210,16 @@ export class ProductRefreshmentComponent  implements OnInit {
     return totalPrice;
   }
 
-  calculateLoyaltyValue(){
+  calculateLoyaltyValue(totalPrice: any){
     let discountValue: any = 0;
     if(this.loyaltyPoints && this.loyaltyPoints.redeemed_loyalty_points >= 0){
       discountValue = Number(this.loyaltyPoints.redeemed_loyalty_points * this.loyaltyPoints.loyalty_to_zar).toFixed(2);
+
+      if(discountValue > totalPrice){
+        this.loyaltyPoints.redeemed_loyalty_points = 0;
+      }
     }
+    
     return discountValue;
   }
 

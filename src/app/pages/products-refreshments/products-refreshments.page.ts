@@ -164,14 +164,71 @@ export class ProductsRefreshmentsPage implements OnInit {
       }
       
     }
+   
+    let isdCode: any = '';
 
+    if(this.enableLoyaltyProgram){
+      if(this.userLoyaltyPoints){
+        isdCode = this.userLoyaltyPoints.isd;
+      } else {
+        isdCode = '';
+      }
+      
+    } else {
+      if(formValue.phone){
+        isdCode = formValue.isdcode
+      } else {
+        isdCode = ''
+      }
+    }
+
+    let _name: any = '';
+
+    if(this.enableLoyaltyProgram){
+      if(this.userLoyaltyPoints){
+        _name = this.userLoyaltyPoints.name;
+      } else {
+        _name = '';
+      }
+      
+    } else {
+      _name = formValue.name;
+    }
+
+    let _phone: any = '';
+
+    if(this.enableLoyaltyProgram){
+      if(this.userLoyaltyPoints){
+        _phone = this.userLoyaltyPoints.phoneNumber;
+      } else {
+        _phone = '';
+      }
+      
+    } else {
+      _phone = formValue.phone;
+    }
+
+    let _email: any = '';
+    if(this.enableLoyaltyProgram){
+      if(this.userLoyaltyPoints){
+        _email = this.userLoyaltyPoints.email;
+      } else {
+        _email = '';
+      }
+      
+    } else {
+      _email = formValue.email;
+    }
+
+
+    
     let data = {
       cwo_id: this.userInfo.cwo_id,
       car_id: '',
-      name: formValue.name,
-      isd_code: formValue.phone ? formValue.isdcode : '',
-      phone: formValue.phone,
-      email: formValue.email,
+      name: _name,
+      isd_code: isdCode,
+      phone: _phone,
+      email: _email,
       wash_id: '',
       other_services: JSON.stringify(_orderedProducts),
       total_amount: this.orderedProducts.priceAfterDiscount,
@@ -533,12 +590,17 @@ export class ProductsRefreshmentsPage implements OnInit {
       async (res: any) => {
         this.userLoyaltyPoints = res;
 
-        this.userLoyaltyPoints.phone = `${formValue.isdcode}${formValue.phone}`
+        this.userLoyaltyPoints.phone = `${formValue.isdcode}${formValue.phone}`;
+        this.userLoyaltyPoints.name = formValue.name;
+        this.userLoyaltyPoints.email = formValue.email;
+        this.userLoyaltyPoints.isd = formValue.isdcode;
+        this.userLoyaltyPoints.phoneNumber = formValue.phone;
 
         this.informationForm.reset();
         this.informationForm.patchValue({
           isdcode: '+27'
         })
+
       },
       (err) => {
         this.helperService.showErrorToast(this.helperService.networkError().error)

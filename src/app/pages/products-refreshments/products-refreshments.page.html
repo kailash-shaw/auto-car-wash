@@ -79,6 +79,7 @@
     <div class="info-loyalty" *ngIf="enableLoyaltyProgram">Please fillup and submit the above form to participate in Loyalty Program</div>
 
     <div class="info-loyalty" *ngIf="userLoyaltyPoints" style="font-style: normal;">
+      <div style="font-size: 14px;">Phone: {{userLoyaltyPoints.phone}}</div>
       <div style="font-size: 14px;">Total Loyalty Points: {{userLoyaltyPoints.total_loyalty_points}}</div>
       <div style="font-size: 14px;">Maximum Discount Amount: {{userLoyaltyPoints.currency}}{{calculateMaxDiscount()}}</div>
     </div>
