@@ -322,7 +322,8 @@ export class CarsQueuePage implements OnInit {
     let data = {
       wash_id: wash.id,
       cwo_id: this.userInfo.cwo_id,
-      code : code
+      code : code,
+      is_new_loyalty: 1
     }
 
     await this.api.authApiPostData(_url, data, true).then(

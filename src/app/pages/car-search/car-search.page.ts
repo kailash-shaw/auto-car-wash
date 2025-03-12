@@ -332,7 +332,10 @@ export class CarSearchPage implements OnInit {
   async confirmCanelWash(wash: any){
 
     let _url = 'wash-status/cancel';
-    let data = {wash_id: wash.id}
+    let data = {
+      wash_id: wash.id,
+      is_new_loyalty: 1
+    }
 
     await this.api.authApiPostData(_url, data, true).then(
       async (res: any) => {

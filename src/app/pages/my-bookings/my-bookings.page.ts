@@ -172,7 +172,8 @@ export class MyBookingsPage implements OnInit {
     let data = {
       prebooking_id: washItem.id,
       user_id: this.userInfo.user_id,
-      code: code
+      code: code,
+      is_new_loyalty:1
     };
 
     await this.api.authApiPostData(_url, data, true).then(
