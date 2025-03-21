@@ -72,6 +72,7 @@ export class MyBookingsPage implements OnInit {
         this.preBookingList = resp.preBookingList;
         this.preBookingCount = resp.preBookingCount;
 
+
         if(this.preBookingList.length > 0){
           this.noBooking = false;
         } else {
@@ -217,7 +218,7 @@ export class MyBookingsPage implements OnInit {
   }
 
   calculateDiscount(quueItem: any){
-    return quueItem.wash_amount * (quueItem.discount_value_in_percentage/100);
+    return quueItem.amount * (quueItem.discount_value_in_percentage/100);
   }
 
   
