@@ -34,6 +34,8 @@ export class MyBookingsPage implements OnInit {
     }
   ]
 
+  currency: any = 'R';
+
   constructor(
     private router: Router,
     private api: ApiService,
@@ -194,8 +196,8 @@ export class MyBookingsPage implements OnInit {
   }
 
   getWhatsapp(washItem: any){
-    if(washItem.co_phone){
-      return washItem.co_phone
+    if(washItem.phone_no){
+      return washItem.phone_no
     }
     return null
   }
@@ -212,6 +214,10 @@ export class MyBookingsPage implements OnInit {
         this.helperService.showErrorToast(this.helperService.networkError().error)
       }
     );
+  }
+
+  calculateDiscount(quueItem: any){
+    return quueItem.wash_amount * (quueItem.discount_value_in_percentage/100);
   }
 
   
