@@ -71,7 +71,7 @@ export class MyBookingsPage implements OnInit {
         console.log("resp ", resp);
         this.preBookingList = resp.preBookingList;
         this.preBookingCount = resp.preBookingCount;
-
+        this.currency = resp.currency;
 
         if(this.preBookingList.length > 0){
           this.noBooking = false;
