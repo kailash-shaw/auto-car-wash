@@ -28,7 +28,8 @@ export class DashboardPage implements OnInit {
   dashBoardData: any;
   userPermissions: any[]=[];
 
-  private BASE_URL = environment.paymenturl;
+  private BASE_URL_RENEW = environment.paymenturl;
+  private BASE_URL_BILLING = environment.billingurl;
 
   has_SCAN_A_CAR:boolean = false;
   has_MANUAL_ENTRY:boolean = false;
@@ -39,7 +40,7 @@ export class DashboardPage implements OnInit {
   has_PRODUCT_REFRESHMENT:boolean = false;
   has_PREBOOKING:Boolean = false;
 
-  private appVersion: any = '1.8.0';
+  private appVersion: any = '1.8.2';
   appUpdateNotificationMsg: any = "";
   fcm_token: any;
 
@@ -193,7 +194,15 @@ export class DashboardPage implements OnInit {
   }
 
   navigateToPayNow(){
-    let renewLink = `${this.BASE_URL}${this.userInfo.cwo_account_no}`
+
+    let renewLink: any;
+
+    if(this.dashBoardData.is_bill_generated == 1){
+      renewLink = `${this.BASE_URL_BILLING}${this.userInfo.cwo_account_no}&invoice_id=${this.dashBoardData.invoice_id}&total_subscription_amount=${this.dashBoardData.total_subscription_amount}&total_whatsapp_amount=${this.dashBoardData.total_whatsapp_amount}`
+    } else {
+      renewLink = `${this.BASE_URL_RENEW}${this.userInfo.cwo_account_no}`
+    }
+
     if(this.platform.is('ios')){
       this.iab.create(renewLink, '_system')
     } else {
