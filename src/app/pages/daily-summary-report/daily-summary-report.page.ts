@@ -21,7 +21,7 @@ export class DailySummaryReportPage implements OnInit {
     private helperService: HelperService,
     private eventService: EventService
   ) { 
-    this.initialize();
+    //this.initialize();
   }
 
   ngOnInit() {
@@ -65,6 +65,8 @@ export class DailySummaryReportPage implements OnInit {
       async (res: any) => {
         this.revenueDataOtherProducts = await res;
 
+        this.has_PRODUCT_REFRESHMENT = res.is_product_refreshment == 1 ? true : false;
+
         this.revenueDataOtherProducts.totalTodayRevenue = Number(this.revenueDataOtherProducts.revenueInCashOtherProducts) + Number(this.revenueDataOtherProducts.revenueInCardOtherProducts) + Number(this.revenueDataOtherProducts.revenueInContractOtherProducts) + Number(this.revenueDataOtherProducts.revenueInEftOtherProducts);
         
       },
@@ -74,12 +76,15 @@ export class DailySummaryReportPage implements OnInit {
     );
   }
 
-  initialize(){
+  /* initialize(){
     this.eventService.getObservable().subscribe((data: any) => {
+
+      console.log("data.status ", data.status);
+
       if(data.name == 'productrefreshment'){
         this.has_PRODUCT_REFRESHMENT = data.status;
       }
     })
-  }
+  } */
 
 }
