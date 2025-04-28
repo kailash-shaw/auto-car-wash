@@ -238,6 +238,8 @@
         </div>
       </div>
 
+
+
       <ion-select #taptoconfirm style="display: none;" label="Payment Mode" label-placement="floating" [(ngModel)]="paymentMode" (ionChange)="confirmPayment(car)">
         <!-- <ion-select-option [value]="'cash'" >Cash</ion-select-option>
         <ion-select-option [value]="'card'" >Card/Swipe</ion-select-option>
@@ -250,7 +252,11 @@
         </ng-container>
 
       </ion-select>
+
+      <div class="purchased-other-product" *ngIf="car.is_purchased_other_products == 1">{{car.other_products_msg}}</div>
     </div>
+
+    
 
     
 
