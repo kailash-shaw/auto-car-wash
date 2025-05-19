@@ -40,7 +40,7 @@ export class DashboardPage implements OnInit {
   has_PRODUCT_REFRESHMENT:boolean = false;
   has_PREBOOKING:Boolean = false;
 
-  private appVersion: any = '1.8.4';
+  private appVersion: any = '1.8.5';
   appUpdateNotificationMsg: any = "";
   fcm_token: any;
 

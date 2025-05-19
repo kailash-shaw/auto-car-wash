@@ -164,6 +164,11 @@
 
   <div class="invoice-btn" *ngIf="dashBoardData.is_bill_generated" (click)="downloadInvoice(dashBoardData.invoice_download_link)">Click here to download the invoice</div>
 
-  <ion-button size="small" fill="outline" (click)="navigateToPayNow()" style="margin-top: 10px;">Pay Now!</ion-button>
+  <div style="display: flex; align-items: center; justify-content: center; align-items: center;">
+    <ion-button size="small" (click)="navigateToPayNow()" style="margin-right: 10px;">Pay Now!</ion-button>
+    <ion-button size="small" fill="outline" (click)="onInit()">
+      <ion-icon slot="icon-only" name="refresh"></ion-icon>
+    </ion-button>
+  </div>
   
 </ion-footer>
