@@ -148,7 +148,7 @@
     </ng-container>
 
     <div *ngIf="dashBoardData && dashBoardData.subscription_status == 'Inactive'" class="inactive-popup">
-      Your subscription expired on {{dashBoardData.subscription_end_date | date: 'MMM-d-y'}}. <br>Please renew now!
+      {{dashBoardData.paymentMessage}}
     </div>
   </div>
 
@@ -162,12 +162,19 @@
     Subscription &nbsp;<span [ngClass]="{'active' : (dashBoardData.subscription_status != 'Inactive'), 'in-active': dashBoardData.subscription_status == 'Inactive'}">{{dashBoardData.subscription_status}}</span>, Until {{dashBoardData.subscription_end_date | date: 'MMM-d-y'}}. 
   </div>
 
-  <div class="invoice-btn" *ngIf="dashBoardData.is_bill_generated" (click)="downloadInvoice(dashBoardData.invoice_download_link)">Click here to download the invoice</div>
+  <div class="invoice-btn" *ngIf="(dashBoardData.is_bill_generated || dashBoardData.subscription_status == 'Inactive')" (click)="downloadInvoice(dashBoardData.invoice_download_link)">Click here to download the invoice</div>
 
   <div style="display: flex; align-items: center; justify-content: center; align-items: center;">
     <ion-button size="small" (click)="navigateToPayNow()" style="margin-right: 10px;">Pay Now!</ion-button>
-    <ion-button size="small" fill="outline" (click)="onInit()">
+    <!-- <ion-button size="small" fill="outline" (click)="onInit()">
       <ion-icon slot="icon-only" name="refresh"></ion-icon>
+    </ion-button> -->
+  </div>
+
+  <div *ngIf="(dashBoardData.is_bill_generated || dashBoardData.subscription_status == 'Inactive')">
+    <div style="margin-top: 5px; font-size: 12px;">If your payment is completed, please refresh to confirm!</div>
+    <ion-button size="small" fill="outline" (click)="onInit()">
+      <ion-icon name="refresh"></ion-icon> Refresh
     </ion-button>
   </div>
   
