@@ -51,7 +51,7 @@ export class RevenueGeneratedPage implements OnInit {
 
         console.log(" todayRevenueInEFT ", todayRevenueInEft)
 
-        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard) + Number(todayRevenueInContract) + Number(todayRevenueInContract) + Number(todayRevenueInEft);
+        this.revenueData.totalTodayRevenue = Number(todayRevenueInCash) + Number(todayRevenueInCard) + Number(todayRevenueInContract) + Number(todayRevenueInEft);
 
         console.log("totalTodayRevenue ", this.revenueData.totalTodayRevenue);
 
