@@ -534,8 +534,12 @@ export class CarsQueuePage implements OnInit {
   }
 
   getWhatsapp(washItem: any){
-    if(washItem.co_phone){
-      return washItem.co_phone
+    if(washItem.isd_code && washItem.co_phone){
+
+      let countryCode = washItem.isd_code;
+      countryCode = countryCode.replace('+', '');
+
+      return `${countryCode}${washItem.co_phone}`
     }
     return null
   }

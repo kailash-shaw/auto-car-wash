@@ -197,8 +197,12 @@ export class MyBookingsPage implements OnInit {
   }
 
   getWhatsapp(washItem: any){
-    if(washItem.phone_no){
-      return washItem.phone_no
+    if(washItem.isd_code && washItem.co_phone){
+
+      let countryCode = washItem.isd_code;
+      countryCode = countryCode.replace('+', '');
+
+      return `${countryCode}${washItem.co_phone}`
     }
     return null
   }
